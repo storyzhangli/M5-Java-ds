@@ -1,7 +1,7 @@
 {
   "catalogVersion": "v7",
   "catalogId": "d55-tool-catalog",
-  "module": "D55/D55_WODAIK",
+  "module": "D55/D55_MCP_PAVB",
   "updatedAt": "2026-12-04",
   "policy": {
     "riskLevels": ["R1_READONLY_STATIC", "R2_READONLY_SCOPED", "R3_WRITE_FORBIDDEN", "R4_WRITE_SCOPED"],

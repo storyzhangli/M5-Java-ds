@@ -1,0 +1,12 @@
+SMOKE-5 第二 provider 被拒的异常链原文（证明非桥接 provider 无法静默上线）
+java.lang.IllegalStateException: TOOL_MOUNT_INVALID: 容器内存在非桥接 provider [ModelFacingSmokeTest$ExtraProviderConfiguration$$Lambda/0x000001d201a6ef30]（桥接件唯一实现=CatalogToolCallbackProvider）——第二个 provider 即第二个工具权威（I10/T-L 否决线） | 
+SMOKE-5 第二 provider 被拒的异常链原文（证明非桥接 provider 无法静默上线）
+java.lang.IllegalStateException: TOOL_MOUNT_INVALID: 容器内存在非桥接 provider [ModelFacingSmokeTest$ExtraProviderConfiguration$$Lambda/0x000001903ba71ff0]（桥接件唯一实现=CatalogToolCallbackProvider）——第二个 provider 即第二个工具权威（I10/T-L 否决线） | 
+SMOKE-5 第二 provider 被拒的异常链原文（证明非桥接 provider 无法静默上线）
+java.lang.IllegalStateException: TOOL_MOUNT_INVALID: 容器内存在非桥接 provider [ModelFacingSmokeTest$ExtraProviderConfiguration$$Lambda/0x0000022852a94248]（桥接件唯一实现=CatalogToolCallbackProvider）——第二个 provider 即第二个工具权威（I10/T-L 否决线） | 
+SMOKE-5 第二 provider 被拒的异常链原文（证明非桥接 provider 无法静默上线）
+java.lang.IllegalStateException: TOOL_MOUNT_INVALID: 容器内存在非桥接 provider [ModelFacingSmokeTest$ExtraProviderConfiguration$$Lambda/0x000001a001a8a480]（桥接件唯一实现=CatalogToolCallbackProvider）——第二个 provider 即第二个工具权威（I10/T-L 否决线） | 
+SMOKE-5 第二 provider 被拒的异常链原文（证明非桥接 provider 无法静默上线）
+java.lang.IllegalStateException: TOOL_MOUNT_INVALID: 容器内存在非桥接 provider [ModelFacingSmokeTest$ExtraProviderConfiguration$$Lambda/0x0000021e23a8e460]（桥接件唯一实现=CatalogToolCallbackProvider）——第二个 provider 即第二个工具权威（I10/T-L 否决线） | 
+SMOKE-5 第二 provider 被拒的异常链原文（证明非桥接 provider 无法静默上线）
+java.lang.IllegalStateException: TOOL_MOUNT_INVALID: 容器内存在非桥接 provider [ModelFacingSmokeTest$ExtraProviderConfiguration$$Lambda/0x000001b401a7c460]（桥接件唯一实现=CatalogToolCallbackProvider）——第二个 provider 即第二个工具权威（I10/T-L 否决线） | 

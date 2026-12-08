@@ -1,0 +1,25 @@
+# D55 日志落点修复前后对照（DEF-01 / DEF-02）
+
+## 修复前（基线态，本代首跑实测）
+- logback-spring.xml L11 默认值 = E:/AI/project/AI-Learning-two-lp/M3-Java-ds/logs
+- ModelFacingSmokeTest.java L72 / L150 = .../M4-Java-ds/...（测试主动把 APP_LOG_HOME 压到他仓）
+- 症状实测：本仓 logs 递归 0 文件；M3-Java-ds\logs\D55\D55-access.log = 87100 B（17:28，既存）；
+  基线全量跑在 M4-Java-ds\logs\D55\ 生成 172390 B（18:13）
+
+## 修复后（本代终态）
+- E:\AI\project\AI-Learning-two-lp\M5-Java-ds\logs\D55\D55-access.log | 517123 B | 最后写入 2026-12-08 18:44:11（末次全量跑后）
+- E:\AI\project\AI-Learning-two-lp\M3-Java-ds\logs\D55\D55-access.log | 87100 B | 最后写入 2026-12-08 17:28:39
+- E:\AI\project\AI-Learning-two-lp\M4-Java-ds\logs\D55\D55-access.log | 172390 B | 最后写入 2026-12-08 18:13:38
+
+## 判定
+- 本仓 logs 有件且时间戳落在终版回归窗口（18:34-18:39）→ 修复生效。
+- M4 侧那份冻结在 18:13（修复前的基线跑），终版跑未再增长 → 越仓写入已停止。
+- M3 侧那份保持 17:28 未动 → 未触碰他仓既存件（只读）。
+
+## 本仓日志内关键标记实测
+- tool_model_facing_mount 命中 = 10（modelFacing=false 形态 6 枚 / modelFacing=true providerCount=1 形态 4 枚）
+- "using Java 21" 启动行命中 = 24
+
+首末两条挂载行原文：
+  2026-12-08 18:35:01.105 INFO  [main] [traceId=] c.z.d.t.config.ToolRegistrationGuard - tool_model_facing_mount modelFacing=false providerCount=0 mounted=[] callbackBeans=0 disabledAdapterBeans=[]
+  2026-12-08 18:38:36.810 INFO  [main] [traceId=] c.z.d.t.config.ToolRegistrationGuard - tool_model_facing_mount modelFacing=false providerCount=0 mounted=[] callbackBeans=0 disabledAdapterBeans=[]

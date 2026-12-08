@@ -1,0 +1,26 @@
+# A4 协议版本字面值取证（javap 原文，未改写）
+
+$ javap -constants -cp D:\SoftwareInstall\Apache\repository\io\modelcontextprotocol\sdk\mcp-core\0.18.3\mcp-core-0.18.3.jar io.modelcontextprotocol.spec.ProtocolVersions
+
+Compiled from "ProtocolVersions.java"
+public interface io.modelcontextprotocol.spec.ProtocolVersions {
+  public static final java.lang.String MCP_2024_11_05 = "2024-11-05";
+  public static final java.lang.String MCP_2025_03_26 = "2025-03-26";
+  public static final java.lang.String MCP_2025_06_18 = "2025-06-18";
+  public static final java.lang.String MCP_2025_11_25 = "2025-11-25";
+}
+
+## 对照：mcp-json-jackson2 内不存在该类（防取错件）
+$ javap -constants -cp D:\SoftwareInstall\Apache\repository\io\modelcontextprotocol\sdk\mcp-json-jackson2\0.18.3\mcp-json-jackson2-0.18.3.jar io.modelcontextprotocol.spec.ProtocolVersions
+javap 退出码非 0，stderr 为 GBK 原生编码（落 UTF-8 文件即成乱码，故此处不转录文字），
+结论改由下方 jar 条目计数佐证：mcp-json-jackson2 内 ProtocolVersions.class = 0 条。
+
+## jar 条目计数（A7 第 5 条：McpSchema* 在路实证）
+mcp-core-0.18.3.jar 条目总数 = 322
+其中 io/modelcontextprotocol/spec/McpSchema* = 102
+其中 io/modelcontextprotocol/ 前缀全部 = 312
+ProtocolVersions.class 在 mcp-core 内 = 1
+ProtocolVersions.class 在 mcp-json-jackson2 内 = 0（0 即证该类只属 mcp-core）
+
+采集时间：2026-12-08 18:28:17
+

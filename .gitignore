@@ -72,3 +72,11 @@ Thumbs.db
 #  git rm --cached，属 D-04 丙案（L1 仓库写），本轮未获授权，故只补本代行阻断
 #  后续新增，并把历史 5 件（D50–D54）登记为遗留事项。
 /D54/D54_ToolCalling_SA/docs/temp_docs/
+# D55(A17/D-05乙)：以通配行取代「每代补一行」。
+# 实测该缺陷已复发 7 次（L43 根级 + L48/51/54/57/59/66/74 逐代各一行，覆盖 D46/D47/D48/D49/D52/D53/D54），
+# 每代新增模块目录都要重补一次，漏补即把 tool 台账刷进版本库。
+# 通配 D*/D*/docs/temp_docs/ 一次覆盖本代及后续所有代（git 的 * 不跨 /，故须双层）。
+# 注意：对「已被跟踪」的文件 gitignore 无效——D55 骨架基线已把
+# D55/D55_MCP_PAVB/docs/temp_docs/D55/tool-ledger.jsonl 纳入版本库，
+# 出库须 git rm --cached（L1 仓库写），本轮未获授权，仅登记遗留。
+D*/D*/docs/temp_docs/

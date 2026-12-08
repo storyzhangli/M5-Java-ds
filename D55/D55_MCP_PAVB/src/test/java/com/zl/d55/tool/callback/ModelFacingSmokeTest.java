@@ -69,7 +69,7 @@ class ModelFacingSmokeTest {
 
     /** 本仓真进程日志落点（由 {@code --APP_LOG_HOME} 压到本仓，默认值是他仓残留）。 */
     private static final Path APP_LOG = Path.of(
-            "E:/AI/project/AI-Learning-two-lp/M4-Java-ds/logs/D55/D55-access.log");
+            "E:/AI/project/AI-Learning-two-lp/M5-Java-ds/logs/D55/D55-access.log");
 
     /**
      * 为什么不用 ListAppender 断启动日志：{@code SpringApplication.run} 会经
@@ -147,7 +147,7 @@ class ModelFacingSmokeTest {
         // 操作系统环境变量」，Spring 命令行属性源不在其中，故 --APP_LOG_HOME=... 无效
         // （首跑日志仍落到 M3-Java-ds/logs/D55，实测该文件被本代测试追加 400KB+）。
         // 正确做法是在同 JVM 里先设系统属性，再 run（日志系统在 run 内才初始化）。
-        System.setProperty("APP_LOG_HOME", "E:/AI/project/AI-Learning-two-lp/M4-Java-ds/logs");
+        System.setProperty("APP_LOG_HOME", "E:/AI/project/AI-Learning-two-lp/M5-Java-ds/logs");
         // 实测坑：同一键传两次 --k=v 不会后者覆盖前者，
         // 而是被拼成逗号串（"mock,deepseek"），再触发 AiProperties 的 @Pattern 拒绝，
         // 报错落在绑定面（ConfigurationPropertiesBindException），与"开关写错"毫无关系。

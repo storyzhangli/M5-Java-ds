@@ -2,13 +2,13 @@
 <!--
   日志配置（Spring Boot 3.5.x / Logback）
   - pattern 通过 %X{requestId} 输出 TraceIdFilter 写入 MDC 的本地关联 ID；它不是 W3C 分布式 trace；
-  - 日志目录由系统属性或环境变量 APP_LOG_HOME 覆盖，默认指向当前项目的 M3-Java-ds/logs；
+  - 日志目录由系统属性或环境变量 APP_LOG_HOME 覆盖，默认指向本仓（M5-Java-ds）的 logs；
   - 访问日志统一使用名为 ACCESS_LOG 的 Logger，输出为单行 JSON，便于检索与采集。
 -->
 <configuration>
 
     <!-- 可通过 -DAPP_LOG_HOME=... 或环境变量覆盖；默认写入当前工作区约定的 logs 目录 -->
-    <property name="LOG_HOME" value="${APP_LOG_HOME:-E:/AI/project/AI-Learning-two-lp/M3-Java-ds/logs}"/>
+    <property name="LOG_HOME" value="${APP_LOG_HOME:-E:/AI/project/AI-Learning-two-lp/M5-Java-ds/logs}"/>
 
     <property name="CONSOLE_PATTERN"
               value="%d{yyyy-MM-dd HH:mm:ss.SSS} %highlight(%-5level) [%thread] [traceId=%X{requestId}] %cyan(%logger{36}) - %msg%n"/>

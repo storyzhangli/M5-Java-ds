@@ -1,0 +1,6 @@
+{
+  "draftId" : "DR-d583ffa42dfd09fe435e252bd77c89df",
+  "countAfter" : 1,
+  "countBefore" : 0,
+  "payloads" : [ "{\"toolName\":\"create_ticket_draft\",\"status\":\"OK\",\"reasonCode\":\"TOOL_OK\",\"message\":\"工具执行成功，命中 1 条\",\"items\":[{\"draftId\":\"DR-d583ffa42dfd09fe435e252bd77c89df\",\"status\":\"PENDING_APPROVAL\",\"reused\":false,\"faultWindowBucket\":499065,\"deviceIdentifier\":\"two-fixture-DV54\",\"faultCode\":\"D55-TCSA-A10-17\",\"sourceRef\":null}],\"totalCount\":1,\"elapsedMillis\":29,\"timeoutMillis\":3000,\"budgetGate\":\"NONE\",\"perTurn\":1,\"traceId\":\"af579aaa778f45ea8c844861e6ca8598\",\"requestId\":\"6246f71507ec49419709ee3da304e651\"}", "{\"toolName\":\"create_ticket_draft\",\"status\":\"OK\",\"reasonCode\":\"TOOL_OK\",\"message\":\"工具执行成功，命中 1 条\",\"items\":[{\"draftId\":\"DR-d583ffa42dfd09fe435e252bd77c89df\",\"status\":\"PENDING_APPROVAL\",\"reused\":true,\"faultWindowBucket\":499065,\"deviceIdentifier\":\"two-fixture-DV54\",\"faultCode\":\"D55-TCSA-A10-17\",\"sourceRef\":null}],\"totalCount\":1,\"elapsedMillis\":5,\"timeoutMillis\":3000,\"budgetGate\":\"NONE\",\"perTurn\":2,\"traceId\":\"e85c89a6306446b7b6a4cf0cfbc478ad\",\"requestId\":\"3f1a6369526540f9b1533a610e39ada2\"}" ]
+}

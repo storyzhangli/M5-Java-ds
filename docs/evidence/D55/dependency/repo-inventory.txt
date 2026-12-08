@@ -1,0 +1,51 @@
+# A3 本地仓 MCP 相关构件清单（只读取证，未做任何写入）
+# 采集命令见文末；采集时间 2026-12-08 18:28:48
+
+## 1. org/springframework/ai 下的构件目录
+构件目录数 = 23
+名称含 mcp 的构件目录数 = 0（0 即证：离线条件下无法新增 spring-ai 的 MCP starter）
+版本目录唯一性 = 
+  spring-ai-autoconfigure-model-chat-client : 1.1.8
+  spring-ai-autoconfigure-model-chat-memory : 1.1.8
+  spring-ai-autoconfigure-model-chat-observation : 1.1.8
+  spring-ai-autoconfigure-model-deepseek : 1.1.8
+  spring-ai-autoconfigure-model-tool : 1.1.8
+  spring-ai-autoconfigure-retry : 1.1.8
+  spring-ai-autoconfigure-vector-store-observation : 1.1.8
+  spring-ai-autoconfigure-vector-store-pgvector : 1.1.8
+  spring-ai-bom : 1.1.8
+  spring-ai-client-chat : 1.1.8
+  spring-ai-commons : 1.1.8
+  spring-ai-deepseek : 1.1.8
+  spring-ai-jsoup-document-reader : 1.1.8
+  spring-ai-markdown-document-reader : 1.1.8
+  spring-ai-model : 1.1.8
+  spring-ai-pdf-document-reader : 1.1.8
+  spring-ai-pgvector-store : 1.1.8
+  spring-ai-retry : 1.1.8
+  spring-ai-starter-model-deepseek : 1.1.8
+  spring-ai-starter-vector-store-pgvector : 1.1.8
+  spring-ai-template-st : 1.1.8
+  spring-ai-tika-document-reader : 1.1.8
+  spring-ai-vector-store : 1.1.8
+
+## 2. io/modelcontextprotocol/sdk 全量
+  mcp-core/0.18.3 : 5 件 / _remote.repositories(214B) mcp-core-0.18.3.jar(508609B) mcp-core-0.18.3.jar.sha1(40B) mcp-core-0.18.3.pom(2135B) mcp-core-0.18.3.pom.sha1(40B)
+  mcp-json-jackson2/0.18.3 : 5 件 / _remote.repositories(232B) mcp-json-jackson2-0.18.3.jar(18026B) mcp-json-jackson2-0.18.3.jar.sha1(40B) mcp-json-jackson2-0.18.3.pom(1900B) mcp-json-jackson2-0.18.3.pom.sha1(40B)
+
+## 3. 关键 jar 的落仓时间戳（F07 定性依据）
+  io\modelcontextprotocol\sdk\mcp-core\0.18.3\mcp-core-0.18.3.jar | 508609 B | 2026-10-25 18:54:57
+  io\modelcontextprotocol\sdk\mcp-json-jackson2\0.18.3\mcp-json-jackson2-0.18.3.jar | 18026 B | 2026-10-25 18:54:57
+  org\springframework\ai\spring-ai-client-chat\1.1.8\spring-ai-client-chat-1.1.8.pom | 4585 B | 2026-10-25 18:54:56
+
+## 4. jakarta.servlet-api 本地可用性（§4 Servlet 落差依据）
+  4.0.3 : jar在场=False
+  4.0.4 : jar在场=False
+  5.0.0 : jar在场=False
+  6.0.0 : jar在场=False
+（无 6.1.0 目录 → SDK 要求的 servlet 版本本地不存在，且 provided 不传递，故依赖树内 servlet 命中为 0）
+
+## 5. 采集命令（PowerShell，可原样复现）
+  Get-ChildItem D:\SoftwareInstall\Apache\repository\org\springframework\ai -Directory
+  Get-ChildItem D:\SoftwareInstall\Apache\repository\io\modelcontextprotocol\sdk -Recurse -Directory
+  Get-ChildItem D:\SoftwareInstall\Apache\repository\jakarta\servlet\jakarta.servlet-api -Directory

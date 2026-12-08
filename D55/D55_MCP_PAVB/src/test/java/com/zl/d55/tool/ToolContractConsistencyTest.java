@@ -145,16 +145,19 @@ class ToolContractConsistencyTest {
     }
 
     @Test
-    @DisplayName("C-8 catalog 的 module 字段错值仍为 D55/D55_WODAIK（冻结件不擅改，本断言只固定现状并报请裁决）")
-    void catalogModuleMismatchIsPinnedNotSilentlyFixed() throws IOException {
+    @DisplayName("C-8 catalog 的 module 字段已按 D55-R02 裁决更正为真实模块目录名，且不再有骨架残留")
+    void catalogModuleFieldMatchesRealModule() throws IOException {
         JsonNode root = MAPPER.readTree(CATALOG.toFile());
         String declaredModule = root.path("module").asText();
-        assertEquals("D55/D55_WODAIK", declaredModule,
-                "本断言的存在本身就是证据：骨架第 6 次复发同名错值（D51 曾修同类）——"
-                        + "catalog 属前代冻结件，L1 未授权，故只固定现状不修正");
+        // D55 原状：本断言反向钉住骨架残留错值 D55/D55_WODAIK，并在消息里写明"待用户拍板是否授权修"。
+        // 用户已拍板按主流方案处理，故本断言由"固定现状"升级为"要求与真实模块目录一致"。
         String actualDir = Path.of("").toAbsolutePath().getFileName().toString();
-        assertFalse(declaredModule.contains(actualDir),
-                "实际模块目录名=" + actualDir + " 与 catalog module 不一致（待用户拍板是否授权修）");
+        assertEquals("D55/" + actualDir, declaredModule,
+                "catalog.module 必须等于「上一级目录/实际模块目录名」；实际模块目录=" + actualDir);
+        assertFalse(declaredModule.contains("WODAIK"),
+                "骨架第 6 次复发的同名错值不得回流 catalog");
+        // 该字段属纯申报性元数据：全仓无任何代码读取它参与判定（扫描见
+        // docs/evidence/D55/scan/r02-localrepo-evidence.md §2），故更正不改变任何运行行为。
     }
 
     @Test

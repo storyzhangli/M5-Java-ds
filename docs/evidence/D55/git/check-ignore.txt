@@ -1,0 +1,14 @@
+# D55 .gitignore 通配行生效证明（D-05乙）
+
+$ git check-ignore -v D55/D55_MCP_PAVB/docs/temp_docs/D55/tool-exec-record.jsonl
+  .gitignore:82:D*/D*/docs/temp_docs/	D55/D55_MCP_PAVB/docs/temp_docs/D55/tool-exec-record.jsonl
+
+$ git check-ignore -v docs/temp_docs/D55/anything.md
+  .gitignore:43:/docs/temp_docs/	docs/temp_docs/D55/anything.md
+
+## 说明
+- 第 1 条命中 .gitignore:82 的 D*/D*/docs/temp_docs/ → 模块级 temp_docs 已被通配覆盖，
+  后续任何代（D56/D57…）无需再逐代补行（此前已复发 7 次）。
+- 第 2 条命中根级 /docs/temp_docs/ → 任务书与扫描留痕件所在目录同样被忽略。
+- 局限如实登记：D55/D55_MCP_PAVB/docs/temp_docs/D55/tool-ledger.jsonl 已被骨架基线跟踪，
+  gitignore 对已跟踪文件无效，出库须 git rm --cached（L1 仓库写，本轮未授权，转遗留）。

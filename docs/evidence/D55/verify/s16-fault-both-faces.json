@@ -1,0 +1,8 @@
+{
+  "modelFace" : "{\"toolName\":\"search_fault_manual\",\"status\":\"UNSUPPORTED\",\"reasonCode\":\"TOOL_DATA_UNAVAILABLE\",\"message\":\"工具未返回数据：治理面判定为 UNSUPPORTED/TOOL_DATA_UNAVAILABLE\",\"items\":[],\"totalCount\":0,\"elapsedMillis\":1,\"timeoutMillis\":3000,\"budgetGate\":\"NONE\",\"perTurn\":1,\"traceId\":\"6fe213e246a7464ab5a313e0a7e2d434\",\"requestId\":\"cec2afac94a44b7c8f2cad133e80b4d0\"}",
+  "httpFace" : {
+    "status" : "UNSUPPORTED",
+    "reasonCode" : "TOOL_DATA_UNAVAILABLE"
+  },
+  "modelTurns" : 1
+}

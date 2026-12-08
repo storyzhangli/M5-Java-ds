@@ -1,0 +1,32 @@
+# D55 终态 git 状态（禁 commit，仅留痕）
+
+$ git rev-parse --short HEAD
+  002d0e1
+
+$ git status --porcelain
+   M .gitignore
+   M D55/D55_MCP_PAVB/src/main/resources/logback-spring.xml
+   M D55/D55_MCP_PAVB/src/test/java/com/zl/d55/tool/callback/ModelFacingSmokeTest.java
+  ?? D55/D55_MCP_PAVB/src/test/java/com/zl/d55/mcp/
+  ?? docs/
+
+$ git diff --stat HEAD
+  warning: in the working copy of '.gitignore', LF will be replaced by CRLF the next time Git touches it
+  warning: in the working copy of 'D55/D55_MCP_PAVB/src/main/resources/logback-spring.xml', LF will be replaced by CRLF the next time Git touches it
+  warning: in the working copy of 'D55/D55_MCP_PAVB/src/test/java/com/zl/d55/tool/callback/ModelFacingSmokeTest.java', LF will be replaced by CRLF the next time Git touches it
+   .gitignore                                                     | 10 +++++++++-
+   D55/D55_MCP_PAVB/src/main/resources/logback-spring.xml         |  4 ++--
+   .../java/com/zl/d55/tool/callback/ModelFacingSmokeTest.java    |  4 ++--
+   3 files changed, 13 insertions(+), 5 deletions(-)
+
+## 逐件定性
+- M .gitignore                      → D-05乙 授权动作（尾追加通配行）
+- M logback-spring.xml              → DEF-02 修复（D-02甲 授权）
+- M ModelFacingSmokeTest.java       → DEF-01 修复（本代测试件，L2）
+- ?? src/test/java/com/zl/d55/mcp/  → 本代新增守卫件（未跟踪，属预期）
+- ?? docs/                          → 根 docs 从未被跟踪（骨架即如此），交付件落此，属预期
+
+## 未获授权动作清单（本轮零执行）
+- 未 git add / 未 commit / 未 push
+- 未 git rm --cached 历史台账件
+- 未修改任何前代冻结件

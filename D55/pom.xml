@@ -27,6 +27,11 @@
         <maven.compiler.target>21</maven.compiler.target>
         <maven.compiler.release>21</maven.compiler.release>
         <mybatis-plus.version>3.5.17</mybatis-plus.version>
+        <!-- D55-R02（DEF-03 收口）：构建闸门插件版本纳入属性治理，不在插件块内散落硬编码 -->
+        <maven-enforcer-plugin.version>3.3.0</maven-enforcer-plugin.version>
+        <!-- 阈值提为属性：使闸门可在不改 pom 的前提下被 -D 覆盖，从而支持负向验证（证明确实会拒绝） -->
+        <enforce.java.range>[21,)</enforce.java.range>
+        <enforce.maven.range>[3.9,)</enforce.maven.range>
         <!--
             Spring Cloud / Spring Cloud Alibaba 版本红线（与 Spring Boot 3.5.16 严格对应）：
             - Spring Cloud 2025.0.0       ↔ Spring Boot 3.5.x
@@ -125,6 +130,46 @@
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
                 <version>3.5.16</version>
+            </plugin>
+
+            <!--
+                D55-R02 新增（DEF-03 收口，主流方案）：构建前置闸门。
+                原先本仓版本约束只靠 properties 声明，属"软约束"——用 JDK 17 或 Maven 3.6
+                一样能编译到一半才炸。这里在 validate 阶段硬失败，使不合规环境在
+                依赖解析与编译之前即被拒绝。
+                规则集刻意保守：只锁 JDK 与 Maven 版本，不加 requireUpperBoundDeps /
+                dependencyConvergence，因为本仓 compile 树内 mcp-core 等传递依赖存在
+                上抬与收敛差异（见 docs/evidence/D55/dependency/transitive-risk.md），
+                加收敛规则会把可接受的现状直接判死，超出本轮需求边界。
+                插件版本 3.3.0 = 本机离线仓内最新在场版本（非 3.5.0），见
+                docs/evidence/D55/scan/r02-localrepo-evidence.md。
+            -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-enforcer-plugin</artifactId>
+                <version>${maven-enforcer-plugin.version}</version>
+                <executions>
+                    <execution>
+                        <id>enforce-build-baseline</id>
+                        <phase>validate</phase>
+                        <goals>
+                            <goal>enforce</goal>
+                        </goals>
+                        <configuration>
+                            <fail>true</fail>
+                            <rules>
+                                <requireJavaVersion>
+                                    <version>${enforce.java.range}</version>
+                                    <message>本仓基线 JDK 21：编译已开 release=21，低版本 JDK 会在编译期产生误导性错误，请在 validate 阶段即拒绝。</message>
+                                </requireJavaVersion>
+                                <requireMavenVersion>
+                                    <version>${enforce.maven.range}</version>
+                                    <message>本仓基线 Maven 3.9.16：低于 3.9 的解析器对 spring-ai-bom 的导入行为不一致。</message>
+                                </requireMavenVersion>
+                            </rules>
+                        </configuration>
+                    </execution>
+                </executions>
             </plugin>
         </plugins>
     </build>

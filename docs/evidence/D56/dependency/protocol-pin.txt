@@ -1,0 +1,8 @@
+# D56 协议钉住原始件（帧级，任务书 §10 dependency\protocol-pin.txt）
+SDK io.modelcontextprotocol.spec.ProtocolVersions（mcp-core 0.18.3，javap 实测）= 独立 interface，四 String 常量：
+MCP_2024_11_05 / MCP_2025_03_26 / MCP_2025_06_18 / MCP_2025_11_25（无 MODERN/STDIO/LATEST 成员——任务书 §6 与实态不符，锁 NoSuchFieldException）
+
+本代 initialize 协商实际值（demo\initialize.jsonl 响应帧逐字）：
+{"jsonrpc":"2.0","id":"006ae582-0","result":{"protocolVersion":"2024-11-05","capabilities":{"logging":{},"tools":{"listChanged":false}},"serverInfo":{"name":"d56-local-status-server","version":"1.0.0"},"instructions":"D56 minimal local MCP server: read-only status tool only. Inner-ring catalog tools are intentionally not exposed here (taskbook ruling-2)."}}
+
+结论：钉住版本=2024-11-05（SDK 默认协商）；clientInfo 显示 SDK 0.15.0 名义串（客户端默认值，与 mcp-core 0.18.3 jar 版本不同源——登记不判错）。

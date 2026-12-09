@@ -1,0 +1,12 @@
+# D56 子进程/冒烟进程清理留痕（死路 14 规程：Win32_Process.CommandLine 全文匹配）
+
+清理时点与结果：
+1. boot 首轮失败残留 pid=2728（CommandLine 含 D56SpringAiApplication）→ Stop-Process 确认 killed 2728
+2. boot-basic 脚本异常残留 pid=29664 → killed 29664
+3. 各冒烟臂脚本内 Stop-Process -Id $p.Id（basic2/verify/serverOn/guardArm/guardDebug/hist/toolOn/mustBlow 共 8 臂全部随脚本回收）
+4. 甲-2 真子进程（p6）：closeGracefully EOF 传导后 child exitCode=0 自然退出（startup/subprocess-exit.jsonl 逐字）
+
+终态核验（收口时点执行）：
+Get-CimInstance java.exe 过滤 CommandLine 含 D56 → 残留数=0
+端口 9090 侦听核验：Get-NetTCPConnection -LocalPort 9090 → 空（见下行实测）
+实测 listening_count=0

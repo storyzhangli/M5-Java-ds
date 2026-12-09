@@ -1,0 +1,13 @@
+# D56 收口 git 留痕（零 commit 纪律）
+
+HEAD = eaf7da1（与跑前基线同值=本代未动 git）
+porcelain 终态（未提交=等用户验收）：
+ M D56/D56_MIOLMS/pom.xml
+ M D56/D56_MIOLMS/src/main/resources/application.yml
+?? D56/D56_MIOLMS/src/main/java/com/zl/d56/mcp/
+?? D56/D56_MIOLMS/src/test/java/
+?? docs/evidence/D56/
+
+纪律核对：零 git commit/push；零建表；零 DDL；temp_docs 全部保留未删除（用户自决）。
+未跟踪目录展开件数：
+evidence\D56 总件数=32（含本窗口全部落件）

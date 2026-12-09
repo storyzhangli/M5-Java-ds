@@ -37,6 +37,43 @@ spring:
       max-request-size: ${KNOWLEDGE_MAX_REQUEST_SIZE:6MB}
 
   ai:
+    # ==================================================================
+    # D56-R01 MCP 键位段（§7 终值；键名全部按 server-common:24 键/client-common:13 键
+    # metadata 实物核对——A5+starter-evidence 追记；webmvc 缺位键段本代不可写，见留痕）
+    # ==================================================================
+    mcp:
+      server:
+        enabled: false                      # F13 总闸基线 OFF（D-09 双态开态经命令行覆盖取证）
+        stdio: false                        # §7 真键位=布尔键 spring.ai.mcp.server.stdio（metadata 实测无 .enabled 后缀）
+        protocol: STREAMABLE                # ServerProtocol 枚举实测 {SSE,STREAMABLE,STATELESS}，无 STDIO（I7 第二道闸=f14 Binder 实证）
+        name: d56-local-status-server       # §7 终值（与 LocalStatusTool.SERVER_NAME 同源双锁）
+        version: 1.0.0                      # §7 终值
+        type: SYNC                          # metadata 在册键（SYNC/ASYNC）
+        request-timeout: 3s                 # §7 终值（F13）
+        annotation-scanner:
+          enabled: false                    # F15/U1 键（bean=ServerMcpAnnotatedBeans 关断实证）
+        # A6 关断真键：不在 metadata 24 键册（javap -v ToolCallbackConverterCondition
+        # havingValue=true matchIfMissing=true 实测）——"不在册即真键"防误判混写（§13 死路 13）
+        tool-callback-converter: false      # I1 运行态闸：内环 ToolCallback→SyncToolSpecification 零转换
+      client:
+        enabled: false                      # 外环零实连。实测 client 13 键无 stdio.enabled 位——
+                                            # §7 表内"client.stdio.enabled=false"修正为本键（Δ 登记 D56-01），
+                                            # stdio 连接面以 stdio.connections 空集表达（在册键）
+        name: d56-local-status-client
+        request-timeout: 3s
+        toolcallback:
+          enabled: false                    # conditions 报告双闸之一（默认 true，现显式关断——防
+                                            # client.enabled=true 态下 ToolCallbackProvider 自动接入触发
+                                            # ToolRegistrationGuard L254 非桥接 provider 炸）
+        annotation-scanner:
+          enabled: false                    # 运行态新发现（D56 debug conditions 实证）：本臂不受
+                                            # client.enabled 闸——基线态曾 matched，
+                                            # clientMcpSyncHandlersRegistry bean 实例化即
+                                            # SyncMcpSamplingProvider/Elicitation WARN 来源。
+                                            # 键不在任何 jar metadata（脱册键，以
+                                            # spring-ai-mcp-annotations 字节码 conditions 为证）
+        stdio:
+          connections: {}                   # 在册键 spring.ai.mcp.client.stdio.connections 空集=零子进程连接
     # 安全 fallback：应用提供唯一 RetryTemplate Bean；若该 Bean 因装配异常缺失，
     # Spring AI 自动配置也只会执行 1 次，不会回退到默认 10 次。
     retry:

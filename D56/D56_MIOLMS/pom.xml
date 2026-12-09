@@ -25,6 +25,12 @@
         -->
         <d56.e2e.run>false</d56.e2e.run>
         <d56.e2e.drill>false</d56.e2e.drill>
+        <!--
+            D56 甲-2 真子进程臂门控（§8.4/死路 14）：默认 false，常规回归 Skipped 如实登记；
+            授权运行：mvn test -Dtest=McpSubprocessRoundTripTest -Dd56.mcp.subprocess.run=true
+            （surefire 命令行属性不进 fork JVM，须经 systemPropertyVariables 桥接——仿 d56.e2e.run）。
+        -->
+        <d56.mcp.subprocess.run>false</d56.mcp.subprocess.run>
     </properties>
 
     <dependencies>
@@ -157,6 +163,25 @@
         </dependency>
 
         <!--
+            D56-R01 乙臂坐标（§11 D-02 裁决 + A10 实测后终态，留痕见 dependency\starter-evidence.md 追记）：
+            - client 侧=甲案原样：spring-ai-starter-mcp-client（离线仓 jar 实测在位）；
+            - server 侧=D-02 乙案：starter-mcp-server-webmvc 与 autoconfigure-mcp-server-webmvc
+              两目录在离线仓<b>整体缺位</b>（repo-inventory 实测 DIR_ABSENT，mvn 离线解析失败），
+              按乙案授权显式引用 spring-ai-autoconfigure-mcp-server-common（jar 实测在位）；
+            - 无 version——spring-ai-bom:1.1.8 治理；SDK 全 0.18.3（A10 树判据）。
+            后果登记：webmvc servlet 注册件缺位 → 乙臂 HTTP/SSE 服务面本代不可达（F20 新事实，
+            待用户三选：联网补件 / 键面+客户端最小验证降级 / 顺延）；键位/条件/关断验证面不受影响。
+        -->
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-autoconfigure-mcp-server-common</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-starter-mcp-client</artifactId>
+        </dependency>
+
+        <!--
             Spring AI DeepSeek 的流式路径使用 WebClient。Spring AI starter 只传递
             spring-webflux API，不传递可用的 Reactor Netty HTTP 连接器；显式补充客户端
             实现，服务端仍由 spring-boot-starter-web 锚定为 MVC/Tomcat。
@@ -232,8 +257,14 @@
                         <spring.profiles.active>${surefire.spring.profile}</spring.profiles.active>
                         <D56_E2E_RUN>${d56.e2e.run}</D56_E2E_RUN>
                         <D56_E2E_DRILL>${d56.e2e.drill}</D56_E2E_DRILL>
+                        <mcp.subprocess.run>${d56.mcp.subprocess.run}</mcp.subprocess.run>
                         <app.ai.mode>mock</app.ai.mode>
-                        <pdfbox.fontcache>${maven.multiModuleProjectDirectory}/../docs/temp_docs/D28/pdfbox-cache</pdfbox.fontcache>
+                        <!--
+                            D56-R01（D-04 甲）：骨架遗留的 D28 路径在 M5 仓不存在（A17 实测缺位），
+                            改指本代已建证据目录（PdfRepositoryManualTest 夹具件 D52/D55 同型写法，
+                            非新造机制——仅路径实体化修正，缺目录时 PDFBox 自行 mkdirs）。
+                        -->
+                        <pdfbox.fontcache>${maven.multiModuleProjectDirectory}/../docs/temp_docs/D56/pdfbox-cache</pdfbox.fontcache>
                         <!--
                             测试真实模式装配时使用显式无效值，覆盖宿主环境可能存在的真实键；
                             非 Auth Mock 模式不需要 Key。真实调用只能由独立授权流程发起。

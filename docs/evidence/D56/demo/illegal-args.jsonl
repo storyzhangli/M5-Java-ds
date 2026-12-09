@@ -1,0 +1,5 @@
+# S5 三臂入站帧（extra/enum/null）——handler 自校验 isError=true
+{"jsonrpc":"2.0","id":"006ae582-7","result":{"content":[{"type":"text","text":"{\"error\":\"unknown_argument\"}"}],"isError":true}}
+{"jsonrpc":"2.0","id":"006ae582-8","result":{"content":[{"type":"text","text":"{\"error\":\"invalid_view\"}"}],"isError":true}}
+{"jsonrpc":"2.0","id":"006ae582-9","result":{"content":[{"type":"text","text":"{\"error\":\"invalid_view\"}"}],"isError":true}}
+{"jsonrpc":"2.0","id":"006ae582-10","result":{"content":[{"type":"text","text":"{\"error\":\"invalid_view\"}"}],"isError":true}}

@@ -1,0 +1,17 @@
+# D56 A13 端点探测（双态）｜口径修正：本仓骨架 @RestControllerAdvice 把 NoResourceFoundException 包成 HTTP 200 信封
+# → 判据不是 HTTP 码，而是"信封体 + NoResourceFound 栈行"组合（对照组 /nonexist-zz 同形）
+
+## 基线态（app 默认，spring.ai.mcp.* 全关）来源 boot-basic2-detail/boot-verify：
+GET /mcp          -> 200 {"code":5000,"msg":"系统繁忙，请稍后重试","data":null} + 栈行 NoResourceFoundException: No static resource mcp.
+GET /sse          -> 同上信封（无 SSE 头/无流）
+GET /mcp/message  -> 同上信封 + No static resource mcp/message.
+GET /nonexist-zz  -> 同上信封（对照锚：证明信封与 mcp 无关）
+结论：MCP HTTP/SSE 服务面在基线态不存在。
+
+## server.enabled=true 覆盖态（boot-serverOn）来源 boot-serverOn-stdout.log：
+McpServerAutoConfiguration 出现 5 行 capabilities INFO（Enable tools/resources/templates/prompts/completions）
+= mcpSyncServer bean 装配执行；但 spring-ai-starter-mcp-server-webmvc 整目录缺位（离线仓 DIR_ABSENT）
+→ HttpServlet* transport 无 @ConditionalOnClass 通过 → 无任何路由注册
+GET /mcp、/sse、/mcp/message 三端点仍为 NoResourceFound 信封（与基线同形）
+Started D56SpringAiApplication in 13.167 seconds（启动不炸）
+结论：开态=半装配（server bean 在、服务面不可达）——乙臂 HTTP/SSE 面本代不可达的运行态再证。

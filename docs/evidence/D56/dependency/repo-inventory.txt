@@ -1,0 +1,20 @@
+# A3 · 本地仓 MCP 构件在位矩阵（执行轮复现，2026-12-09 17:52:16）
+
+在位 7/14（逐条实测）：
+- spring-ai-mcp jar=1 bytes=43065 mtime=2026-12-09 15:41:03 src=spring-ai-mcp-1.1.8.jar>aliyun-public=spring-ai-mcp-1.1.8.pom>aliyun-public=
+- spring-ai-mcp-annotations jar=1 bytes=55762 mtime=2026-12-09 15:41:03 src=spring-ai-mcp-annotations-1.1.8.jar>aliyun-public=spring-ai-mcp-annotations-1.1.8.pom>aliyun-public=
+- spring-ai-starter-mcp-client jar=1 bytes=2434 mtime=2026-12-09 15:40:26 src=spring-ai-starter-mcp-client-1.1.8.jar>aliyun-public=spring-ai-starter-mcp-client-1.1.8.pom>aliyun-public=
+- spring-ai-starter-mcp-server jar=1 bytes=2431 mtime=2026-12-09 15:40:20 src=spring-ai-starter-mcp-server-1.1.8.jar>aliyun-public=spring-ai-starter-mcp-server-1.1.8.pom>aliyun-public=
+- spring-ai-autoconfigure-mcp-client-common jar=1 bytes=47080 mtime=2026-12-09 15:43:36 src=spring-ai-autoconfigure-mcp-client-common-1.1.8.jar>aliyun-public=spring-ai-autoconfigure-mcp-client-common-1.1.8.pom>aliyun-public=
+- spring-ai-autoconfigure-mcp-client-httpclient jar=1 bytes=12408 mtime=2026-12-09 15:43:35 src=spring-ai-autoconfigure-mcp-client-httpclient-1.1.8.jar>aliyun-public=spring-ai-autoconfigure-mcp-client-httpclient-1.1.8.pom>aliyun-public=
+- spring-ai-autoconfigure-mcp-server-common jar=1 bytes=65326 mtime=2026-12-09 15:41:03 src=spring-ai-autoconfigure-mcp-server-common-1.1.8.jar>aliyun-public=spring-ai-autoconfigure-mcp-server-common-1.1.8.pom>aliyun-public=
+
+- spring-ai-autoconfigure-mcp-client-webflux present=False
+- spring-ai-autoconfigure-mcp-server-webmvc present=False
+- spring-ai-autoconfigure-mcp-server-webflux present=False
+- spring-ai-starter-mcp-client-webflux present=False
+- spring-ai-starter-mcp-server-common present=False
+- spring-ai-starter-mcp-server-webflux present=False
+- spring-ai-starter-mcp-server-webmvc present=False
+
+**正式登记：D55 ADR-D55-01 选项 B 前提（零构件→离线不可行）失效；RT-7 命中，C 级结论升 A 级实测（Δ1）。**

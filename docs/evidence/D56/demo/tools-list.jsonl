@@ -1,0 +1,3 @@
+# tools/list 请求/响应原始帧（恰 1 枚判据源）
+{"jsonrpc":"2.0","method":"tools/list","id":"006ae582-1","params":{}}
+{"jsonrpc":"2.0","id":"006ae582-1","result":{"tools":[{"name":"d56_local_status","title":"D56 Local Status","description":"Read-only local runtime status of the D56 minimal MCP server. No side effect; safe to call repeatedly.","inputSchema":{"type":"object","properties":{"view":{"type":"string","enum":["summary","catalog"]},"includeCounters":{"type":"boolean"}},"required":[],"additionalProperties":false},"annotations":{"title":"D56 Local Status","readOnlyHint":true,"destructiveHint":false,"idempotentHint":true,"openWorldHint":false,"returnDirect":false}}]}}

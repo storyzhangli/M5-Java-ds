@@ -1,0 +1,13 @@
+# D56 A12 守卫炸臂（负向必炸=正向证据）
+# 命令：-Dapp.tool.enabled=true -Dspring.ai.mcp.client.enabled=true -Dspring.ai.mcp.client.toolcallback.enabled=true
+# 结果：进程 exit=1，上下文 refresh 取消。炸因逐字（boot-mustBlow-stdout.log）：
+
+2026-12-09 18:53:42.276 [31mWARN [0;39m [main] [traceId=] [36mo.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext[0;39m - Exception encountered during context initialization - cancelling refresh attempt: java.lang.IllegalStateException: TOOL_MOUNT_INVALID: 容器内存在非桥接 provider [SyncMcpToolCallbackProvider]（桥接件唯一实现=CatalogToolCallbackProvider）——第二个 provider 即第二个工具权威（I10/T-L 否决线）
+java.lang.IllegalStateException: TOOL_MOUNT_INVALID: 容器内存在非桥接 provider [SyncMcpToolCallbackProvider]（桥接件唯一实现=CatalogToolCallbackProvider）——第二个 provider 即第二个工具权威（I10/T-L 否决线）
+
+## 定性修正（本代实测，登记进 Δ/ADR）：死路清单 3"toolcallback 默认 true→炸"的前提
+是 app.tool.enabled=true（守卫在役）。基线 app.tool.enabled=false 时守卫整体不装配，
+client 双开臂（boot-guardArm）实测不炸且 SyncMcpToolCallbackProvider 静默驻留（jcmd 直证）。
+## provider 实例驻留直证（boot-hist 臂 jcmd GC.class_histogram 摘录）：
+1  org.springframework.ai.mcp.SyncMcpToolCallbackProvider
+1  org.springframework.ai.mcp.client.common.autoconfigure.McpClientAutoConfiguration$CloseableMcpSyncClients

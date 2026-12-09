@@ -1,0 +1,10 @@
+单参构造在位(=System.in/System.out 默认): true
+stdout 帧行数: 2
+stdout 含 result 帧: true
+stdout 含非帧行(日志混流形态): true
+--- 原文(截 600) ---
+18:33:43.386 [pool-1-thread-1] INFO io.modelcontextprotocol.server.McpAsyncServer -- Client initialize request - Protocol: 2024-11-05, Capabilities: ClientCapabilities[experimental=null, roots=null, sampling=null, elicitation=null], Info: Implementation[name=u11, title=null, version=0]
+{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2024-11-05","capabilities":{"logging":{}},"serverInfo":{"name":"u11-probe","version":"0"}}}
+
+结论(U11): 同 JVM server stdio=进程级 System.in/out 独占，任何测试/JVM 其他输出与协议帧互污染
+→ 本仓甲-1 用私有 PipedStream 绕开；甲-2 用真子进程隔离——同 JVM 禁 stdio=true 的实证依据。

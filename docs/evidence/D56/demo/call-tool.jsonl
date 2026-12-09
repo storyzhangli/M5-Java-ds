@@ -1,0 +1,3 @@
+# tools/call 请求/响应原始帧（S3 正向，按 id 配对）
+{"jsonrpc":"2.0","method":"tools/call","id":"006ae582-4","params":{"name":"d56_local_status","arguments":{}}}
+{"jsonrpc":"2.0","id":"006ae582-4","result":{"content":[{"type":"text","text":"{\"generation\":\"D56-R01\",\"serverName\":\"d56-local-status-server\",\"bootIso\":\"2026-12-09T10:55:42.248558700Z\",\"profile\":\"\",\"jvm\":\"21.0.7+8-LTS-245\"}"}],"isError":false}}

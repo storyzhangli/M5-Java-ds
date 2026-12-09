@@ -1,0 +1,9 @@
+out {"jsonrpc":"2.0","method":"initialize","id":"6216b434-0","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"Java SDK MCP Client","version":"0.15.0"}}}
+in {"jsonrpc":"2.0","id":"6216b434-0","result":{"protocolVersion":"2024-11-05","capabilities":{"logging":{},"tools":{"listChanged":false}},"serverInfo":{"name":"d56-local-status-server","version":"1.0.0"},"instructions":"D56 minimal local MCP server: read-only status tool only. Inner-ring catalog tools are intentionally not exposed here (taskbook ruling-2)."}}
+out {"jsonrpc":"2.0","method":"notifications/initialized"}
+out {"jsonrpc":"2.0","method":"tools/list","id":"6216b434-1","params":{}}
+in {"jsonrpc":"2.0","id":"6216b434-1","result":{"tools":[{"name":"d56_local_status","title":"D56 Local Status","description":"Read-only local runtime status of the D56 minimal MCP server. No side effect; safe to call repeatedly.","inputSchema":{"type":"object","properties":{"view":{"type":"string","enum":["summary","catalog"]},"includeCounters":{"type":"boolean"}},"required":[],"additionalProperties":false},"annotations":{"title":"D56 Local Status","readOnlyHint":true,"destructiveHint":false,"idempotentHint":true,"openWorldHint":false,"returnDirect":false}}]}}
+out {"jsonrpc":"2.0","method":"tools/call","id":"6216b434-2","params":{"name":"d56_local_status","arguments":{"view":"catalog"}}}
+in {"jsonrpc":"2.0","id":"6216b434-2","result":{"content":[{"type":"text","text":"{\"generation\":\"D56-R01\",\"serverName\":\"d56-local-status-server\",\"bootIso\":\"2026-12-09T10:55:45.800231700Z\",\"profile\":\"none\",\"jvm\":\"21.0.7+8-LTS-245\",\"catalogVersion\":\"v7\",\"catalogToolCount\":7}"}],"isError":false}}
+out {"jsonrpc":"2.0","method":"tools/call","id":"6216b434-3","params":{"name":"query_ticket","arguments":{}}}
+in {"jsonrpc":"2.0","id":"6216b434-3","error":{"code":-32602,"message":"Unknown tool: invalid_tool_name","data":"Tool not found: query_ticket"}}

@@ -1,0 +1,13 @@
+# D56 A12/守卫三臂 关键日志行逐字（工具挂载面 + mcp 装配面）
+
+## 臂1 基线态（app.tool.enabled=false 默认）boot-verify-stdout.log：
+无任何 tool_registration_guard_ok / tool_model_facing_mount 行（守卫组件未装配：@ConditionalOnProperty app.tool.enabled）
+无任何 SyncMcpSamplingProvider/Elicitation WARN（client.annotation-scanner.enabled=false 修复后，计数=0）
+
+## 臂2 tool 面对照（-Dapp.tool.enabled=true，mcp 全关）boot-toolOn-stdout.log 逐字：
+2026-12-09 18:53:14.340 [34mINFO [0;39m [main] [traceId=] [36mc.z.d.t.config.ToolRegistrationGuard[0;39m - tool_registration_guard_ok catalog=v7 executors=7 annotatedDeclared=7 duplicates=0 maxConcurrent=8 maxInvocations=16 windowMillis=60000 acquireWaitMillis=250 chainBudgetMillis=10000 maxAttempts=1 writeAttemptsHardCap=1 execRecordPath=docs\temp_docs\D56\tool-exec-record.jsonl
+2026-12-09 18:53:14.343 [34mINFO [0;39m [main] [traceId=] [36mc.z.d.t.config.ToolRegistrationGuard[0;39m - tool_model_facing_mount modelFacing=false providerCount=0 mounted=[] callbackBeans=0 disabledAdapterBeans=[]
+
+## 臂3 server.enabled=true boot-serverOn-stdout.log mcp 装配行（前 3 条）：
+Started 行：
+2026-12-09 18:48:17.155 [34mINFO [0;39m [main] [traceId=] [36mcom.zl.d56.D56SpringAiApplication[0;39m - Started D56SpringAiApplication in 13.167 seconds (process running for 14.373)

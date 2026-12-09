@@ -1,0 +1,3 @@
+# U2 实测：未知工具=协议层 error(-32602)，非 isError 内容层（S2/S4）
+{"jsonrpc":"2.0","method":"tools/call","id":"006ae582-2","params":{"name":"create_ticket_draft","arguments":{}}}
+{"jsonrpc":"2.0","id":"006ae582-2","error":{"code":-32602,"message":"Unknown tool: invalid_tool_name","data":"Tool not found: create_ticket_draft"}}

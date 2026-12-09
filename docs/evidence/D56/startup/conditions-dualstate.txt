@@ -1,0 +1,20 @@
+# D56 debug conditions 报告关键摘录（-Ddebug=true 直连 java 启动）
+## 修复前基线（boot-debug-stdout.log）：server 侧 7 臂全 Did not match，但
+McpClientAnnotationScannerAutoConfiguration matched:
+      - @ConditionalOnClass found required class 'org.springaicommunity.mcp.annotation.McpLogging' (OnClassCondition)
+      - @ConditionalOnProperty (spring.ai.mcp.client.annotation-scanner.enabled=true) matched (OnPropertyCondition)
+# ↑ 运行态新发现：该臂不受 client.enabled 闸，键位 spring.ai.mcp.client.annotation-scanner.enabled（脱册键——spring-ai-mcp-annotations/starter-client 两 jar 均无 spring-configuration-metadata.json 实证）
+
+## 修复后（yml 补 client.annotation-scanner.enabled=false + client.toolcallback.enabled=false，boot-verify-stdout.log）：
+McpClientAnnotationScannerAutoConfiguration:
+      Did not match:
+         - @ConditionalOnProperty (spring.ai.mcp.client.annotation-scanner.enabled=true) found different value in property 'enabled' (OnPropertyCondition)
+
+WARN 计数（SyncMcpSamplingProvider|SyncMcpElicitationProvider）：修复前 2 → 修复后 0
+server 侧 matched 明细（修复前后一致，全关）：
+McpServerAnnotationScannerAutoConfiguration:
+McpServerAutoConfiguration:
+McpServerSpecificationFactoryAutoConfiguration:
+McpServerStatelessAutoConfiguration:
+StatelessToolCallbackConverterAutoConfiguration:
+ToolCallbackConverterAutoConfiguration:

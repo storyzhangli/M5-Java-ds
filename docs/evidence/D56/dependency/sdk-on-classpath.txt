@@ -1,0 +1,3 @@
+# SDK 在路取证（甲臂不依赖 A10 的实测证明，D56-R01）
+class=io.modelcontextprotocol.spec.McpSchema
+source=file:/D:/SoftwareInstall/Apache/repository/io/modelcontextprotocol/sdk/mcp-core/0.18.3/mcp-core-0.18.3.jar

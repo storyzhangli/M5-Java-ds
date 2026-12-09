@@ -1,0 +1,2 @@
+# 关闭臂观测（甲-1）：closeGracefully=true → isInitialized=false → 再调 RuntimeException → readerAlive=false
+frames_total=23

@@ -1,0 +1,34 @@
+# A6 · 关断转换真键实测（U1 闭合件）
+执行时间: 2026-12-09 17:51:25（**早于 A10 pom 变更**——§15-5 时序判据）
+工具: javap -v -p（本地 jar 实物常量池，非网页）
+
+== 结论 ==
+B2 候选② 命中真键：**spring.ai.mcp.server.tool-callback-converter**（havingValue=true, matchIfMissing=true）→ 置 false 即单独关断 ToolCallback→MCP 工具转换，无需关总闸。
+该键**不在** spring-configuration-metadata 24 键之列（F13/U1 预言证实：metadata 未收录该键，只能 javap 取真值）。
+SingleSession 与 Stateless 两族 ToolCallbackConvertCondition **同键同参**（各别 dump 见下）→ 一枚键关双路。
+StdioDisabledCondition: prefix=spring.ai.mcp.server name=stdio havingValue=false matchIfMissing=true → stdio 默认 false 即满足（乙臂不接管标准流的键层依据）。
+
+######## ToolCallbackConverterAutoConfiguration$ToolCallbackConverterCondition$ToolCallbackConvertCondition ########
+RuntimeVisibleAnnotations:
+0: #17(#18=s#19,#20=[s#21],#22=s#23,#24=Z#25)
+org.springframework.boot.autoconfigure.condition.ConditionalOnProperty(
+prefix="spring.ai.mcp.server"
+name=["tool-callback-converter"]
+havingValue="true"
+
+######## StatelessToolCallbackConverterAutoConfiguration$ToolCallbackConverterCondition$ToolCallbackConvertCondition ########
+RuntimeVisibleAnnotations:
+0: #17(#18=s#19,#20=[s#21],#22=s#23,#24=Z#25)
+org.springframework.boot.autoconfigure.condition.ConditionalOnProperty(
+prefix="spring.ai.mcp.server"
+name=["tool-callback-converter"]
+havingValue="true"
+
+######## McpServerStdioDisabledCondition$StdioDisabledCondition ########
+RuntimeVisibleAnnotations:
+0: #17(#18=s#19,#20=[s#21],#22=s#23,#24=Z#25)
+org.springframework.boot.autoconfigure.condition.ConditionalOnProperty(
+prefix="spring.ai.mcp.server"
+name=["stdio"]
+havingValue="false"
+

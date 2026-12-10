@@ -11,6 +11,13 @@ spring:
       host: 127.0.0.1
       port: 6379
       timeout: 3s
+  # ==== D57-R01（A11）：工具轨开 MCP servlet 装配面。其余 spring.ai.mcp.* 键沿用主 yml
+  # 基线值（stdio=false/protocol=STREAMABLE/tool-callback-converter=false——I7 锁定键
+  # 本轨一律不覆盖）。正向臂取证态 = 本轨双 true + server.enabled=true（裁决五）。 ====
+  ai:
+    mcp:
+      server:
+        enabled: true
 
 app:
   ai:

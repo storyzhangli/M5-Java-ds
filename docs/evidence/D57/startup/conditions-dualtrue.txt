@@ -1,0 +1,18 @@
+McpServerAutoConfiguration matched:
+    - @ConditionalOnClass found required class 'io.modelcontextprotocol.spec.McpSchema' (OnClassCondition)
+    - @ConditionalOnProperty (spring.ai.mcp.server.enabled=true) matched (OnPropertyCondition)
+    - AnyNestedCondition 1 matched 1 did not; NestedCondition on McpServerAutoConfiguration.NonStatelessServerCondition.StreamableEnabledCondition @ConditionalOnProperty (spring.ai.mcp.server.protocol=STREAMABLE) matched; NestedCondition on McpServerAutoConfiguration.NonStatelessServerCondition.SseEnabledCondition @ConditionalOnProperty (spring.ai.mcp.server.protocol=SSE) found different value in property 'protocol' (McpServerAutoConfiguration.NonStatelessServerCondition)
+McpServerAutoConfiguration#capabilitiesBuilder matched:
+    - @ConditionalOnMissingBean (types: io.modelcontextprotocol.spec.McpSchema$ServerCapabilities$Builder; SearchStrategy: all) did not find any beans (OnBeanCondition)
+McpServerAutoConfiguration#mcpSyncServer matched:
+    - @ConditionalOnProperty (spring.ai.mcp.server.type=SYNC) matched (OnPropertyCondition)
+McpServerAutoConfiguration#servletMcpSyncServerCustomizer matched:
+    - found 'session' scope (OnWebApplicationCondition)
+    - @ConditionalOnProperty (spring.ai.mcp.server.type=SYNC) matched (OnPropertyCondition)
+McpServerTransportConfiguration matched:
+    - @ConditionalOnProperty (spring.ai.mcp.server.enabled=true) matched (OnPropertyCondition)
+McpServerTransportConfiguration.McpToolRegistrationConfiguration matched:
+    - @ConditionalOnProperty ([spring.ai.mcp.server.enabled,app.tool.enabled]=true) matched (OnPropertyCondition)
+McpServerAutoConfiguration#mcpAsyncServer:
+McpServerAutoConfiguration#stdioServerTransport:
+ToolCallbackConverterAutoConfiguration:

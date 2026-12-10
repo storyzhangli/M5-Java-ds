@@ -1,0 +1,10 @@
+ M D57/D57_MCP_Tool_EEQ/src/main/java/com/zl/d57/mcp/LocalStatusTool.java
+ M D57/D57_MCP_Tool_EEQ/src/main/resources/application.yml
+ M D57/D57_MCP_Tool_EEQ/src/test/resources/application-tool.yml
+?? D57/D57_MCP_Tool_EEQ/src/main/java/com/zl/d57/mcp/EquipmentStatusMcpTool.java
+?? D57/D57_MCP_Tool_EEQ/src/main/java/com/zl/d57/mcp/McpAuthContextBridge.java
+?? D57/D57_MCP_Tool_EEQ/src/main/java/com/zl/d57/mcp/McpServerTransportConfiguration.java
+?? D57/D57_MCP_Tool_EEQ/src/main/java/com/zl/d57/mcp/McpToolResultMapper.java
+?? D57/D57_MCP_Tool_EEQ/src/test/java/
+?? docs/evidence/D57/
+?? docs/proj_docs/D57/

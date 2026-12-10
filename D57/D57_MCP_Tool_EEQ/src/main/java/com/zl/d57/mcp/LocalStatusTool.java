@@ -29,7 +29,7 @@ public final class LocalStatusTool {
     /** 工具名（D-05 甲案）：代次前缀使 tools/list 一眼区分内外环（S2 探针可读性）。 */
     public static final String TOOL_NAME = "d57_local_status";
     public static final String TOOL_TITLE = "D57 Local Status";
-    public static final String SERVER_NAME = "d57-local-status-server";
+    public static final String SERVER_NAME = "d57-equipment-status-server"; // D57 A10/D-10 甲：与主 yml L48 同步（三处双锁之 stdio 臂位）
     public static final String SERVER_VERSION = "1.0.0";
     public static final String SERVER_INSTRUCTIONS =
             "minimal local MCP server: read-only status tool only. "

@@ -45,7 +45,7 @@ spring:
         enabled: false                      # F13 总闸基线 OFF（D-09 双态开态经命令行覆盖取证）
         stdio: false                        # §7 真键位=布尔键 spring.ai.mcp.server.stdio（metadata 实测无 .enabled 后缀）
         protocol: STREAMABLE                # ServerProtocol 枚举实测 {SSE,STREAMABLE,STATELESS}，无 STDIO（I7 第二道闸=f14 Binder 实证）
-        name: d57-local-status-server       # §7 终值（与 LocalStatusTool.SERVER_NAME 同源双锁）
+        name: d57-equipment-status-server   # D57 A10/D-10 甲：设备语义名（与 EquipmentStatusMcpTool.SERVER_NAME、LocalStatusTool.SERVER_NAME 三处双锁）
         version: 1.0.0                      # §7 终值
         type: SYNC                          # metadata 在册键（SYNC/ASYNC）
         request-timeout: 3s                 # §7 终值（F13）

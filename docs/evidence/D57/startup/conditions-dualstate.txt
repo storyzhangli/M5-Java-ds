@@ -1,0 +1,12 @@
+- @ConditionalOnClass found required class 'jakarta.servlet.ServletRegistration' (OnClassCondition)
+DispatcherServletAutoConfiguration.DispatcherServletRegistrationConfiguration matched:
+- DispatcherServlet Registration did not find servlet registration bean (DispatcherServletAutoConfiguration.DispatcherServletRegistrationCondition)
+DispatcherServletAutoConfiguration.DispatcherServletRegistrationConfiguration#dispatcherServletRegistration matched:
+McpServerAutoConfiguration:
+McpServerTransportConfiguration:
+McpServerTransportConfiguration.McpToolRegistrationConfiguration:
+- Ancestor com.zl.d57.mcp.McpServerTransportConfiguration did not match (ConditionEvaluationReport.AncestorsMatchedCondition)
+StatelessToolCallbackConverterAutoConfiguration:
+ToolCallbackConverterAutoConfiguration:
+- AllNestedConditions 0 matched 2 did not; NestedCondition on ToolCallbackConverterAutoConfiguration.ToolCallbackConverterCondition.ToolCallbackConvertCondition @ConditionalOnProperty (spring.ai.mcp.server.tool-callback-converter=true) found different value in property 'tool-callback-converter'; NestedCondition on ToolCallbackConverterAutoConfiguration.ToolCallbackConverterCondition.McpServerEnabledCondition @ConditionalOnProperty (spring.ai.mcp.server.enabled=true) found different value in property 'enabled' (ToolCallbackConverterAutoConfiguration.ToolCallbackConverterCondition)
+- AnyNestedCondition 1 matched 1 did not; NestedCondition on McpServerAutoConfiguration.NonStatelessServerCondition.StreamableEnabledCondition @ConditionalOnProperty (spring.ai.mcp.server.protocol=STREAMABLE) matched; NestedCondition on McpServerAutoConfiguration.NonStatelessServerCondition.SseEnabledCondition @ConditionalOnProperty (spring.ai.mcp.server.protocol=SSE) found different value in property 'protocol' (McpServerAutoConfiguration.NonStatelessServerCondition)

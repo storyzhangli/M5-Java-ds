@@ -1,0 +1,3 @@
+{"auth":"absent","arm":"boot-no-bearer-initialize","body":"{\"code\":5000,\"msg\":\"系统繁忙，请稍后重试\",\"data\":null}","status":"200"}
+{"auth":"fake-boot-fake-…(prefix only)","arm":"boot-fake-bearer-initialize","body":"{\"code\":5000,\"msg\":\"系统繁忙，请稍后重试\",\"data\":null}","status":"200"}
+{"auth":"absent","arm":"boot-rest-invoke-no-bearer","body":"{\"code\":5000,\"msg\":\"系统繁忙，请稍后重试\",\"data\":null}","status":"200"}

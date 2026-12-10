@@ -1,0 +1,4 @@
+{"resp":"200|{\"code\":4001,\"msg\":\"身份凭据无效或缺失，拒绝访问：AUTH_REQUIRED\",\"data\":null}","arm":"dualtrue-no-bearer-initialize","auth":"absent"}
+{"resp":"200|{\"code\":4001,\"msg\":\"身份凭据无效或缺失，拒绝访问：AUTH_STORE_UNAVAILABLE\",\"data\":null}","arm":"dualtrue-fake-bearer-initialize","auth":"Bearer boot-fake-…(sha256-prefix-only)"}
+{"resp":"200|{\"code\":4001,\"msg\":\"身份凭据无效或缺失，拒绝访问：AUTH_STORE_UNAVAILABLE\",\"data\":null}","arm":"dualtrue-fake-bearer-sessionless-note"}
+{"resp":"200|{\"code\":4001,\"msg\":\"身份凭据无效或缺失，拒绝访问：AUTH_REQUIRED\",\"data\":null}","arm":"dualtrue-rest-invoke-no-bearer"}

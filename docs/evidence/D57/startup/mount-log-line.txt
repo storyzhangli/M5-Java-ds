@@ -1,0 +1,3 @@
+2026-12-10 16:32:46.260 [34mINFO [0;39m [main] [traceId=] [36mc.z.d.m.McpServerTransportConfiguration[0;39m - d57_mcp_tool_spec_registered endpoint=/api/v1/mcp tool=get_device_status
+2026-12-10 16:32:47.431 [34mINFO [0;39m [main] [traceId=] [36mo.s.b.w.e.tomcat.TomcatWebServer[0;39m - Tomcat started on port 9090 (http) with context path '/'
+2026-12-10 16:32:47.455 [34mINFO [0;39m [main] [traceId=] [36mcom.zl.d57.D57SpringAiApplication[0;39m - Started D57SpringAiApplication in 9.563 seconds (process running for 10.875)

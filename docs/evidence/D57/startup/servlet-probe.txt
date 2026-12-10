@@ -1,0 +1,6 @@
+# D57 servlet-probe 结论（A6，直接回答 D56-U12）
+
+- 问题（D56 遗留）：webmvc 两构件 DIR_ABSENT 时，MCP Streamable HTTP 服务面在 Spring Boot 3.5.16 内能否经 SDK servlet 传输类自注册达成？
+- 结论：**可行（PASS）**。`HttpServletStreamableServerTransportProvider`（mcp-core:0.18.3，extends HttpServlet）+ `ServletRegistrationBean(transport,"/api/v1/mcp")` 在测试轨（run10+，RANDOM_PORT，8/8）与生产进程（boot1b，9090，四臂+conditions 全 matched）双态完成 initialize/tools-list/tools-call 全链，零新依赖（servlet-api 经 tomcat-embed-core:10.1.55 compile 传递）。
+- 附带条件三条：①securityValidator Host 白名单须含 : 端口通配（坑见 D57-02#1）；②server 装配让位 autoconfig 防双枚（ADR §3）；③工具投喂须 List 声明形态（D57-02#3）。
+- D56 三选回答：甲案成立→无需联网补件、无需降级接受、不再顺延。

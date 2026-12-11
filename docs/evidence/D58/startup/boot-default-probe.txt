@@ -1,0 +1,5 @@
+DEFAULT-ARM initialize :: HTTP 200 :: {"code":5000,"msg":"系统繁忙，请稍后重试","data":null}
+DEFAULT-ARM tools/list :: HTTP 200 :: {"code":5000,"msg":"系统繁忙，请稍后重试","data":null}
+DEFAULT-ARM resources/list :: HTTP 200 :: {"code":5000,"msg":"系统繁忙，请稍后重试","data":null}
+DEFAULT-ARM prompts/list :: HTTP 200 :: {"code":5000,"msg":"系统繁忙，请稍后重试","data":null}
+DB :: templates=ERROR 1146 (42S02) at line 1: Table 'ai_db.d58_prompt_template' doesn't exist versions= docs= chunks=

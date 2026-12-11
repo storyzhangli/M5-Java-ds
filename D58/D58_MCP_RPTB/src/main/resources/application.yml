@@ -54,6 +54,11 @@ spring:
         # A6 关断真键：不在 metadata 24 键册（javap -v ToolCallbackConverterCondition
         # havingValue=true matchIfMissing=true 实测）——"不在册即真键"防误判混写（§13 死路 13）
         tool-callback-converter: false      # I1 运行态闸：内环 ToolCallback→SyncToolSpecification 零转换
+        capabilities:                         # D58 §7 四键显式（D-04 甲；autoconfig Capabilities 嵌套类实测消费位 F07）
+          resource: false                     # 本代净新增面基线 OFF——关态 autoconfig 不声明，调用实测 -32601（sdk-probe P9/P10，I7）
+          prompt: false                       # 本代净新增面基线 OFF（开态臂经测试/命令行覆盖取证，禁改主 yml 缺省语义）
+          tool: true                          # D57 在役面语义显式化（原键缺席=默认，显式钉住防默认漂移；hello tools 声明零变化）
+          completion: false                   # metadata 在册键显式 false（本代零 completion 面）
       client:
         enabled: false                      # 外环零实连。实测 client 13 键无 stdio.enabled 位——
                                             # §7 表内"client.stdio.enabled=false"修正为本键
@@ -447,6 +452,11 @@ app:
   #   ① allow-write（本段，部署侧）
   #   ② write-allowed-tools ∩ ToolCatalog.WRITE_ALLOWED_TOOLS（Java 权威白名单，配置不得扩权）
   #   ③ 非 prod profile（装配点 Environment 判定）
+  mcp:                                      # D58 §7 app 面三键（D-05 甲：无 Properties 类，仅供 §6.3 件2/件3 三键闸直读）
+    exposure:
+      enabled: false                        # 暴露面总闸（§4 裁决一：与 spring.ai.mcp.server.enabled 及子面键三 AND）
+      resources: false                      # 资源面基线 OFF——关态=件2 类整体不装配（零 bean，I7）
+      prompts: false                        # Prompt 面基线 OFF——关态=件3 类整体不装配（零 bean，I7）
   # 第四闸（任务书 §4，与三闸正交）：审批动词结构性不入工具面——
   #   J1 目录名命中 ToolCatalog.APPROVAL_VERB_TOKENS 即拒载；J2 schema 属性含审批字段拒载；
   #   J3 write-allowed-tools 含审批动词即 TOOL_CONFIG_INVALID。判据全部写死 Java，不入配置。

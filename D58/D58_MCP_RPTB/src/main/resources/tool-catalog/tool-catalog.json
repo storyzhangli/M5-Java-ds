@@ -1,7 +1,7 @@
 {
   "catalogVersion": "v7",
   "catalogId": "d58-tool-catalog",
-  "module": "D58/D58_MCP_PAVB",
+  "module": "D58/D58_MCP_RPTB",
   "updatedAt": "2026-12-04",
   "policy": {
     "riskLevels": ["R1_READONLY_STATIC", "R2_READONLY_SCOPED", "R3_WRITE_FORBIDDEN", "R4_WRITE_SCOPED"],

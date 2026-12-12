@@ -11,6 +11,7 @@ import com.zl.d59.service.AiChatService;
 import com.zl.d59.service.ChatInvocation;
 import com.zl.d59.service.StreamChunk;
 import com.zl.d59.service.ThinkingSettings;
+import com.zl.d59.mcp.D59McpToolBundle;
 import com.zl.d59.tool.callback.CatalogToolCallbackProvider;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.chat.client.ChatClient;
@@ -23,6 +24,7 @@ import org.springframework.ai.chat.model.ChatResponse;
 import org.springframework.ai.chat.prompt.Prompt;
 import org.springframework.ai.deepseek.DeepSeekAssistantMessage;
 import org.springframework.ai.deepseek.DeepSeekChatOptions;
+import org.springframework.ai.tool.ToolCallback;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Service;
@@ -92,6 +94,27 @@ public class DeepSeekAiChatService implements AiChatService {
     /** 诊断面：当前是否已挂载模型侧工具（文档与 T-L 断言用）。 */
     public boolean isModelFacingMounted() {
         return modelFacingToolCallbacks != null;
+    }
+
+    /**
+     * D59 R01｜MCP 设备工具束（第二可选注入口，裁决三合规形态）。
+     *
+     * <p>{@code spring.ai.mcp.client.enabled=true} 时由 {@code McpClientBridgeConfiguration}
+     * 产出并以<b>可选 setter</b> 注入（与 modelFacing 同纪律：未开即 null，零差异）。
+     * 注入的是 bundle（非 ToolCallback/Provider bean——守卫 L236/L246 不受影响），
+     * 消费点唯一在 {@link #buildModelOptions(String)} 的数组并入。</p>
+     */
+    private volatile D59McpToolBundle mcpDeviceTools;
+
+    /** 注入 MCP 设备工具束（{@code required = false}：client 关断时 Bean 不存在，容器仍须能起）。 */
+    @Autowired(required = false)
+    public void setMcpDeviceTools(D59McpToolBundle bundle) {
+        this.mcpDeviceTools = bundle;
+    }
+
+    /** 诊断面：MCP 设备面是否已挂载（D59 T-* 断言用）。 */
+    public boolean isMcpDeviceMounted() {
+        return mcpDeviceTools != null && !mcpDeviceTools.callbacks().isEmpty();
     }
 
     public DeepSeekAiChatService(
@@ -396,14 +419,27 @@ public class DeepSeekAiChatService implements AiChatService {
      */
     private DeepSeekChatOptions buildModelOptions(String effectiveModel) {
         CatalogToolCallbackProvider provider = this.modelFacingToolCallbacks;
-        if (provider == null) {
+        D59McpToolBundle bundle = this.mcpDeviceTools;
+        if (provider == null && bundle == null) {
             return DeepSeekChatOptions.builder().model(effectiveModel).build();
         }
-        // 链轴起点：一次模型请求 = 一条 chainId，本请求内工具回调各跳归入该链。
-        provider.beginChain();
+        // D59 R01（裁决三/裁决五甲）：合并序=catalog 在前、MCP 设备束在后；
+        // 零差异承诺＝bundle 未注入（client.enabled=false）时逐字回落原表达式语义。
+        List<ToolCallback> merged = new ArrayList<>();
+        if (provider != null) {
+            // 链轴起点：一次模型请求 = 一条 chainId，本请求内工具回调各跳归入该链。
+            provider.beginChain();
+            merged.addAll(List.of(provider.getToolCallbacks()));
+        }
+        if (bundle != null) {
+            merged.addAll(bundle.callbacks());
+        }
+        if (merged.isEmpty()) {
+            return DeepSeekChatOptions.builder().model(effectiveModel).build();
+        }
         return DeepSeekChatOptions.builder()
                 .model(effectiveModel)
-                .toolCallbacks(List.of(provider.getToolCallbacks()))
+                .toolCallbacks(merged)
                 .build();
     }
 

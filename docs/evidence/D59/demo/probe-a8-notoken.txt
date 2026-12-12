@@ -1,0 +1,10 @@
+PROBE|BUILT|initialized=false
+12:47:33.633 [HttpClient-1-Worker-0] INFO io.modelcontextprotocol.client.LifecycleInitializer -- Server response with Protocol: 2025-11-25, Capabilities: ServerCapabilities[completions=null, experimental=null, logging=LoggingCapabilities[], prompts=null, resources=null, tools=ToolCapabilities[listChanged=true]], Info: Implementation[name=d59-equipment-status-server, title=null, version=1.0.0] and Instructions null
+PROBE|INIT|ok|serverInfo=d59-equipment-status-server|protocol=2025-11-25
+PROBE|ISINIT|true=true
+PROBE|TOOLS|get_device_status
+PROBE|CALL|isError=true|content=[TextContent[annotations=null, text={"toolName":"get_device_status","status":"DENIED","reasonCode":"TOOL_DENIED_CONTEXT","message":"denied","items":[],"totalCount":0}, meta=null]]
+PROBE|PING|ok|{}
+PROBE|CLOSED
+PROBE|DONE
+

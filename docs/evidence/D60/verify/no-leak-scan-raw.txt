@@ -1,0 +1,80 @@
+D60 A20 hygiene + cross-repo-ban scan
+generated-utc=2026-12-13T09:25:15Z
+scope-roots=3
+files-scanned=493
+binary-undecodable-skipped follows type assertion below
+HIT|D4-table-name|D60\D60_MCP_IAATB\src\main\java\com\zl\d60\access\AuthPrincipal.java:9|* 凭据表行投影（d60_auth_principal，只读）。token 明文永不进入本对象——表里只有 SHA-256。
+HIT|D4-table-name|D60\D60_MCP_IAATB\src\main\java\com\zl\d60\access\AuthTokenHasher.java:9|* Bearer token → SHA-256 小写 hex（与 d60_auth_principal.token_sha256 同口径）。
+HIT|D4-table-name|D60\D60_MCP_IAATB\src\main\java\com\zl\d60\access\PrincipalRepository.java:22|+ " FROM d60_auth_principal WHERE token_sha256 = ?";
+HIT|I9-cred-plain|D60\D60_MCP_IAATB\src\main\java\com\zl\d60\e2e\E2eScenarioRunner.java:267|"fixture-e2e-token-user-a");
+HIT|D4-table-name|D60\D60_MCP_IAATB\src\main\java\com\zl\d60\e2e\PermissionMatrixRunner.java:14|* 返回 HTTP 状态码 + 业务拒绝码实码），审计行经 {@link AuditProbe}（d60_admin_audit 直查），
+HIT|D4-table-name|D60\D60_MCP_IAATB\src\main\java\com\zl\d60\e2e\PermissionMatrixRunner.java:31|/** 审计行探针：d60_admin_audit 是否存在指定 action 行。 */
+HIT|I9-cred-plain|D60\D60_MCP_IAATB\src\main\java\com\zl\d60\e2e\PermissionMatrixRunner.java:70|private static final String TOKEN_ADMIN = "fixture-e2e-token-admin-a";
+HIT|I9-cred-plain|D60\D60_MCP_IAATB\src\main\java\com\zl\d60\e2e\PermissionMatrixRunner.java:71|private static final String TOKEN_USER_A = "fixture-e2e-token-user-a";
+HIT|I9-cred-plain|D60\D60_MCP_IAATB\src\main\java\com\zl\d60\e2e\PermissionMatrixRunner.java:72|private static final String TOKEN_USER_A2 = "fixture-e2e-token-user-a2";
+HIT|I9-cred-plain|D60\D60_MCP_IAATB\src\main\java\com\zl\d60\e2e\PermissionMatrixRunner.java:73|private static final String TOKEN_USER_B = "fixture-e2e-token-user-b";
+HIT|I9-cred-plain|D60\D60_MCP_IAATB\src\main\java\com\zl\d60\e2e\PermissionMatrixRunner.java:74|private static final String TOKEN_DISABLED = "fixture-e2e-token-disabled-a";
+HIT|I9-cred-plain|D60\D60_MCP_IAATB\src\main\java\com\zl\d60\e2e\PermissionMatrixRunner.java:75|private static final String TOKEN_EXPIRED = "fixture-e2e-token-expired-a";
+HIT|I9-cred-plain|D60\D60_MCP_IAATB\src\main\java\com\zl\d60\e2e\PermissionMatrixRunner.java:110|ProbeResponse r = http.postSearch("E2E 权限矩阵探测", "fixture-e2e-token-not-existing");
+HIT|D4-table-name|D60\D60_MCP_IAATB\src\main\java\com\zl\d60\e2e\PermissionMatrixRunner.java:155|// d60_admin_audit 不写拒绝行（拒绝面由异常链/4001 响应体留痕）。
+HIT|D4-table-name|D60\D60_MCP_IAATB\src\main\java\com\zl\d60\e2e\PermissionMatrixRunner.java:174|"放行 + d60_admin_audit 落行 DOC_DELETE",
+HIT|D4-table-name|D60\D60_MCP_IAATB\src\main\java\com\zl\d60\knowledge\sync\AdminAuditRepository.java:10|* d60_admin_audit 写入层（参数化 INSERT；仅 enabled 装配链引用）。
+HIT|D4-table-name|D60\D60_MCP_IAATB\src\main\java\com\zl\d60\knowledge\sync\AdminAuditRepository.java:21|String sql = "INSERT INTO d60_admin_audit"
+HIT|D4-table-name|D60\D60_MCP_IAATB\src\main\java\com\zl\d60\knowledge\sync\AdminAuditRepository.java:36|"SELECT COUNT(*) FROM d60_admin_audit WHERE target_document_id LIKE ?",
+HIT|D3-sql|D60\D60_MCP_IAATB\src\main\java\com\zl\d60\knowledge\sync\AdminAuditRepository.java:43|"DELETE FROM d60_admin_audit WHERE target_document_id = ?", targetDocumentId);
+HIT|D4-table-name|D60\D60_MCP_IAATB\src\main\java\com\zl\d60\knowledge\sync\AdminAuditRepository.java:43|"DELETE FROM d60_admin_audit WHERE target_document_id = ?", targetDocumentId);
+HIT|D4-table-name|D60\D60_MCP_IAATB\src\main\java\com\zl\d60\knowledge\sync\AdminAuditRow.java:8|* d60_admin_audit 行投影（特权操作审计留痕，随 access.enabled 门禁装配）。
+HIT|D3-sql|D60\D60_MCP_IAATB\src\main\java\com\zl\d60\knowledge\sync\DocumentSyncRepository.java:187|return jdbcTemplate.update("DELETE FROM d60_document_sync WHERE document_id = ?",
+HIT|D4-table-name|D60\D60_MCP_IAATB\src\main\java\com\zl\d60\knowledge\table\TableController.java:28|* 重抽取写面 requireAdmin + d60_admin_audit action=TABLE_EXTRACT；
+HIT|D3-sql|D60\D60_MCP_IAATB\src\main\java\com\zl\d60\knowledge\table\TableRecordRepository.java:88|"DELETE FROM d60_table_extract WHERE document_id = ? AND version = ?",
+HIT|D3-sql|D60\D60_MCP_IAATB\src\main\java\com\zl\d60\knowledge\table\TableRecordRepository.java:99|"DELETE FROM d60_table_extract WHERE document_id = ?", documentId);
+HIT|D3-sql|D60\D60_MCP_IAATB\src\main\java\com\zl\d60\knowledge\vectorindex\repository\VectorChunkRepository.java:143|"DELETE FROM vector_index_task WHERE document_id = ? AND version = ?",
+HIT|D3-sql|D60\D60_MCP_IAATB\src\main\java\com\zl\d60\knowledge\vectorindex\repository\VectorChunkRepository.java:149|"DELETE FROM vector_index_task WHERE document_id = ?", documentId);
+HIT|D3-sql|D60\D60_MCP_IAATB\src\main\java\com\zl\d60\knowledge\vectorindex\repository\VectorChunkRepository.java:206|"DELETE FROM vector_chunk_index WHERE document_id = ? AND version = ?",
+HIT|D3-sql|D60\D60_MCP_IAATB\src\main\java\com\zl\d60\knowledge\vectorindex\repository\VectorChunkRepository.java:212|"DELETE FROM vector_chunk_index WHERE document_id = ?", documentId);
+HIT|D3-sql|D60\D60_MCP_IAATB\src\main\java\com\zl\d60\knowledge\vectorindex\repository\VectorChunkRepository.java:216|return jdbcTemplate.update("DELETE FROM vector_chunk_index WHERE chunk_id = ?", chunkId);
+HIT|D3-sql|D60\D60_MCP_IAATB\src\main\java\com\zl\d60\knowledge\vectorindex\repository\VectorChunkRepository.java:306|"DELETE FROM vector_chunk_index WHERE document_id = ? AND version = ?"
+HIT|D4-table-name|D60\D60_MCP_IAATB\src\main\java\com\zl\d60\tool\config\ToolBudgetPolicy.java:28|*     {@code two_auth_principal}（须建表，L1 禁未授权 DDL）→ 本类只固化近似口径并
+HIT|D3-sql|D60\D60_MCP_IAATB\src\main\java\com\zl\d60\tool\spare\TwoSparePartStockRepository.java:116|return jdbcTemplate.update("DELETE FROM " + STOCK_TABLE + " WHERE part_code LIKE ?",
+HIT|D3-sql|D60\D60_MCP_IAATB\src\main\java\com\zl\d60\two\TwoVectorChunkRepository.java:153|"DELETE FROM " + TASK_TABLE + " WHERE document_id = ? AND version = ?",
+HIT|D3-sql|D60\D60_MCP_IAATB\src\main\java\com\zl\d60\two\TwoVectorChunkRepository.java:160|"DELETE FROM " + TASK_TABLE + " WHERE document_id = ?", documentId);
+HIT|D3-sql|D60\D60_MCP_IAATB\src\main\java\com\zl\d60\two\TwoVectorChunkRepository.java:220|"DELETE FROM " + CHUNK_TABLE + " WHERE document_id = ? AND version = ?",
+HIT|D3-sql|D60\D60_MCP_IAATB\src\main\java\com\zl\d60\two\TwoVectorChunkRepository.java:227|"DELETE FROM " + CHUNK_TABLE + " WHERE document_id = ?", documentId);
+HIT|D3-sql|D60\D60_MCP_IAATB\src\main\java\com\zl\d60\two\TwoVectorChunkRepository.java:233|"DELETE FROM " + CHUNK_TABLE + " WHERE chunk_id = ?", chunkId);
+HIT|D3-sql|D60\D60_MCP_IAATB\src\main\java\com\zl\d60\two\TwoVectorChunkRepository.java:313|"DELETE FROM " + CHUNK_TABLE + " WHERE document_id = ? AND version = ?"
+HIT|D4-table-name|D60\D60_MCP_IAATB\src\main\resources\application.yml:416|# enabled=true：Authorization Bearer → SHA-256 → d60_auth_principal → AuthContext，
+HIT|D3-sql|D60\D60_MCP_IAATB\src\main\resources\db\schema-chat-history.sql:3|-- 可安全重复执行：CREATE TABLE IF NOT EXISTS，不会删除或覆盖任何已有数据。
+HIT|D3-sql|D60\D60_MCP_IAATB\src\main\resources\db\schema-chat-history.sql:10|CREATE TABLE IF NOT EXISTS `chat_session` (
+HIT|D3-sql|D60\D60_MCP_IAATB\src\main\resources\db\schema-chat-history.sql:30|CREATE TABLE IF NOT EXISTS `chat_message` (
+HIT|D3-sql|D60\D60_MCP_IAATB\src\main\resources\db\schema-knowledge-document.sql:2|-- Safe to re-run: only CREATE TABLE IF NOT EXISTS; no data deletion.
+HIT|D3-sql|D60\D60_MCP_IAATB\src\main\resources\db\schema-knowledge-document.sql:4|CREATE TABLE IF NOT EXISTS `knowledge_document` (
+HIT|D3-sql|D60\D60_MCP_IAATB\src\main\resources\db\schema-knowledge-document.sql:28|CREATE TABLE IF NOT EXISTS `knowledge_document_content` (
+HIT|D3-sql|D60\D60_MCP_IAATB\src\main\resources\db\schema-knowledge-document.sql:41|CREATE TABLE IF NOT EXISTS `knowledge_document_page` (
+HIT|D3-sql|D60\D60_MCP_IAATB\src\main\resources\db\schema-knowledge-document.sql:61|ALTER TABLE `knowledge_document`
+HIT|D3-sql|D60\D60_MCP_IAATB\src\main\resources\db\schema-knowledge-document.sql:64|ALTER TABLE `knowledge_document_content`
+HIT|D3-sql|D60\D60_MCP_IAATB\src\main\resources\db\schema-knowledge-document.sql:66|ALTER TABLE `knowledge_document_page`
+HIT|D3-sql|D60\D60_MCP_IAATB\src\main\resources\db\schema-prompt-template.sql:3|-- 可安全重复执行：CREATE TABLE IF NOT EXISTS，不会删除或覆盖任何已有数据。
+HIT|D3-sql|D60\D60_MCP_IAATB\src\main\resources\db\schema-prompt-template.sql:8|CREATE TABLE IF NOT EXISTS `prompt_template` (
+HIT|D3-sql|D60\D60_MCP_IAATB\src\main\resources\db\schema-prompt-template.sql:32|CREATE TABLE IF NOT EXISTS `prompt_template_version` (
+HIT|D3-sql|D60\D60_MCP_IAATB\src\main\resources\db\schema-two-spare-part-stock.sql:3|-- 安全：仅 CREATE TABLE IF NOT EXISTS；无 DROP；不改任何历史表；无历史数据 DELETE（D-13②）。
+HIT|D3-sql|D60\D60_MCP_IAATB\src\main\resources\db\schema-two-spare-part-stock.sql:17|CREATE TABLE IF NOT EXISTS `two_spare_part_stock` (
+HIT|D3-sql|D60\D60_MCP_IAATB\src\main\resources\db\schema-two-ticket-approval.sql:5|--   ① 本文件仅 CREATE TABLE IF NOT EXISTS 一条语句，无 DROP / TRUNCATE / ALTER / DELETE；
+HIT|D3-sql|D60\D60_MCP_IAATB\src\main\resources\db\schema-two-ticket-approval.sql:20|CREATE TABLE IF NOT EXISTS `two_ticket_approval` (
+HIT|D3-sql|D60\D60_MCP_IAATB\src\main\resources\db\schema-two-ticket-draft.sql:5|--   1. 仅 CREATE TABLE IF NOT EXISTS；无 DROP / TRUNCATE / ALTER；
+HIT|D3-sql|D60\D60_MCP_IAATB\src\main\resources\db\schema-two-ticket-draft.sql:27|CREATE TABLE IF NOT EXISTS `two_ticket_draft` (
+HIT|D3-sql|D60\D60_MCP_IAATB\src\main\resources\db\schema-vector-index.sql:4|-- 本脚本幂等（CREATE TABLE IF NOT EXISTS），可安全重复执行；不删除任何已有表与数据。
+HIT|D3-sql|D60\D60_MCP_IAATB\src\main\resources\db\schema-vector-index.sql:25|CREATE TABLE IF NOT EXISTS `vector_index_task` (
+HIT|D3-sql|D60\D60_MCP_IAATB\src\main\resources\db\schema-vector-index.sql:56|CREATE TABLE IF NOT EXISTS `vector_chunk_index` (
+HIT|D4-table-name|D60\D60_MCP_IAATB\src\main\resources\tool-catalog\permission-side-effect-matrix.json:234|"HTTP 面真实身份端到端（依赖 d60_auth_principal 凭据表未建，A5 授权后补，N4/D-09）",
+HIT|D4-table-name|D60\D60_MCP_IAATB\src\main\resources\tool-catalog\permission-side-effect-matrix.json:239|"库存身份表命名迁移 d60_auth_principal→two_auth_principal（D-18 冻结：建 two_ 表代码读不到、建 d60_ 表违新规——单列 的 A8 授权项）"
+HIT|D4-table-name|D60\D60_MCP_IAATB\src\main\resources\tool-catalog\permission-side-effect-matrix.json:239|"库存身份表命名迁移 d60_auth_principal→two_auth_principal（D-18 冻结：建 two_ 表代码读不到、建 d60_ 表违新规——单列 的 A8 授权项）"
+HIT|D3-sql|D60\D60_MCP_IAATB\src\main\resources\tool-catalog\tool-catalog.json:157|"evidenceAnchor": "库层证据 docs/evidence/D60/db/（SHOW CREATE TABLE＋真实 1062 捕获）；并发证据 docs/evidence/D60/concurrency/parallel-
+HIT|D2-abs-path|D60\D60_MCP_IAATB\src\test\java\com\zl\d60\mcp\McpWhitelistAndFrameShapeTest.java:225|assertFalse(json.contains("E:\\") || json.contains("C:\\"), "帧内出现绝对路径");
+HIT|D4-table-name|D60\D60_MCP_IAATB\src\test\resources\application-e2e.yml:4|# principal 夹具表 d60_auth_principal 由 temp_docs/D60/ddl 脚本先建后 INSERT（P01–P10 预期先冻结）。
+total-hits=68
+skipped-count=9
+skipped-type|.js|count=4
+skipped-type|.css|count=1
+skipped-type|.example|count=1
+skipped-type|.html|count=3
+VERDICT=DIRTY

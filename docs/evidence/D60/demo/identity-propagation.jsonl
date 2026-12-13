@@ -1,0 +1,12 @@
+{"seq":1,"dir":"out|","transport":"POST","bearerState":"present","identity":"U-BOB","sessionHeaderState":"absent","source":"McpClientIdentityFrameTest/loopback-127.0.0.1"}
+{"seq":2,"dir":"out|","transport":"GET","bearerState":"present","identity":"U-BOB","sessionHeaderState":"absent","source":"McpClientIdentityFrameTest/loopback-127.0.0.1"}
+{"seq":3,"dir":"out|","transport":"POST","bearerState":"present","identity":"U-CAROL","sessionHeaderState":"absent","source":"McpClientIdentityFrameTest/loopback-127.0.0.1"}
+{"seq":4,"dir":"out|","transport":"POST","bearerState":"absent","identity":"NO-HEADER","sessionHeaderState":"absent","source":"McpClientIdentityFrameTest/loopback-127.0.0.1"}
+{"seq":5,"dir":"out|","transport":"GET","bearerState":"absent","identity":"NO-HEADER","sessionHeaderState":"absent","source":"McpClientIdentityFrameTest/loopback-127.0.0.1"}
+{"seq":6,"dir":"out|","transport":"POST","bearerState":"absent","identity":"NO-HEADER","sessionHeaderState":"absent","source":"McpClientIdentityFrameTest/loopback-127.0.0.1"}
+{"seq":7,"dir":"out|","transport":"GET","bearerState":"absent","identity":"NO-HEADER","sessionHeaderState":"absent","source":"McpClientIdentityFrameTest/loopback-127.0.0.1"}
+{"seq":8,"dir":"out|","transport":"POST","bearerState":"present","identity":"U-ALICE","sessionHeaderState":"absent","source":"McpClientIdentityFrameTest/loopback-127.0.0.1"}
+{"seq":9,"dir":"out|","transport":"GET","bearerState":"present","identity":"U-ALICE","sessionHeaderState":"absent","source":"McpClientIdentityFrameTest/loopback-127.0.0.1"}
+{"seq":10,"dir":"out|","transport":"POST","bearerState":"present","identity":"SERVICE-ACCOUNT","sessionHeaderState":"absent","source":"McpClientIdentityFrameTest/loopback-127.0.0.1"}
+{"seq":11,"dir":"out|","transport":"GET","bearerState":"present","identity":"SERVICE-ACCOUNT","sessionHeaderState":"absent","source":"McpClientIdentityFrameTest/loopback-127.0.0.1"}
+{"seq":12,"dir":"summary","userAssertedFrames":3,"serviceAccountFrames":2,"noHeaderFrames":4,"perArmLastSource":["none","user","no-header","no-header","user","none","none","none","none","service-account"],"note":"counters are cumulative across arms; per-arm reset happens in @AfterEach","frameTotal":11,"distinctIdentities":["NO-HEADER","SERVICE-ACCOUNT","U-ALICE","U-BOB","U-CAROL"]}

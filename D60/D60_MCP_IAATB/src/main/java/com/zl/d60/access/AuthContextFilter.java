@@ -86,10 +86,13 @@ public class AuthContextFilter extends OncePerRequestFilter {
             }
             established = principal.toContext();
             AuthContextHolder.set(established);
+            // D60 R1-a：Bearer 原文入请求态载体，供 MCP client 以调用者身份出帧（全仓唯一写入点）
+            McpBearerContext.set(token);
             request.setAttribute(REQUEST_ATTRIBUTE, established);
             chain.doFilter(request, response);
         } finally {
             AuthContextHolder.clear();
+            McpBearerContext.clear();
         }
     }
 

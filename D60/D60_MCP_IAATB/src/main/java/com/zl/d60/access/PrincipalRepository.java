@@ -19,7 +19,7 @@ public class PrincipalRepository {
 
     private static final String SELECT_BY_HASH =
             "SELECT token_sha256, user_id, tenant_id, dept_id, device_scopes, role, enabled, expires_at"
-                    + " FROM d60_auth_principal WHERE token_sha256 = ?";
+                    + " FROM two_auth_principal WHERE token_sha256 = ?";
 
     private final JdbcTemplate jdbcTemplate;
 

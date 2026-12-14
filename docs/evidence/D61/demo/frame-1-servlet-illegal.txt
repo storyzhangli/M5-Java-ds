@@ -1,0 +1,38 @@
+D61 帧件 1／servlet 面非法帧裸投（脱敏转录）
+采集件：src/test/java/com/zl/d61/mcp/McpIllegalFrameInjectionTest.java
+载体：真实生产同款 transport（HttpServletStreamableServerTransportProvider）＋ MockHttpServletRequest（setAsyncSupported(true)）
+脱敏纪律：不含任何 Authorization 值；身份头一律写作 "<header-present>"；错误体仅转录结构键与长度，不转录堆栈原文（I10／DEF-D61-02 只登记事实）
+
+# 基线（F46）
+REQ  POST /api/v1/mcp
+     Mcp-Protocol-Version: 2025-06-18
+     {"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"d61-probe","version":"R01"}}}
+RESP 200
+     Mcp-Session-Id: <sid>            # 新增，长度 32
+     {"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2025-06-18","capabilities":{"tools":{"listChanged":false}},"serverInfo":{...}}}
+观测：id 原样回填；版本原样协商（servlet 面声明集＝[2024-11-05, 2025-03-26, 2025-06-18, 2025-11-25]）
+
+# 臂 A：非 JSON 字节体（F42）
+REQ  POST /api/v1/mcp   Mcp-Session-Id: <sid>
+     body = "not-json@@@@"
+RESP 400
+随后同会话合法帧：RESP 200            # 结论：既有会话未被污染（与 stdio 面相反）
+错误体结构（键面转录）：{"error":{...,"stackTrace":[<len=... >]},"request":{"body":"<回显原文>"}}
+    → 含完整 stackTrace ＋ 请求原文回显 ⇒ DEF-D61-02（本代只登记，不改输出面）
+
+# 臂 B：缺 jsonrpc 字段（F44）
+REQ  POST /api/v1/mcp   Mcp-Session-Id: <sid>
+     {"id":3,"method":"tools/list","params":{}}
+RESP 200  且回 id=3 的工具列表          # 本 SDK 面照被执行 ⇒ 协议宽容，禁写成"已拒收"（DEF-D61-05）
+
+# 臂 C：未知 method（F47）
+RESP 200  Content-Type: text/event-stream;charset=UTF-8
+     data: {"jsonrpc":"2.0","id":7,"error":{"code":-32601,"message":"..."}}   # 错误码在帧内，可判别
+
+# 臂 D：通知帧（无 id）（F57）
+RESP 202  bodyBytes=0
+
+# 臂 E：非 UTF-8 字节 / 超长体 / 非法 Host·Origin
+非 UTF-8        → RESP 400（未升级 500）                                   （F58）
+200 KB 填充体    → RESP 200，respBytes=100，零原文回显                        （F59）
+非白名单 Host    → RESP 421／Origin 非法 → 403，且先于协议解析发生            （F52）

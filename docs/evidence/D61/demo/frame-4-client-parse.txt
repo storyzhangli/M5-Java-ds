@@ -1,0 +1,22 @@
+D61 帧件 4／客户端解析面（层 2 反证，脱敏转录）
+采集件：McpIllegalFrameInjectionTest（层 2 四臂）＋ McpTimeoutThreeRulersTest（尺3 在册形态臂）
+载体：真 McpSyncClient（生产同款 HttpClientStreamableHttpTransport）× McpLoopbackStub 可编程返回
+
+# 臂 1：截断 JSON（F51）
+STUB RESP  {"jsonrpc":"2.0","id":1,"result":{"prot
+观测　　　 java.lang.RuntimeException（解析失败）      ⇒ 不洗成成功结果
+
+# 臂 2：JSON-RPC error 对象（F45）
+STUB RESP  {"jsonrpc":"2.0","id":1,"error":{"code":-32603,"message":"boom"}}
+观测　　　 RuntimeException（协议错误上抛，不被吞）
+
+# 臂 3：id 类型错配（F54）
+STUB RESP  {"jsonrpc":"2.0","id":"1","result":{...}}   # 字符串 id 对数字 id 请求
+观测　　　 RuntimeException ／ **1506 ms 有界**（未演化成 SDK 默认 8000 ms 阻塞）
+
+# 臂 4：业务信封伪装（HTTP 200 ＋ code 4001）（F60／F97）
+STUB RESP  HTTP 200  {"code":4001,"msg":"...","data":null}
+观测（解析面）RuntimeException ／ frames.status=200     # 传输层判成功、解析层失败（在册 S13 形态）
+观测（时长面）910 ms 受 initializationTimeout 约束
+前代对照　docs\evidence\D59\demo\probe-a6-access-on-noauth.txt（108 行，4001 信封＋约 8 s 阻塞原始帧）
+ ⇒ 跨代 Δ：同一形态本代由 8000 ms 收敛到 910 ms，根因是本代把尺3 显式化（非 SDK 行为变化）

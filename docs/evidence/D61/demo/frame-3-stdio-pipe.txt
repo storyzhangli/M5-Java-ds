@@ -1,0 +1,32 @@
+D61 帧件 3／stdio 管道面（脱敏转录）
+采集件：McpStdioPipeFaultTest ＋ 探针 docs\temp_docs\D61\D61ProbeStdio.java（同进程三参构造管道，D-09 甲）
+形制：new StdioServerTransportProvider(mapper, in, out) ＋ McpServer 同步挂工具，逐行写帧、逐行读帧
+
+# 基线（F83）
+REQ  {"jsonrpc":"2.0","id":15,"method":"initialize","params":{"protocolVersion":"2025-06-18",...}}
+RESP 单行 JSON，帧长=348
+     result.protocolVersion = "2024-11-05"        # 客户端声明 2025-06-18 被降级，且 SDK 打 WARN
+版本声明面（F84）：StdioServerTransportProvider.protocolVersions() = [2024-11-05]   # 仅 1 版
+对照（F48）：servlet 面 = [2024-11-05, 2025-03-26, 2025-06-18, 2025-11-25]          # 4 版
+
+# 坏帧（F91）
+REQ  "this-is-not-json"
+观测：随后合法 ping → **无应答**；继续写入 → 抛 java.io.IOException: Read end dead
+⇒ 单条不可解析行使 stdio 入站循环终结 ＝ **DEF-D61-03**
+
+# 空行（F82）
+REQ  ""（仅换行）
+观测：与坏帧同形——后续合法帧无应答（同一 readValue 异常路径）
+⇒ 判据扩展为「**任何不可解析行，含空行**」
+
+# 超长单行（F79）
+REQ  单行 200 KB 填充
+观测：有界处理，回帧数=1，零原文回显
+
+# tools/call 非法枚举（F80）
+REQ  {"jsonrpc":"2.0","id":21,"method":"tools/call","params":{"name":"get_device_status","arguments":{"view":"brief"}}}
+RESP {"...":"...","result":{"isError":true,"content":[{"type":"text","text":"{\"error\":\"invalid_view\"}"}]}}
+观测：**零堆栈**、零绝对路径、零表名 ⇒ 结果层错误面干净（与 servlet 错误面 F56 形成对照）
+
+# 合法枚举面（在册真值）
+view 合法值 = "summary" ／ "catalog"      （"brief" 非法，为前代记忆错值，本代实测更正）

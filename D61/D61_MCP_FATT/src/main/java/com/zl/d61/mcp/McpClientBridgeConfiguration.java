@@ -31,10 +31,20 @@ import java.util.concurrent.atomic.AtomicLong;
  * <p>闸：{@code spring.ai.mcp.client.enabled=true} 才装配（主 yml L63 缺省 false，
  * I7 缺省语义不动；开启只发生在测试 profile/命令行）。本件产出的 bean 类型为
  * {@link McpSyncClient}/{@link McpToolBundle}——与 {@code ToolCallback}/
- * {@code ToolCallbackProvider} 零继承关系，守卫 L182/L208/L236/L246 收集面不受影响
- * （裁决三合规形态）。</p>
+ * {@code ToolCallbackProvider} 零继承关系，守卫收集面不受影响
+ * （裁决三合规形态；D61 现锚 {@code ToolRegistrationGuard} L213-214/L236-238/L242，
+ * 旧句中的 L182/L208/L236/L246 系前代行号，已随前代改动漂移，登记 Δ-D61-13）。</p>
  *
- * <p><b>R1-a 修订（本代改动，取代本段旧口径）</b>：出帧身份优先取自请求态 {@link McpBearerContext}，经 {@code transportContextProvider} 抵达 customizer 的第 5 参 {@code McpTransportContext}；环境位 {@code D61_MCP_CLIENT_TOKEN} 由「唯一身份来源」降级为 「无用户态时的服务账号回落臂」。改造前该第 5 参被整体忽略，全体终端用户共用同一机器身份（confused deputy）。修复论证与实测见 evidence/D61/startup/；下文旧句仅作历史口径。</p>
+ * <p><b>R1-a 修订（前代在册，取代本段旧口径）</b>：出帧身份优先取自请求态 {@link McpBearerContext}，经 {@code transportContextProvider} 抵达 customizer 的第 5 参 {@code McpTransportContext}；环境位 {@code D61_MCP_CLIENT_TOKEN} 由「唯一身份来源」降级为 「无用户态时的服务账号回落臂」。改造前该第 5 参被整体忽略，全体终端用户共用同一机器身份（confused deputy）。修复论证与实测见 evidence/D61/startup/；下文旧句仅作历史口径。</p>
+ *
+ * <p><b>D61 R1-a 补齐（本代改动，D-02 甲）</b>：客户端连接配置面从「只设 requestTimeout」
+ * 扩为<b>三把尺分立且全部可配</b>——新增 {@code spring.ai.mcp.client.connect-timeout}
+ * （TCP 建连，此前未设即走 JDK 无上限默认）与 {@code spring.ai.mcp.client.initialization-timeout}
+ * （握手完成，显式化为 SDK 实测默认 8s＝零行为漂移，但把 D59 实测到的「身份拒绝叠 8s 阻塞」
+ * 变成可登记、可缩短的配置项）；另加 {@code open-connection-on-startup}（默认 false，
+ * 与「bean 创建不握手」的保险丝语义一致）。三枚键的缺省值即本代取证基线，
+ * 实测差集与前代差异登记见 evidence/D61/test/ 与 evidence/D61/adr/。</p>
+ *
  * <p>身份注入通道（裁决四）：token 经环境位 {@code D61_MCP_CLIENT_TOKEN}
  * （Spring placeholder 解析，用户纪律：凭据禁落文件/禁硬编码），空白即不注头——
  * 「无身份 → 4001」负向臂（S6）由此天然可达。</p>
@@ -115,12 +125,22 @@ public class McpClientBridgeConfiguration {
                     String endpoint,
             @Value("${D61_MCP_CLIENT_TOKEN:}") String clientToken,
             @Value("${spring.ai.mcp.client.request-timeout:3s}") Duration requestTimeout,
-            @Value("${spring.ai.mcp.client.name:d61-local-status-client}") String clientName) {
+            @Value("${spring.ai.mcp.client.name:d61-local-status-client}") String clientName,
+            @Value("${spring.ai.mcp.client.connect-timeout:3s}") Duration connectTimeout,
+            @Value("${spring.ai.mcp.client.initialization-timeout:8s}") Duration initializationTimeout,
+            @Value("${spring.ai.mcp.client.open-connection-on-startup:false}") boolean openConnectionOnStartup) {
         final String staticToken = clientToken == null ? "" : clientToken.strip();
-        // R1-a 修复：出帧身份优先取「请求态」断言（ctx 第 5 参，改造前该参数被整体忽略），
+        // R1-a 修复（前代在册）：出帧身份优先取「请求态」断言（ctx 第 5 参），
         // 静态服务账号位退为回落臂——它代表机器身份，不再是全体终端用户的共用身份。
+        // D61 R1-a 补齐：三把尺分立显式化——connectTimeout（TCP 建连）此前未设，
+        // 走 JDK 默认（无上限），无服务端监听时只能等操作系统拒连；显式给定后建连失败
+        // 可预期时限。initializationTimeout 显式写为 SDK 实测默认 8s（零行为漂移，只为让
+        // 该值可配、可在故障报告里成文）。openConnectionOnStartup 保持 SDK 默认 false
+        // （启动即预连会与本件"惰性握手"保险丝冲突，判据见 evidence/D61/adr/）。
         HttpClientStreamableHttpTransport transport = HttpClientStreamableHttpTransport.builder(baseUrl)
                 .endpoint(endpoint)
+                .connectTimeout(connectTimeout)
+                .openConnectionOnStartup(openConnectionOnStartup)
                 .httpRequestCustomizer((builder, method, uri, body, context) -> {
                     String bearer = bearerFrom(context);
                     if (!bearer.isEmpty()) {
@@ -142,6 +162,7 @@ public class McpClientBridgeConfiguration {
         return McpClient.sync(transport)
                 .clientInfo(new Implementation(clientName, "1.0.0"))
                 .requestTimeout(requestTimeout)
+                .initializationTimeout(initializationTimeout)
                 .transportContextProvider(McpClientBridgeConfiguration::currentRequestContext)
                 .build();
     }

@@ -37,6 +37,9 @@ public class AuthContextFilter extends OncePerRequestFilter {
     /** 请求属性键：供非 ThreadLocal 消费点（如 SSE 装配断言）读取。 */
     public static final String REQUEST_ATTRIBUTE = "d61.auth.context";
 
+    /** MCP 端点面（三处双锁之一）：仅该前缀内的身份拒绝走 401/403/503 分流。 */
+    static final String MCP_ENDPOINT_PATH = "/api/v1/mcp";
+
     private static final Logger log = LoggerFactory.getLogger(AuthContextFilter.class);
     private static final String BEARER_PREFIX = "Bearer ";
 
@@ -100,11 +103,52 @@ public class AuthContextFilter extends OncePerRequestFilter {
     private void reject(HttpServletRequest request, HttpServletResponse response,
                         String reasonCode) throws IOException {
         log.info("访问拒绝: reason={}, path={}", reasonCode, request.getRequestURI());
+        if (targetsMcpEndpoint(request)) {
+            // D61 R1-d（D-04 甲）：MCP 面的身份拒绝必须在**传输层可判别**。
+            // 旧形制（HTTP 200 + 业务信封 4001）喂进 JSON-RPC 解析器后，客户端只能得到
+            // 「Invalid SSE response. Status code: 200 Line: {...}」+ 隐式 8s 握手阻塞，
+            // 运维侧表现为「工具莫名消失」——拒绝语义与协议/网络故障不可分。
+            // 分流只作用于 MCP 端点，REST 面（/api/v1/tools 等）的 200+4001 形态逐字保留。
+            response.setStatus(mcpRejectStatus(reasonCode));
+            response.setContentType("application/json;charset=UTF-8");
+            // JSON-RPC 错误对象（协议层可解析形制）；message 只带稳定 reasonCode，
+            // 零凭据、零堆栈、零内部路径（H8 口径不变）。
+            objectMapper.writeValue(response.getOutputStream(), java.util.Map.of(
+                    "jsonrpc", "2.0",
+                    "id", com.fasterxml.jackson.databind.node.NullNode.getInstance(),
+                    "error", java.util.Map.of(
+                            "code", -32001,
+                            "message", "identity rejected: " + reasonCode)));
+            return;
+        }
         // 不暴露受保护资源是否存在差异，统一稳定提示（OWASP Access Control 口径）
         response.setStatus(HttpServletResponse.SC_OK);
         response.setContentType("application/json;charset=UTF-8");
         objectMapper.writeValue(response.getOutputStream(),
                 Result.fail(ResultCode.PARAM_INVALID.getCode(),
                         "身份凭据无效或缺失，拒绝访问：" + reasonCode));
+    }
+
+    /**
+     * MCP 端点判定。{@value #MCP_ENDPOINT_PATH} 与
+     * {@code McpServerTransportConfiguration#MCP_ENDPOINT}、Servlet 注册 urlMapping
+     * 构成三处双锁（同 {@code spring.ai.mcp.server.name} 的在册纪律），
+     * 一致性由 {@code AuthContextFilterRejectSplitTest} 反射断言锁定。
+     */
+    private static boolean targetsMcpEndpoint(HttpServletRequest request) {
+        String path = request.getRequestURI();
+        if (path == null) {
+            return false;
+        }
+        return path.equals(MCP_ENDPOINT_PATH) || path.startsWith(MCP_ENDPOINT_PATH + "/");
+    }
+
+    /** 拒绝原因 → HTTP 语义码（401 未认证／403 已认证但被拒／503 依赖不可达）。 */
+    private static int mcpRejectStatus(String reasonCode) {
+        return switch (reasonCode) {
+            case "AUTH_DISABLED" -> HttpServletResponse.SC_FORBIDDEN;
+            case "AUTH_STORE_UNAVAILABLE" -> HttpServletResponse.SC_SERVICE_UNAVAILABLE;
+            default -> HttpServletResponse.SC_UNAUTHORIZED;
+        };
     }
 }

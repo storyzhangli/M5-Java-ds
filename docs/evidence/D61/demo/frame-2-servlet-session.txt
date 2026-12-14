@@ -1,0 +1,29 @@
+D61 帧件 2／servlet 面会话轴（脱敏转录）
+采集件：McpIllegalFrameInjectionTest ＋ E2eFaultDrillIT（真 Tomcat 端到端）
+观测面：McpLoopbackStub 的 record 只留 method／path／头「有无」／状态码／长度——**零凭据值**
+
+# 会话头出现位置（F65）
+initialize 请求：Mcp-Session-Id 缺失（hasSession=false）    # 握手请求本身不带号
+ping 请求　　　：Mcp-Session-Id 存在（hasSession=true）
+
+# 伪造会话号（F50）
+REQ  POST /api/v1/mcp   Mcp-Session-Id: "0000000000000000000000000000dead"
+RESP 404                # 不静默新建会话；判为会话失效族异常
+
+# 缺会话头（F53）
+REQ  POST /api/v1/mcp   （无 Mcp-Session-Id）
+RESP 400
+
+# DELETE 终止（F55／boot 端到端 F09）
+REQ  DELETE /api/v1/mcp  Mcp-Session-Id: <sid>
+RESP 200 bodyBytes=0
+REQ  POST /api/v1/mcp    Mcp-Session-Id: <sid>   （ping）
+RESP 404                 # 同号此后一律 404，会话不可复用（同进程范围内结案）
+
+# GET 开流无会话（F43）
+REQ  GET /api/v1/mcp     Accept: text/event-stream   （无号）
+RESP 400                 # 不得凭空建流
+
+# asyncSupported 形制坑（非协议行为，防误读）
+MockHttpServletRequest 若 setAsyncSupported(false)：ping／tools／call 一律 500 "Async not supported"
+ ⇒ 本代所有 servlet 面臂显式 setAsyncSupported(true)，并保留一臂专门记录该差异（见 logs\mvn-run-06-fault-batch2.log）

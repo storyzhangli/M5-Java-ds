@@ -1,0 +1,1 @@
+401 {"jsonrpc":"2.0","id":null,"error":{"message":"identity rejected: AUTH_REQUIRED","code":-32001}}

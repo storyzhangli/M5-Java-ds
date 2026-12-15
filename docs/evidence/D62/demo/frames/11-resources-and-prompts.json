@@ -1,0 +1,3 @@
+resources/list → status=200 body={"jsonrpc":"2.0","id":"14","error":{"code":-32601,"message":"Method not found: resources/list"}}
+
+ || prompts/list → TIMEOUT（服务端对未声明的 prompts/list 不回应，10s 客户端超时）

@@ -1,0 +1,125 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------< org.ai.m5ds.qw:D62_MCP_NATIVE >--------------------
+[INFO] Building D62_MCP_NATIVE 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.3.0:enforce (enforce-build-baseline) @ D62_MCP_NATIVE ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.version.RequireJavaVersion passed
+[INFO] Rule 1: org.apache.maven.enforcer.rules.version.RequireMavenVersion passed
+[INFO] 
+[INFO] --- dependency:3.8.1:properties (resolve-dependency-paths) @ D62_MCP_NATIVE ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ D62_MCP_NATIVE ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 30 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ D62_MCP_NATIVE ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ D62_MCP_NATIVE ---
+[INFO] Copying 6 resources from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ D62_MCP_NATIVE ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ D62_MCP_NATIVE ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running D62 M 族｜MCP server 面扩至只读六枚（S03–S07）
+15:03:27.438 [main] INFO com.zl.d62.mcp.CatalogMcpToolSpecFactory -- d62_mcp_tool_specs_built endpoint=/api/v1/mcp count=6 names=[get_device_status, get_spare_part_stock, get_ticket_detail, query_spare_part, query_ticket, search_fault_manual] catalogVersion=v7
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+15:03:28.537 [main] INFO com.zl.d62.mcp.CatalogMcpToolSpecFactory -- d62_mcp_tool_specs_built endpoint=/api/v1/mcp count=6 names=[get_device_status, get_spare_part_stock, get_ticket_detail, query_spare_part, query_ticket, search_fault_manual] catalogVersion=v7
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.536 s -- in D62 M 族｜MCP server 面扩至只读六枚（S03–S07）
+[INFO] Running D62 Z 族｜MCP 工具面零第二套逻辑（S21–S25，源码静态扫）
+[INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.848 s -- in D62 Z 族｜MCP 工具面零第二套逻辑（S21–S25，源码静态扫）
+[INFO] Running D62 B/D 族｜真容器真传输 MCP 调用流程（S26–S32，交付物②）
+[WARNING] Tests run: 8, Failures: 0, Errors: 0, Skipped: 8, Time elapsed: 0 s -- in D62 B/D 族｜真容器真传输 MCP 调用流程（S26–S32，交付物②）
+[INFO] Running D62 E 族｜错误语义跨面矩阵（S16–S20）
+15:03:29.494 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[create_ticket_draft, search_fault_manual, get_spare_part_stock, get_ticket_detail, query_spare_part, get_device_status, query_ticket] catalogVersion=v7 chainHopCap=512
+15:03:29.499 [main] INFO com.zl.d62.mcp.CatalogMcpToolSpecFactory -- d62_mcp_tool_specs_built endpoint=/api/v1/mcp count=6 names=[get_device_status, get_spare_part_stock, get_ticket_detail, query_spare_part, query_ticket, search_fault_manual] catalogVersion=v7
+15:03:29.513 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[create_ticket_draft, search_fault_manual, get_spare_part_stock, get_ticket_detail, query_spare_part, get_device_status, query_ticket] catalogVersion=v7 chainHopCap=512
+15:03:29.543 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[create_ticket_draft, search_fault_manual, get_spare_part_stock, get_ticket_detail, query_spare_part, get_device_status, query_ticket] catalogVersion=v7 chainHopCap=512
+15:03:29.552 [main] INFO com.zl.d62.mcp.CatalogMcpToolSpecFactory -- d62_mcp_tool_specs_built endpoint=/api/v1/mcp count=6 names=[get_device_status, get_spare_part_stock, get_ticket_detail, query_spare_part, query_ticket, search_fault_manual] catalogVersion=v7
+15:03:29.553 [main] WARN com.zl.d62.tool.callback.CatalogBackedToolCallback -- tool_callback_denied_context tool=search_fault_manual chainId=null
+15:03:29.577 [main] WARN com.zl.d62.tool.callback.CatalogBackedToolCallback -- tool_callback_denied_context tool=get_device_status chainId=null
+15:03:29.593 [main] WARN com.zl.d62.tool.callback.CatalogBackedToolCallback -- tool_callback_denied_context tool=query_ticket chainId=null
+15:03:29.630 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[create_ticket_draft, search_fault_manual, get_spare_part_stock, get_ticket_detail, query_spare_part, get_device_status, query_ticket] catalogVersion=v7 chainHopCap=512
+15:03:29.637 [main] INFO com.zl.d62.mcp.CatalogMcpToolSpecFactory -- d62_mcp_tool_specs_built endpoint=/api/v1/mcp count=6 names=[get_device_status, get_spare_part_stock, get_ticket_detail, query_spare_part, query_ticket, search_fault_manual] catalogVersion=v7
+15:03:29.664 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[create_ticket_draft, search_fault_manual, get_spare_part_stock, get_ticket_detail, query_spare_part, get_device_status, query_ticket] catalogVersion=v7 chainHopCap=512
+15:03:29.669 [main] INFO com.zl.d62.mcp.CatalogMcpToolSpecFactory -- d62_mcp_tool_specs_built endpoint=/api/v1/mcp count=6 names=[get_device_status, get_spare_part_stock, get_ticket_detail, query_spare_part, query_ticket, search_fault_manual] catalogVersion=v7
+15:03:29.670 [main] WARN com.zl.d62.tool.callback.CatalogBackedToolCallback -- tool_callback_denied_context tool=search_fault_manual chainId=null
+15:03:29.693 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[create_ticket_draft, search_fault_manual, get_spare_part_stock, get_ticket_detail, query_spare_part, get_device_status, query_ticket] catalogVersion=v7 chainHopCap=512
+15:03:29.700 [main] INFO com.zl.d62.mcp.CatalogMcpToolSpecFactory -- d62_mcp_tool_specs_built endpoint=/api/v1/mcp count=6 names=[get_device_status, get_spare_part_stock, get_ticket_detail, query_spare_part, query_ticket, search_fault_manual] catalogVersion=v7
+15:03:29.700 [main] WARN com.zl.d62.tool.callback.CatalogBackedToolCallback -- tool_callback_denied_context tool=search_fault_manual chainId=null
+15:03:29.723 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[create_ticket_draft, search_fault_manual, get_spare_part_stock, get_ticket_detail, query_spare_part, get_device_status, query_ticket] catalogVersion=v7 chainHopCap=512
+15:03:29.730 [main] INFO com.zl.d62.mcp.CatalogMcpToolSpecFactory -- d62_mcp_tool_specs_built endpoint=/api/v1/mcp count=6 names=[get_device_status, get_spare_part_stock, get_ticket_detail, query_spare_part, query_ticket, search_fault_manual] catalogVersion=v7
+15:03:29.754 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[create_ticket_draft, search_fault_manual, get_spare_part_stock, get_ticket_detail, query_spare_part, get_device_status, query_ticket] catalogVersion=v7 chainHopCap=512
+15:03:29.760 [main] INFO com.zl.d62.mcp.CatalogMcpToolSpecFactory -- d62_mcp_tool_specs_built endpoint=/api/v1/mcp count=6 names=[get_device_status, get_spare_part_stock, get_ticket_detail, query_spare_part, query_ticket, search_fault_manual] catalogVersion=v7
+15:03:29.786 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[create_ticket_draft, search_fault_manual, get_spare_part_stock, get_ticket_detail, query_spare_part, get_device_status, query_ticket] catalogVersion=v7 chainHopCap=512
+15:03:29.792 [main] INFO com.zl.d62.mcp.CatalogMcpToolSpecFactory -- d62_mcp_tool_specs_built endpoint=/api/v1/mcp count=6 names=[get_device_status, get_spare_part_stock, get_ticket_detail, query_spare_part, query_ticket, search_fault_manual] catalogVersion=v7
+15:03:29.872 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[create_ticket_draft, search_fault_manual, get_spare_part_stock, get_ticket_detail, query_spare_part, get_device_status, query_ticket] catalogVersion=v7 chainHopCap=512
+15:03:29.878 [main] INFO com.zl.d62.mcp.CatalogMcpToolSpecFactory -- d62_mcp_tool_specs_built endpoint=/api/v1/mcp count=6 names=[get_device_status, get_spare_part_stock, get_ticket_detail, query_spare_part, query_ticket, search_fault_manual] catalogVersion=v7
+15:03:29.902 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[create_ticket_draft, search_fault_manual, get_spare_part_stock, get_ticket_detail, query_spare_part, get_device_status, query_ticket] catalogVersion=v7 chainHopCap=512
+15:03:29.908 [main] INFO com.zl.d62.mcp.CatalogMcpToolSpecFactory -- d62_mcp_tool_specs_built endpoint=/api/v1/mcp count=6 names=[get_device_status, get_spare_part_stock, get_ticket_detail, query_spare_part, query_ticket, search_fault_manual] catalogVersion=v7
+15:03:29.934 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[create_ticket_draft, search_fault_manual, get_spare_part_stock, get_ticket_detail, query_spare_part, get_device_status, query_ticket] catalogVersion=v7 chainHopCap=512
+15:03:29.940 [main] INFO com.zl.d62.mcp.CatalogMcpToolSpecFactory -- d62_mcp_tool_specs_built endpoint=/api/v1/mcp count=6 names=[get_device_status, get_spare_part_stock, get_ticket_detail, query_spare_part, query_ticket, search_fault_manual] catalogVersion=v7
+15:03:29.963 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[create_ticket_draft, search_fault_manual, get_spare_part_stock, get_ticket_detail, query_spare_part, get_device_status, query_ticket] catalogVersion=v7 chainHopCap=512
+15:03:29.969 [main] INFO com.zl.d62.mcp.CatalogMcpToolSpecFactory -- d62_mcp_tool_specs_built endpoint=/api/v1/mcp count=6 names=[get_device_status, get_spare_part_stock, get_ticket_detail, query_spare_part, query_ticket, search_fault_manual] catalogVersion=v7
+15:03:29.995 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[create_ticket_draft, search_fault_manual, get_spare_part_stock, get_ticket_detail, query_spare_part, get_device_status, query_ticket] catalogVersion=v7 chainHopCap=512
+15:03:30.001 [main] INFO com.zl.d62.mcp.CatalogMcpToolSpecFactory -- d62_mcp_tool_specs_built endpoint=/api/v1/mcp count=6 names=[get_device_status, get_spare_part_stock, get_ticket_detail, query_spare_part, query_ticket, search_fault_manual] catalogVersion=v7
+15:03:30.027 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[create_ticket_draft, search_fault_manual, get_spare_part_stock, get_ticket_detail, query_spare_part, get_device_status, query_ticket] catalogVersion=v7 chainHopCap=512
+15:03:30.033 [main] INFO com.zl.d62.mcp.CatalogMcpToolSpecFactory -- d62_mcp_tool_specs_built endpoint=/api/v1/mcp count=6 names=[get_device_status, get_spare_part_stock, get_ticket_detail, query_spare_part, query_ticket, search_fault_manual] catalogVersion=v7
+15:03:30.057 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[create_ticket_draft, search_fault_manual, get_spare_part_stock, get_ticket_detail, query_spare_part, get_device_status, query_ticket] catalogVersion=v7 chainHopCap=512
+15:03:30.064 [main] INFO com.zl.d62.mcp.CatalogMcpToolSpecFactory -- d62_mcp_tool_specs_built endpoint=/api/v1/mcp count=6 names=[get_device_status, get_spare_part_stock, get_ticket_detail, query_spare_part, query_ticket, search_fault_manual] catalogVersion=v7
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.611 s -- in D62 E 族｜错误语义跨面矩阵（S16–S20）
+[INFO] Running D62 X 族｜两面结果形制与逐字段对照（S08–S15）
+15:03:30.091 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[create_ticket_draft, search_fault_manual, get_spare_part_stock, get_ticket_detail, query_spare_part, get_device_status, query_ticket] catalogVersion=v7 chainHopCap=512
+15:03:30.098 [main] INFO com.zl.d62.mcp.CatalogMcpToolSpecFactory -- d62_mcp_tool_specs_built endpoint=/api/v1/mcp count=6 names=[get_device_status, get_spare_part_stock, get_ticket_detail, query_spare_part, query_ticket, search_fault_manual] catalogVersion=v7
+15:03:30.109 [main] WARN com.zl.d62.tool.callback.CatalogBackedToolCallback -- tool_callback_denied_context tool=get_device_status chainId=null
+15:03:30.126 [main] WARN com.zl.d62.tool.callback.CatalogBackedToolCallback -- tool_callback_denied_context tool=get_device_status chainId=null
+15:03:30.159 [main] WARN com.zl.d62.tool.callback.CatalogBackedToolCallback -- tool_callback_denied_context tool=get_device_status chainId=null
+15:03:30.197 [main] WARN com.zl.d62.tool.callback.CatalogBackedToolCallback -- tool_callback_denied_context tool=get_device_status chainId=null
+[INFO] Tests run: 23, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.126 s -- in D62 X 族｜两面结果形制与逐字段对照（S08–S15）
+[INFO] Running D62 N 族｜原生 Tool Calling 基线（S01，7 枚挂载面）
+15:03:30.221 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[create_ticket_draft, search_fault_manual, get_spare_part_stock, get_ticket_detail, query_spare_part, get_device_status, query_ticket] catalogVersion=v7 chainHopCap=512
+15:03:30.222 [main] WARN com.zl.d62.tool.callback.CatalogBackedToolCallback -- tool_callback_denied_context tool=search_fault_manual chainId=null
+15:03:30.237 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[create_ticket_draft, search_fault_manual, get_spare_part_stock, get_ticket_detail, query_spare_part, get_device_status, query_ticket] catalogVersion=v7 chainHopCap=512
+15:03:30.242 [main] INFO com.zl.d62.mcp.CatalogMcpToolSpecFactory -- d62_mcp_tool_specs_built endpoint=/api/v1/mcp count=6 names=[get_device_status, get_spare_part_stock, get_ticket_detail, query_spare_part, query_ticket, search_fault_manual] catalogVersion=v7
+15:03:30.257 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[create_ticket_draft, search_fault_manual, get_spare_part_stock, get_ticket_detail, query_spare_part, get_device_status, query_ticket] catalogVersion=v7 chainHopCap=512
+15:03:30.271 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[create_ticket_draft, search_fault_manual, get_spare_part_stock, get_ticket_detail, query_spare_part, get_device_status, query_ticket] catalogVersion=v7 chainHopCap=512
+15:03:30.288 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[create_ticket_draft, search_fault_manual, get_spare_part_stock, get_ticket_detail, query_spare_part, get_device_status, query_ticket] catalogVersion=v7 chainHopCap=512
+15:03:30.302 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[create_ticket_draft, search_fault_manual, get_spare_part_stock, get_ticket_detail, query_spare_part, get_device_status, query_ticket] catalogVersion=v7 chainHopCap=512
+15:03:30.316 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[create_ticket_draft, search_fault_manual, get_spare_part_stock, get_ticket_detail, query_spare_part, get_device_status, query_ticket] catalogVersion=v7 chainHopCap=512
+15:03:30.333 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[create_ticket_draft, search_fault_manual, get_spare_part_stock, get_ticket_detail, query_spare_part, get_device_status, query_ticket] catalogVersion=v7 chainHopCap=512
+15:03:30.350 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[create_ticket_draft, search_fault_manual, get_spare_part_stock, get_ticket_detail, query_spare_part, get_device_status, query_ticket] catalogVersion=v7 chainHopCap=512
+15:03:30.367 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[create_ticket_draft, search_fault_manual, get_spare_part_stock, get_ticket_detail, query_spare_part, get_device_status, query_ticket] catalogVersion=v7 chainHopCap=512
+15:03:30.372 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[create_ticket_draft, search_fault_manual, get_spare_part_stock, get_ticket_detail, query_spare_part, get_device_status, query_ticket] catalogVersion=v7 chainHopCap=512
+15:03:30.377 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[create_ticket_draft, search_fault_manual, get_spare_part_stock, get_ticket_detail, query_spare_part, get_device_status, query_ticket] catalogVersion=v7 chainHopCap=512
+15:03:30.391 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[create_ticket_draft, search_fault_manual, get_spare_part_stock, get_ticket_detail, query_spare_part, get_device_status, query_ticket] catalogVersion=v7 chainHopCap=512
+15:03:30.408 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[create_ticket_draft, search_fault_manual, get_spare_part_stock, get_ticket_detail, query_spare_part, get_device_status, query_ticket] catalogVersion=v7 chainHopCap=512
+15:03:30.424 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[create_ticket_draft, search_fault_manual, get_spare_part_stock, get_ticket_detail, query_spare_part, get_device_status, query_ticket] catalogVersion=v7 chainHopCap=512
+15:03:30.438 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[create_ticket_draft, search_fault_manual, get_spare_part_stock, get_ticket_detail, query_spare_part, get_device_status, query_ticket] catalogVersion=v7 chainHopCap=512
+15:03:30.454 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[create_ticket_draft, search_fault_manual, get_spare_part_stock, get_ticket_detail, query_spare_part, get_device_status, query_ticket] catalogVersion=v7 chainHopCap=512
+15:03:30.471 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[create_ticket_draft, search_fault_manual, get_spare_part_stock, get_ticket_detail, query_spare_part, get_device_status, query_ticket] catalogVersion=v7 chainHopCap=512
+15:03:30.487 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[create_ticket_draft, search_fault_manual, get_spare_part_stock, get_ticket_detail, query_spare_part, get_device_status, query_ticket] catalogVersion=v7 chainHopCap=512
+15:03:30.487 [main] WARN com.zl.d62.tool.callback.CatalogBackedToolCallback -- tool_callback_denied_context tool=get_device_status chainId=null
+15:03:30.506 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[create_ticket_draft, search_fault_manual, get_spare_part_stock, get_ticket_detail, query_spare_part, get_device_status, query_ticket] catalogVersion=v7 chainHopCap=512
+15:03:30.524 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[create_ticket_draft, search_fault_manual, get_spare_part_stock, get_ticket_detail, query_spare_part, get_device_status, query_ticket] catalogVersion=v7 chainHopCap=512
+15:03:30.539 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[create_ticket_draft, search_fault_manual, get_spare_part_stock, get_ticket_detail, query_spare_part, get_device_status, query_ticket] catalogVersion=v7 chainHopCap=512
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.336 s -- in D62 N 族｜原生 Tool Calling 基线（S01，7 枚挂载面）
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 99, Failures: 0, Errors: 0, Skipped: 8
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  11.265 s
+[INFO] Finished at: 2026-12-15T15:03:30+08:00
+[INFO] ------------------------------------------------------------------------

@@ -49,10 +49,22 @@ public final class EquipmentStatusMcpTool {
     public static final String SERVER_NAME = "d62-equipment-status-server";
     public static final String SERVER_VERSION = "1.0.0";
 
+    /**
+     * D62 文案更正（§14 D-01 乙连带项，任务书 §4.1-1「三处"1"须同改」）。
+     *
+     * <p><b>接线实况（本代实测，禁照抄注释）</b>：本常量与 {@link #SERVER_NAME} 在主干
+     * <b>无任何消费点</b>——运行期 serverInfo 名取自 {@code spring.ai.mcp.server.name}
+     * （application.yml L48，由 autoconfig 消费），且主 yml <b>无 instructions 键</b>
+     * （现扫 {@code Select-String 'instructions'} 命中 0）。故本常量属"声明未接线"死码，
+     * 与 D61 在册 F24 式"声明与生效面脱节"同型（登记 Δ-D62-4 更正，见
+     * {@code docs\evidence\D62\verify\defects-registered.md}）。</p>
+     */
     static final String SERVER_INSTRUCTIONS =
-            "equipment-status MCP surface: exactly one read-only catalog tool "
-            + "(get_device_status). Authorization is established server-side by the "
-            + "HTTP auth filter; identity fields in tool arguments are never consumed.";
+            "equipment-status MCP surface: read-only catalog tools only (D62 exposes six "
+            + "R1/R2 tools via CatalogMcpToolSpecFactory; the write-capable "
+            + "create_ticket_draft is refused at assembly time). Authorization is "
+            + "established server-side by the HTTP auth filter; identity fields in tool "
+            + "arguments are never consumed.";
 
     /** classpath 前缀，与 ToolCatalogLoader/模型侧桥接件同口径。 */
     private static final String CLASSPATH_PREFIX = "classpath:";

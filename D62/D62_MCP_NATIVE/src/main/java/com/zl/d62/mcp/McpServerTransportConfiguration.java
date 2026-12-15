@@ -71,11 +71,20 @@ public class McpServerTransportConfiguration {
                 .build();
     }
 
+    /**
+     * Servlet 注册（路径与 provider {@code mcpEndpoint} 逐字符同值，单源 {@link #MCP_ENDPOINT}）。
+     *
+     * <p><b>D62 改造（§14 D-13 甲，用户「全部走推荐」）</b>：注册对象由「transport provider 本体」
+     * 改为「委托本 provider 的 {@link McpErrorBodySanitizingServlet}」。理由：S33 实测非法帧的
+     * 400 响应体是 SDK 直接写出的整棵 Throwable JSON（DEF-D61-02 在 D62 复现），只有位于 SDK 写出
+     * 点上游且掌控响应对象的层才能改写错误体；transport bean 本身保持不变，autoconfig 仍按该
+     * bean 装配唯一 {@code McpSyncServer}（run6 双 server 结论不受影响）。</p>
+     */
     @Bean
-    public ServletRegistrationBean<HttpServletStreamableServerTransportProvider>
+    public ServletRegistrationBean<McpErrorBodySanitizingServlet>
             d62McpServletRegistration(HttpServletStreamableServerTransportProvider transport) {
         // urlMapping 与 mcpEndpoint 同值（MCP_ENDPOINT 单源）。
-        return new ServletRegistrationBean<>(transport, MCP_ENDPOINT);
+        return new ServletRegistrationBean<>(new McpErrorBodySanitizingServlet(transport), MCP_ENDPOINT);
     }
 
     /**
@@ -94,14 +103,23 @@ public class McpServerTransportConfiguration {
             havingValue = "true")
     static class McpToolRegistrationConfiguration {
 
+        /**
+         * D62 改造（§14 D-01 乙／D-02 甲，用户裁决「全部走推荐」）：本 bean 由「硬编码单枚
+         * {@link EquipmentStatusMcpTool}」改为「catalog 驱动工厂产集」，MCP server 面由 1 枚
+         * 扩为 {@code CatalogMcpToolSpecFactory.EXPOSED_TOOLS} 只读六枚；写面
+         * {@code create_ticket_draft}（R4_WRITE_SCOPED／DB_WRITE）由工厂风险档闸在装配期拒装，
+         * 故本代 MCP server 面恒零写工具。母版件不再参与注册，保留为形制参照（其 spec 与本件
+         * 产物的逐字段等值由 {@code McpSurfaceExpansionTest} 钉住，防两处分叉）。
+         */
         @Bean
         public List<McpServerFeatures.SyncToolSpecification> d62EquipmentToolSpecs(
                 ToolCatalog catalog, ToolInvokeService service, ObjectMapper objectMapper) {
             McpJsonMapper mapper = new JacksonMcpJsonMapper(objectMapper);
-            EquipmentStatusMcpTool tool = new EquipmentStatusMcpTool(catalog, service, mapper);
-            LOG.info("d62_mcp_tool_spec_registered endpoint={} tool={}", MCP_ENDPOINT,
-                    EquipmentStatusMcpTool.TOOL_NAME);
-            return List.of(new McpServerFeatures.SyncToolSpecification(tool.spec(), tool::handle));
+            List<McpServerFeatures.SyncToolSpecification> specs =
+                    new CatalogMcpToolSpecFactory(catalog, service, mapper).create();
+            LOG.info("d62_mcp_tool_specs_registered endpoint={} count={} writeToolExposed=false",
+                    MCP_ENDPOINT, specs.size());
+            return specs;
         }
     }
 }

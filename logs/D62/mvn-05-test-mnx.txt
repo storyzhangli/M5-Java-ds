@@ -1,0 +1,156 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------< org.ai.m5ds.qw:D62_MCP_NATIVE >--------------------
+[INFO] Building D62_MCP_NATIVE 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.3.0:enforce (enforce-build-baseline) @ D62_MCP_NATIVE ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.version.RequireJavaVersion passed
+[INFO] Rule 1: org.apache.maven.enforcer.rules.version.RequireMavenVersion passed
+[INFO] 
+[INFO] --- dependency:3.8.1:properties (resolve-dependency-paths) @ D62_MCP_NATIVE ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ D62_MCP_NATIVE ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 30 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ D62_MCP_NATIVE ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ D62_MCP_NATIVE ---
+[INFO] Copying 6 resources from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ D62_MCP_NATIVE ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ D62_MCP_NATIVE ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running D62 M 族｜MCP server 面扩至只读六枚（S03–S07）
+14:22:34.753 [main] INFO com.zl.d62.mcp.CatalogMcpToolSpecFactory -- d62_mcp_tool_specs_built endpoint=/api/v1/mcp count=6 names=[get_device_status, get_spare_part_stock, get_ticket_detail, query_spare_part, query_ticket, search_fault_manual] catalogVersion=v7
+14:22:35.016 [main] INFO com.zl.d62.mcp.CatalogMcpToolSpecFactory -- d62_mcp_tool_specs_built endpoint=/api/v1/mcp count=6 names=[get_device_status, get_spare_part_stock, get_ticket_detail, query_spare_part, query_ticket, search_fault_manual] catalogVersion=v7
+[ERROR] Tests run: 16, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 0.710 s <<< FAILURE! -- in D62 M 族｜MCP server 面扩至只读六枚（S03–S07）
+[ERROR] com.zl.d62.mcp.McpSurfaceExpansionTest.parityWithMasterTemplate -- Time elapsed: 0.049 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 工厂产的 get_device_status 必须与母版件逐字段全等（D-02 甲的形制等价前提） ==> expected: <Tool[name=get_device_status, title=设备状态检索, description=查询设备当前运行状态。仅回显服务端会话历史用户消息重算出的设备事实（型号/标识/故障码/观测症状），来源为会话重算（SESSION_DERIVED），本阶段无设备台账主数据源。何时用：用户询问某台设备现状且会话内已出现该设备标识。何时不该用：需要历史趋势、跨租户设备、或工单/备件信息时。, inputSchema=JsonSchema[type=object, properties={deviceId={type=string, description=设备唯一标识（精确单设备）。只允许字母数字与 . _ : - 安全字符集，最长 128。, pattern=^[A-Za-z0-9._:-]{1,128}$}, deviceModel={type=string, description=设备型号（与 deviceId 二选一）。允许字母数字、空格、点、下划线、连字符，最长 64。, pattern=^[A-Za-z0-9 ._-]{1,64}$}, faultCode={type=string, description=可选故障码过滤。大写字母数字与 . _ -，最长 32。, pattern=^[A-Z0-9._-]{1,32}$}}, required=[], additionalProperties=false, defs=null, definitions=null], outputSchema=null, annotations=ToolAnnotations[title=设备状态查询, readOnlyHint=true, destructiveHint=false, idempotentHint=true, openWorldHint=false, returnDirect=false], meta=null]> but was: <Tool[name=get_device_status, title=设备状态检索, description=查询设备当前运行状态。仅回显服务端会话历史用户消息重算出的设备事实（型号/标识/故障码/观测症状），来源为会话重算（SESSION_DERIVED），本阶段无设备台账主数据源。何时用：用户询问某台设备现状且会话内已出现该设备标识。何时不该用：需要历史趋势、跨租户设备、或工单/备件信息时。, inputSchema=JsonSchema[type=object, properties={deviceId={type=string, description=设备唯一标识（精确单设备）。只允许字母数字与 . _ : - 安全字符集，最长 128。, pattern=^[A-Za-z0-9._:-]{1,128}$}, deviceModel={type=string, description=设备型号（与 deviceId 二选一）。允许字母数字、空格、点、下划线、连字符，最长 64。, pattern=^[A-Za-z0-9 ._-]{1,64}$}, faultCode={type=string, description=可选故障码过滤。大写字母数字与 . _ -，最长 32。, pattern=^[A-Z0-9._-]{1,32}$}}, required=[], additionalProperties=false, defs=null, definitions=null], outputSchema=null, annotations=ToolAnnotations[title=设备状态检索, readOnlyHint=true, destructiveHint=false, idempotentHint=true, openWorldHint=false, returnDirect=false], meta=null]>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1156)
+	at com.zl.d62.mcp.McpSurfaceExpansionTest.parityWithMasterTemplate(McpSurfaceExpansionTest.java:178)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] com.zl.d62.mcp.McpSurfaceExpansionTest.positiveArmHitsPortOnce -- Time elapsed: 0.011 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 正向臂不得置 isError；实际帧=[TextContent[annotations=null, text={"toolName":"get_device_status","status":"DENIED","reasonCode":"TOOL_DENIED_CONTEXT","message":"denied","items":[],"totalCount":0}, meta=null]] ==> expected: <false> but was: <true>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1156)
+	at com.zl.d62.mcp.McpSurfaceExpansionTest.positiveArmHitsPortOnce(McpSurfaceExpansionTest.java:229)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[INFO] Running D62 X 族｜两面结果形制与逐字段对照（S08–S14）
+14:22:35.078 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_device_status, query_spare_part, get_ticket_detail, get_spare_part_stock, search_fault_manual, create_ticket_draft, query_ticket] catalogVersion=v7 chainHopCap=512
+14:22:35.087 [main] INFO com.zl.d62.mcp.CatalogMcpToolSpecFactory -- d62_mcp_tool_specs_built endpoint=/api/v1/mcp count=6 names=[get_device_status, get_spare_part_stock, get_ticket_detail, query_spare_part, query_ticket, search_fault_manual] catalogVersion=v7
+14:22:35.104 [main] WARN com.zl.d62.tool.callback.CatalogBackedToolCallback -- tool_callback_denied_context tool=get_device_status chainId=null
+14:22:35.119 [main] WARN com.zl.d62.tool.callback.CatalogBackedToolCallback -- tool_callback_denied_context tool=get_device_status chainId=null
+14:22:35.172 [main] WARN com.zl.d62.tool.callback.CatalogBackedToolCallback -- tool_callback_denied_context tool=get_device_status chainId=null
+14:22:35.259 [main] WARN com.zl.d62.tool.callback.CatalogBackedToolCallback -- tool_callback_denied_context tool=get_device_status chainId=null
+[ERROR] Tests run: 22, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 0.215 s <<< FAILURE! -- in D62 X 族｜两面结果形制与逐字段对照（S08–S14）
+[ERROR] com.zl.d62.mcp.ToolSurfaceParityTest.sameRequestScopeDenialParity -- Time elapsed: 0.012 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 共有键值不等：reasonCode｜原生={"toolName":"get_device_status","status":"DENIED","reasonCode":"TOOL_DENIED_SCOPE","message":"工具未返回数据：治理面判定为 DENIED/TOOL_DENIED_SCOPE","items":[],"totalCount":0,"elapsedMillis":3,"timeoutMillis":3000,"budgetGate":"NONE","perTurn":1,"traceId":"4a6b90740b7e4400ad9e2e9ab129d5bb","requestId":"954126e7f165409da96a5e65a4cd875f"}｜MCP={"toolName":"get_device_status","status":"DENIED","reasonCode":"TOOL_DENIED_CONTEXT","message":"denied","items":[],"totalCount":0} ==> expected: <"TOOL_DENIED_SCOPE"> but was: <"TOOL_DENIED_CONTEXT">
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1156)
+	at com.zl.d62.mcp.ToolSurfaceParityTest.assertEqualSharedValues(ToolSurfaceParityTest.java:299)
+	at com.zl.d62.mcp.ToolSurfaceParityTest.sameRequestScopeDenialParity(ToolSurfaceParityTest.java:169)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] com.zl.d62.mcp.ToolSurfaceParityTest.sameRequestAdminParity -- Time elapsed: 0.007 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 共有键值不等：status｜原生={"toolName":"search_fault_manual","status":"OK","reasonCode":"TOOL_OK","message":"工具执行成功，命中 1 条","items":[{"fixtureRow":1,"tool":"search_fault_manual"}],"totalCount":1,"elapsedMillis":0,"timeoutMillis":3000,"budgetGate":"NONE","perTurn":3,"traceId":"e084cbb7d1c5439897d29b6582bddde1","requestId":"a8629a5529d84146bce41295a4a29015"}｜MCP={"toolName":"search_fault_manual","status":"DENIED","reasonCode":"TOOL_DENIED_CONTEXT","message":"denied","items":[],"totalCount":0} ==> expected: <"OK"> but was: <"DENIED">
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1156)
+	at com.zl.d62.mcp.ToolSurfaceParityTest.assertEqualSharedValues(ToolSurfaceParityTest.java:299)
+	at com.zl.d62.mcp.ToolSurfaceParityTest.sameRequestAdminParity(ToolSurfaceParityTest.java:158)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[INFO] Running D62 N 族｜原生 Tool Calling 基线（S01，7 枚挂载面）
+14:22:35.299 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_device_status, query_spare_part, get_ticket_detail, get_spare_part_stock, search_fault_manual, create_ticket_draft, query_ticket] catalogVersion=v7 chainHopCap=512
+14:22:35.302 [main] WARN com.zl.d62.tool.callback.CatalogBackedToolCallback -- tool_callback_denied_context tool=search_fault_manual chainId=null
+14:22:35.347 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_device_status, query_spare_part, get_ticket_detail, get_spare_part_stock, search_fault_manual, create_ticket_draft, query_ticket] catalogVersion=v7 chainHopCap=512
+14:22:35.370 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_device_status, query_spare_part, get_ticket_detail, get_spare_part_stock, search_fault_manual, create_ticket_draft, query_ticket] catalogVersion=v7 chainHopCap=512
+[ERROR] Tests run: 14, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 0.148 s <<< FAILURE! -- in D62 N 族｜原生 Tool Calling 基线（S01，7 枚挂载面）
+[ERROR] com.zl.d62.tool.callback.NativeToolCallingRegressionTest.unknownToolName -- Time elapsed: 0.021 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <UNSUPPORTED> but was: <DENIED>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at com.zl.d62.tool.callback.NativeToolCallingRegressionTest.unknownToolName(NativeToolCallingRegressionTest.java:191)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] com.zl.d62.tool.callback.NativeToolCallingRegressionTest.foreignIdentityRejectedAtG1 -- Time elapsed: 0.006 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <0> but was: <1>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:145)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:531)
+	at com.zl.d62.tool.callback.NativeToolCallingRegressionTest.foreignIdentityRejectedAtG1(NativeToolCallingRegressionTest.java:176)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   McpSurfaceExpansionTest.parityWithMasterTemplate:178 工厂产的 get_device_status 必须与母版件逐字段全等（D-02 甲的形制等价前提） ==> expected: <Tool[name=get_device_status, title=设备状态检索, description=查询设备当前运行状态。仅回显服务端会话历史用户消息重算出的设备事实（型号/标识/故障码/观测症状），来源为会话重算（SESSION_DERIVED），本阶段无设备台账主数据源。何时用：用户询问某台设备现状且会话内已出现该设备标识。何时不该用：需要历史趋势、跨租户设备、或工单/备件信息时。, inputSchema=JsonSchema[type=object, properties={deviceId={type=string, description=设备唯一标识（精确单设备）。只允许字母数字与 . _ : - 安全字符集，最长 128。, pattern=^[A-Za-z0-9._:-]{1,128}$}, deviceModel={type=string, description=设备型号（与 deviceId 二选一）。允许字母数字、空格、点、下划线、连字符，最长 64。, pattern=^[A-Za-z0-9 ._-]{1,64}$}, faultCode={type=string, description=可选故障码过滤。大写字母数字与 . _ -，最长 32。, pattern=^[A-Z0-9._-]{1,32}$}}, required=[], additionalProperties=false, defs=null, definitions=null], outputSchema=null, annotations=ToolAnnotations[title=设备状态查询, readOnlyHint=true, destructiveHint=false, idempotentHint=true, openWorldHint=false, returnDirect=false], meta=null]> but was: <Tool[name=get_device_status, title=设备状态检索, description=查询设备当前运行状态。仅回显服务端会话历史用户消息重算出的设备事实（型号/标识/故障码/观测症状），来源为会话重算（SESSION_DERIVED），本阶段无设备台账主数据源。何时用：用户询问某台设备现状且会话内已出现该设备标识。何时不该用：需要历史趋势、跨租户设备、或工单/备件信息时。, inputSchema=JsonSchema[type=object, properties={deviceId={type=string, description=设备唯一标识（精确单设备）。只允许字母数字与 . _ : - 安全字符集，最长 128。, pattern=^[A-Za-z0-9._:-]{1,128}$}, deviceModel={type=string, description=设备型号（与 deviceId 二选一）。允许字母数字、空格、点、下划线、连字符，最长 64。, pattern=^[A-Za-z0-9 ._-]{1,64}$}, faultCode={type=string, description=可选故障码过滤。大写字母数字与 . _ -，最长 32。, pattern=^[A-Z0-9._-]{1,32}$}}, required=[], additionalProperties=false, defs=null, definitions=null], outputSchema=null, annotations=ToolAnnotations[title=设备状态检索, readOnlyHint=true, destructiveHint=false, idempotentHint=true, openWorldHint=false, returnDirect=false], meta=null]>
+[ERROR]   McpSurfaceExpansionTest.positiveArmHitsPortOnce:229 正向臂不得置 isError；实际帧=[TextContent[annotations=null, text={"toolName":"get_device_status","status":"DENIED","reasonCode":"TOOL_DENIED_CONTEXT","message":"denied","items":[],"totalCount":0}, meta=null]] ==> expected: <false> but was: <true>
+[ERROR]   ToolSurfaceParityTest.sameRequestAdminParity:158->assertEqualSharedValues:299 共有键值不等：status｜原生={"toolName":"search_fault_manual","status":"OK","reasonCode":"TOOL_OK","message":"工具执行成功，命中 1 条","items":[{"fixtureRow":1,"tool":"search_fault_manual"}],"totalCount":1,"elapsedMillis":0,"timeoutMillis":3000,"budgetGate":"NONE","perTurn":3,"traceId":"e084cbb7d1c5439897d29b6582bddde1","requestId":"a8629a5529d84146bce41295a4a29015"}｜MCP={"toolName":"search_fault_manual","status":"DENIED","reasonCode":"TOOL_DENIED_CONTEXT","message":"denied","items":[],"totalCount":0} ==> expected: <"OK"> but was: <"DENIED">
+[ERROR]   ToolSurfaceParityTest.sameRequestScopeDenialParity:169->assertEqualSharedValues:299 共有键值不等：reasonCode｜原生={"toolName":"get_device_status","status":"DENIED","reasonCode":"TOOL_DENIED_SCOPE","message":"工具未返回数据：治理面判定为 DENIED/TOOL_DENIED_SCOPE","items":[],"totalCount":0,"elapsedMillis":3,"timeoutMillis":3000,"budgetGate":"NONE","perTurn":1,"traceId":"4a6b90740b7e4400ad9e2e9ab129d5bb","requestId":"954126e7f165409da96a5e65a4cd875f"}｜MCP={"toolName":"get_device_status","status":"DENIED","reasonCode":"TOOL_DENIED_CONTEXT","message":"denied","items":[],"totalCount":0} ==> expected: <"TOOL_DENIED_SCOPE"> but was: <"TOOL_DENIED_CONTEXT">
+[ERROR]   NativeToolCallingRegressionTest.foreignIdentityRejectedAtG1:176 expected: <0> but was: <1>
+[ERROR]   NativeToolCallingRegressionTest.unknownToolName:191 expected: <UNSUPPORTED> but was: <DENIED>
+[INFO] 
+[ERROR] Tests run: 52, Failures: 6, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  8.952 s
+[INFO] Finished at: 2026-12-15T14:22:35+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.6:test (default-test) on project D62_MCP_NATIVE: There are test failures.
+[ERROR] 
+[ERROR] See E:\AI\project\AI-Learning-two-lp\M5-Java-ds\D62\D62_MCP_NATIVE\target\surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

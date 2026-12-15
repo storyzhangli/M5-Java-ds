@@ -1,0 +1,4 @@
+200 id: 49b5aa31-18db-47bc-8f17-54ffe7335b1d
+event: message
+data: {"jsonrpc":"2.0","id":"17","error":{"code":-32602,"message":"Unknown tool: invalid_tool_name","data":"Tool not found: create_ticket_draft"}}
+

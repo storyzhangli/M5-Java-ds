@@ -1,0 +1,294 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------------< org.ai.m5ds.qw:D62_MCP_NATIVE >--------------------
+[INFO] Building D62_MCP_NATIVE 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.3.0:enforce (enforce-build-baseline) @ D62_MCP_NATIVE ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.version.RequireJavaVersion passed
+[INFO] Rule 1: org.apache.maven.enforcer.rules.version.RequireMavenVersion passed
+[INFO] 
+[INFO] --- dependency:3.8.1:properties (resolve-dependency-paths) @ D62_MCP_NATIVE ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ D62_MCP_NATIVE ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 30 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ D62_MCP_NATIVE ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ D62_MCP_NATIVE ---
+[INFO] Copying 6 resources from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ D62_MCP_NATIVE ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 7 source files with javac [debug parameters release 21] to target\test-classes
+[INFO] 由于在类路径中发现了一个或多个处理程序，因此启用了
+  批注处理。未来发行版的 javac 可能会禁用批注处理，
+  除非至少按名称指定了一个处理程序 (-processor)，
+  或指定了搜索路径 (--processor-path, --processor-module-path)，
+  或显式启用了批注处理 (-proc:only, -proc:full)。
+  可使用 -Xlint:-options 隐藏此消息。
+  可使用 -proc:none 禁用批注处理。
+[INFO] /E:/AI/project/AI-Learning-two-lp/M5-Java-ds/D62/D62_MCP_NATIVE/src/test/java/com/zl/d62/mcp/McpSurfaceExpansionTest.java: 某些输入文件使用或覆盖了已过时的 API。
+[INFO] /E:/AI/project/AI-Learning-two-lp/M5-Java-ds/D62/D62_MCP_NATIVE/src/test/java/com/zl/d62/mcp/McpSurfaceExpansionTest.java: 有关详细信息, 请使用 -Xlint:deprecation 重新编译。
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ D62_MCP_NATIVE ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running D62 M 族｜MCP server 面扩至只读六枚（S03–S07）
+14:29:23.069 [main] INFO com.zl.d62.mcp.CatalogMcpToolSpecFactory -- d62_mcp_tool_specs_built endpoint=/api/v1/mcp count=6 names=[get_device_status, get_spare_part_stock, get_ticket_detail, query_spare_part, query_ticket, search_fault_manual] catalogVersion=v7
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+14:29:24.501 [main] INFO com.zl.d62.mcp.CatalogMcpToolSpecFactory -- d62_mcp_tool_specs_built endpoint=/api/v1/mcp count=6 names=[get_device_status, get_spare_part_stock, get_ticket_detail, query_spare_part, query_ticket, search_fault_manual] catalogVersion=v7
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.986 s -- in D62 M 族｜MCP server 面扩至只读六枚（S03–S07）
+[INFO] Running D62 Z 族｜MCP 面零第二套逻辑（S20–S24，源码静态扫）
+[ERROR] Tests run: 11, Failures: 3, Errors: 0, Skipped: 0, Time elapsed: 0.502 s <<< FAILURE! -- in D62 Z 族｜MCP 面零第二套逻辑（S20–S24，源码静态扫）
+[ERROR] com.zl.d62.mcp.McpSurfaceNoSecondLogicTest.noBusinessImports -- Time elapsed: 0.085 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: MCP 面出现业务侧 import 即构成第二套逻辑的入口 ==> expected: <[]> but was: <[com/zl/d62/mcp/McpResourceRegistrationConfiguration.java -> com.zl.d62.knowledge.KnowledgeChunk, com/zl/d62/mcp/McpResourceRegistrationConfiguration.java -> com.zl.d62.knowledge.KnowledgeCorpus]>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1156)
+	at com.zl.d62.mcp.McpSurfaceNoSecondLogicTest.noBusinessImports(McpSurfaceNoSecondLogicTest.java:88)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] com.zl.d62.mcp.McpSurfaceNoSecondLogicTest.protocolDoesNotLeakIntoDomain -- Time elapsed: 0.101 s <<< FAILURE!
+java.lang.AssertionError: 源码目录不可达：E:\AI\project\AI-Learning-two-lp\M5-Java-ds\D62\D62_MCP_NATIVE\src\main\java\com\zl\d62\ticket（surefire 工作目录应为模块根；若从 IDE 跑请改工作目录后重跑，禁跳过）
+	at com.zl.d62.mcp.McpSurfaceNoSecondLogicTest.sourcesUnder(McpSurfaceNoSecondLogicTest.java:242)
+	at com.zl.d62.mcp.McpSurfaceNoSecondLogicTest.protocolDoesNotLeakIntoDomain(McpSurfaceNoSecondLogicTest.java:190)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] com.zl.d62.mcp.McpSurfaceNoSecondLogicTest.importsStayInsideAuthorityWhitelist -- Time elapsed: 0.019 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 越白名单依赖（需扩白名单须先登记 ADR）：[com/zl/d62/mcp/McpClientBridgeConfiguration.java -> com.zl.d62.access.McpBearerContext, com/zl/d62/mcp/McpPromptArgumentPolicy.java -> com.zl.d62.prompt.model.TemplateVariable, com/zl/d62/mcp/McpPromptRegistrationConfiguration.java -> com.zl.d62.prompt.model.PromptScenes, com/zl/d62/mcp/McpPromptRegistrationConfiguration.java -> com.zl.d62.prompt.PromptTemplateService, com/zl/d62/mcp/McpPromptRegistrationConfiguration.java -> com.zl.d62.prompt.model.PromptTemplateEntity, com/zl/d62/mcp/McpPromptRegistrationConfiguration.java -> com.zl.d62.prompt.model.TemplateVariable, com/zl/d62/mcp/McpResourceRegistrationConfiguration.java -> com.zl.d62.access.AccessGuard, com/zl/d62/mcp/McpResourceRegistrationConfiguration.java -> com.zl.d62.knowledge.KnowledgeChunk, com/zl/d62/mcp/McpResourceRegistrationConfiguration.java -> com.zl.d62.knowledge.KnowledgeCorpus, com/zl/d62/mcp/McpResourceRegistrationConfiguration.java -> com.zl.d62.tool.port.DocumentAttributionPort, com/zl/d62/mcp/McpResourceRegistrationConfiguration.java -> com.zl.d62.tool.port.model.DocumentAttribution] ==> expected: <[]> but was: <[com/zl/d62/mcp/McpClientBridgeConfiguration.java -> com.zl.d62.access.McpBearerContext, com/zl/d62/mcp/McpPromptArgumentPolicy.java -> com.zl.d62.prompt.model.TemplateVariable, com/zl/d62/mcp/McpPromptRegistrationConfiguration.java -> com.zl.d62.prompt.model.PromptScenes, com/zl/d62/mcp/McpPromptRegistrationConfiguration.java -> com.zl.d62.prompt.PromptTemplateService, com/zl/d62/mcp/McpPromptRegistrationConfiguration.java -> com.zl.d62.prompt.model.PromptTemplateEntity, com/zl/d62/mcp/McpPromptRegistrationConfiguration.java -> com.zl.d62.prompt.model.TemplateVariable, com/zl/d62/mcp/McpResourceRegistrationConfiguration.java -> com.zl.d62.access.AccessGuard, com/zl/d62/mcp/McpResourceRegistrationConfiguration.java -> com.zl.d62.knowledge.KnowledgeChunk, com/zl/d62/mcp/McpResourceRegistrationConfiguration.java -> com.zl.d62.knowledge.KnowledgeCorpus, com/zl/d62/mcp/McpResourceRegistrationConfiguration.java -> com.zl.d62.tool.port.DocumentAttributionPort, com/zl/d62/mcp/McpResourceRegistrationConfiguration.java -> com.zl.d62.tool.port.model.DocumentAttribution]>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1156)
+	at com.zl.d62.mcp.McpSurfaceNoSecondLogicTest.importsStayInsideAuthorityWhitelist(McpSurfaceNoSecondLogicTest.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[INFO] Running D62 E 族｜错误语义跨面矩阵（S16–S19）
+14:29:25.109 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_device_status, query_spare_part, get_ticket_detail, get_spare_part_stock, search_fault_manual, create_ticket_draft, query_ticket] catalogVersion=v7 chainHopCap=512
+14:29:25.118 [main] INFO com.zl.d62.mcp.CatalogMcpToolSpecFactory -- d62_mcp_tool_specs_built endpoint=/api/v1/mcp count=6 names=[get_device_status, get_spare_part_stock, get_ticket_detail, query_spare_part, query_ticket, search_fault_manual] catalogVersion=v7
+14:29:25.147 [main] WARN com.zl.d62.tool.callback.CatalogBackedToolCallback -- tool_callback_denied_context tool=get_device_status chainId=null
+14:29:25.163 [main] WARN com.zl.d62.tool.callback.CatalogBackedToolCallback -- tool_callback_denied_context tool=search_fault_manual chainId=null
+14:29:25.324 [main] WARN com.zl.d62.tool.callback.CatalogBackedToolCallback -- tool_callback_denied_context tool=get_device_status chainId=null
+14:29:25.330 [main] WARN com.zl.d62.tool.callback.CatalogBackedToolCallback -- tool_callback_denied_context tool=search_fault_manual chainId=null
+[ERROR] Tests run: 14, Failures: 5, Errors: 1, Skipped: 0, Time elapsed: 0.265 s <<< FAILURE! -- in D62 E 族｜错误语义跨面矩阵（S16–S19）
+[ERROR] com.zl.d62.mcp.ToolErrorSemanticsTest.noLeakAcrossArms -- Time elapsed: 0.003 s <<< ERROR!
+java.lang.NullPointerException
+	at java.base/java.util.Objects.requireNonNull(Objects.java:233)
+	at java.base/java.util.ImmutableCollections.listFromTrustedArray(ImmutableCollections.java:215)
+	at java.base/java.util.List.of(List.java:972)
+	at com.zl.d62.mcp.ToolErrorSemanticsTest.noLeakAcrossArms(ToolErrorSemanticsTest.java:166)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] com.zl.d62.mcp.ToolErrorSemanticsTest.unknownFieldSameCodeBothFaces -- Time elapsed: 0.016 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <ARGS_INVALID> but was: <DENIED>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at com.zl.d62.mcp.ToolErrorSemanticsTest.unknownFieldSameCodeBothFaces(ToolErrorSemanticsTest.java:121)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] com.zl.d62.mcp.ToolErrorSemanticsTest.positiveParityPerTool(String)[5] -- Time elapsed: 0.018 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: query_spare_part 原生正向臂应 OK：{"toolName":"query_spare_part","status":"DENIED","reasonCode":"TOOL_TIMEOUT","message":"工具未返回数据：治理面判定为 DENIED/TOOL_TIMEOUT","items":[],"totalCount":0,"elapsedMillis":0,"timeoutMillis":3000,"budgetGate":"INVOCATION_WINDOW","perTurn":17,"traceId":"53f5274bc66f4741b6fe4d7422b68948","requestId":"00221218151b44639d1621c6ff8c0024"} ==> expected: <OK> but was: <DENIED>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1156)
+	at com.zl.d62.mcp.ToolErrorSemanticsTest.positiveParityPerTool(ToolErrorSemanticsTest.java:70)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.Optional.ifPresent(Optional.java:178)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.Spliterators$ArraySpliterator.forEachRemaining(Spliterators.java:1024)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+	at java.base/java.util.stream.ReferencePipeline$7$1.accept(ReferencePipeline.java:276)
+	at java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1708)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+	at java.base/java.util.stream.ReferencePipeline$7$1.accept(ReferencePipeline.java:276)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1708)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] com.zl.d62.mcp.ToolErrorSemanticsTest.positiveParityPerTool(String)[6] -- Time elapsed: 0.017 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: get_spare_part_stock 原生正向臂应 OK：{"toolName":"get_spare_part_stock","status":"DENIED","reasonCode":"TOOL_TIMEOUT","message":"工具未返回数据：治理面判定为 DENIED/TOOL_TIMEOUT","items":[],"totalCount":0,"elapsedMillis":0,"timeoutMillis":3000,"budgetGate":"INVOCATION_WINDOW","perTurn":21,"traceId":"780bda70033c4e4190ecf80fcf24c86f","requestId":"2627daed74b84669a45c6e1dce9ed7d0"} ==> expected: <OK> but was: <DENIED>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1156)
+	at com.zl.d62.mcp.ToolErrorSemanticsTest.positiveParityPerTool(ToolErrorSemanticsTest.java:70)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.Optional.ifPresent(Optional.java:178)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.Spliterators$ArraySpliterator.forEachRemaining(Spliterators.java:1024)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+	at java.base/java.util.stream.ReferencePipeline$7$1.accept(ReferencePipeline.java:276)
+	at java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1708)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+	at java.base/java.util.stream.ReferencePipeline$7$1.accept(ReferencePipeline.java:276)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1708)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] com.zl.d62.mcp.ToolErrorSemanticsTest.malformedJsonArmOnlyOnNative -- Time elapsed: 0.003 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <ARGS_INVALID> but was: <DENIED>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at com.zl.d62.mcp.ToolErrorSemanticsTest.malformedJsonArmOnlyOnNative(ToolErrorSemanticsTest.java:148)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] com.zl.d62.mcp.ToolErrorSemanticsTest.missingRequiredBothFaces -- Time elapsed: 0.008 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 原生={"toolName":"search_fault_manual","status":"DENIED","reasonCode":"TOOL_DENIED_CONTEXT","message":"缺少服务端可信身份，工具未执行（模型侧不可自证身份）","items":[],"totalCount":0,"attemptCount":0} MCP={"toolName":"search_fault_manual","status":"ARGS_INVALID","reasonCode":"TOOL_ARGS_INVALID","message":"args_invalid","items":[],"totalCount":0} ==> expected: <DENIED> but was: <ARGS_INVALID>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1156)
+	at com.zl.d62.mcp.ToolErrorSemanticsTest.missingRequiredBothFaces(ToolErrorSemanticsTest.java:136)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[INFO] Running D62 X 族｜两面结果形制与逐字段对照（S08–S15）
+14:29:25.375 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_device_status, query_spare_part, get_ticket_detail, get_spare_part_stock, search_fault_manual, create_ticket_draft, query_ticket] catalogVersion=v7 chainHopCap=512
+14:29:25.385 [main] INFO com.zl.d62.mcp.CatalogMcpToolSpecFactory -- d62_mcp_tool_specs_built endpoint=/api/v1/mcp count=6 names=[get_device_status, get_spare_part_stock, get_ticket_detail, query_spare_part, query_ticket, search_fault_manual] catalogVersion=v7
+14:29:25.396 [main] WARN com.zl.d62.tool.callback.CatalogBackedToolCallback -- tool_callback_denied_context tool=get_device_status chainId=null
+14:29:25.420 [main] WARN com.zl.d62.tool.callback.CatalogBackedToolCallback -- tool_callback_denied_context tool=get_device_status chainId=null
+14:29:25.459 [main] WARN com.zl.d62.tool.callback.CatalogBackedToolCallback -- tool_callback_denied_context tool=get_device_status chainId=null
+14:29:25.514 [main] WARN com.zl.d62.tool.callback.CatalogBackedToolCallback -- tool_callback_denied_context tool=get_device_status chainId=null
+[INFO] Tests run: 23, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.177 s -- in D62 X 族｜两面结果形制与逐字段对照（S08–S15）
+[INFO] Running D62 N 族｜原生 Tool Calling 基线（S01，7 枚挂载面）
+14:29:25.555 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_device_status, query_spare_part, get_ticket_detail, get_spare_part_stock, search_fault_manual, create_ticket_draft, query_ticket] catalogVersion=v7 chainHopCap=512
+14:29:25.555 [main] WARN com.zl.d62.tool.callback.CatalogBackedToolCallback -- tool_callback_denied_context tool=search_fault_manual chainId=null
+14:29:25.581 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_device_status, query_spare_part, get_ticket_detail, get_spare_part_stock, search_fault_manual, create_ticket_draft, query_ticket] catalogVersion=v7 chainHopCap=512
+14:29:25.591 [main] INFO com.zl.d62.mcp.CatalogMcpToolSpecFactory -- d62_mcp_tool_specs_built endpoint=/api/v1/mcp count=6 names=[get_device_status, get_spare_part_stock, get_ticket_detail, query_spare_part, query_ticket, search_fault_manual] catalogVersion=v7
+14:29:25.622 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_device_status, query_spare_part, get_ticket_detail, get_spare_part_stock, search_fault_manual, create_ticket_draft, query_ticket] catalogVersion=v7 chainHopCap=512
+14:29:25.642 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_device_status, query_spare_part, get_ticket_detail, get_spare_part_stock, search_fault_manual, create_ticket_draft, query_ticket] catalogVersion=v7 chainHopCap=512
+14:29:25.666 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_device_status, query_spare_part, get_ticket_detail, get_spare_part_stock, search_fault_manual, create_ticket_draft, query_ticket] catalogVersion=v7 chainHopCap=512
+14:29:25.694 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_device_status, query_spare_part, get_ticket_detail, get_spare_part_stock, search_fault_manual, create_ticket_draft, query_ticket] catalogVersion=v7 chainHopCap=512
+14:29:25.713 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_device_status, query_spare_part, get_ticket_detail, get_spare_part_stock, search_fault_manual, create_ticket_draft, query_ticket] catalogVersion=v7 chainHopCap=512
+14:29:25.740 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_device_status, query_spare_part, get_ticket_detail, get_spare_part_stock, search_fault_manual, create_ticket_draft, query_ticket] catalogVersion=v7 chainHopCap=512
+14:29:25.763 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_device_status, query_spare_part, get_ticket_detail, get_spare_part_stock, search_fault_manual, create_ticket_draft, query_ticket] catalogVersion=v7 chainHopCap=512
+14:29:25.790 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_device_status, query_spare_part, get_ticket_detail, get_spare_part_stock, search_fault_manual, create_ticket_draft, query_ticket] catalogVersion=v7 chainHopCap=512
+14:29:25.799 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_device_status, query_spare_part, get_ticket_detail, get_spare_part_stock, search_fault_manual, create_ticket_draft, query_ticket] catalogVersion=v7 chainHopCap=512
+14:29:25.805 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_device_status, query_spare_part, get_ticket_detail, get_spare_part_stock, search_fault_manual, create_ticket_draft, query_ticket] catalogVersion=v7 chainHopCap=512
+14:29:25.826 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_device_status, query_spare_part, get_ticket_detail, get_spare_part_stock, search_fault_manual, create_ticket_draft, query_ticket] catalogVersion=v7 chainHopCap=512
+14:29:25.851 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_device_status, query_spare_part, get_ticket_detail, get_spare_part_stock, search_fault_manual, create_ticket_draft, query_ticket] catalogVersion=v7 chainHopCap=512
+14:29:25.880 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_device_status, query_spare_part, get_ticket_detail, get_spare_part_stock, search_fault_manual, create_ticket_draft, query_ticket] catalogVersion=v7 chainHopCap=512
+14:29:25.902 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_device_status, query_spare_part, get_ticket_detail, get_spare_part_stock, search_fault_manual, create_ticket_draft, query_ticket] catalogVersion=v7 chainHopCap=512
+14:29:25.928 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_device_status, query_spare_part, get_ticket_detail, get_spare_part_stock, search_fault_manual, create_ticket_draft, query_ticket] catalogVersion=v7 chainHopCap=512
+14:29:25.953 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_device_status, query_spare_part, get_ticket_detail, get_spare_part_stock, search_fault_manual, create_ticket_draft, query_ticket] catalogVersion=v7 chainHopCap=512
+14:29:25.973 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_device_status, query_spare_part, get_ticket_detail, get_spare_part_stock, search_fault_manual, create_ticket_draft, query_ticket] catalogVersion=v7 chainHopCap=512
+14:29:25.974 [main] WARN com.zl.d62.tool.callback.CatalogBackedToolCallback -- tool_callback_denied_context tool=get_device_status chainId=null
+14:29:25.995 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_device_status, query_spare_part, get_ticket_detail, get_spare_part_stock, search_fault_manual, create_ticket_draft, query_ticket] catalogVersion=v7 chainHopCap=512
+14:29:26.025 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_device_status, query_spare_part, get_ticket_detail, get_spare_part_stock, search_fault_manual, create_ticket_draft, query_ticket] catalogVersion=v7 chainHopCap=512
+14:29:26.046 [main] INFO com.zl.d62.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_device_status, query_spare_part, get_ticket_detail, get_spare_part_stock, search_fault_manual, create_ticket_draft, query_ticket] catalogVersion=v7 chainHopCap=512
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.521 s -- in D62 N 族｜原生 Tool Calling 基线（S01，7 枚挂载面）
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   McpSurfaceNoSecondLogicTest.importsStayInsideAuthorityWhitelist:104 越白名单依赖（需扩白名单须先登记 ADR）：[com/zl/d62/mcp/McpClientBridgeConfiguration.java -> com.zl.d62.access.McpBearerContext, com/zl/d62/mcp/McpPromptArgumentPolicy.java -> com.zl.d62.prompt.model.TemplateVariable, com/zl/d62/mcp/McpPromptRegistrationConfiguration.java -> com.zl.d62.prompt.model.PromptScenes, com/zl/d62/mcp/McpPromptRegistrationConfiguration.java -> com.zl.d62.prompt.PromptTemplateService, com/zl/d62/mcp/McpPromptRegistrationConfiguration.java -> com.zl.d62.prompt.model.PromptTemplateEntity, com/zl/d62/mcp/McpPromptRegistrationConfiguration.java -> com.zl.d62.prompt.model.TemplateVariable, com/zl/d62/mcp/McpResourceRegistrationConfiguration.java -> com.zl.d62.access.AccessGuard, com/zl/d62/mcp/McpResourceRegistrationConfiguration.java -> com.zl.d62.knowledge.KnowledgeChunk, com/zl/d62/mcp/McpResourceRegistrationConfiguration.java -> com.zl.d62.knowledge.KnowledgeCorpus, com/zl/d62/mcp/McpResourceRegistrationConfiguration.java -> com.zl.d62.tool.port.DocumentAttributionPort, com/zl/d62/mcp/McpResourceRegistrationConfiguration.java -> com.zl.d62.tool.port.model.DocumentAttribution] ==> expected: <[]> but was: <[com/zl/d62/mcp/McpClientBridgeConfiguration.java -> com.zl.d62.access.McpBearerContext, com/zl/d62/mcp/McpPromptArgumentPolicy.java -> com.zl.d62.prompt.model.TemplateVariable, com/zl/d62/mcp/McpPromptRegistrationConfiguration.java -> com.zl.d62.prompt.model.PromptScenes, com/zl/d62/mcp/McpPromptRegistrationConfiguration.java -> com.zl.d62.prompt.PromptTemplateService, com/zl/d62/mcp/McpPromptRegistrationConfiguration.java -> com.zl.d62.prompt.model.PromptTemplateEntity, com/zl/d62/mcp/McpPromptRegistrationConfiguration.java -> com.zl.d62.prompt.model.TemplateVariable, com/zl/d62/mcp/McpResourceRegistrationConfiguration.java -> com.zl.d62.access.AccessGuard, com/zl/d62/mcp/McpResourceRegistrationConfiguration.java -> com.zl.d62.knowledge.KnowledgeChunk, com/zl/d62/mcp/McpResourceRegistrationConfiguration.java -> com.zl.d62.knowledge.KnowledgeCorpus, com/zl/d62/mcp/McpResourceRegistrationConfiguration.java -> com.zl.d62.tool.port.DocumentAttributionPort, com/zl/d62/mcp/McpResourceRegistrationConfiguration.java -> com.zl.d62.tool.port.model.DocumentAttribution]>
+[ERROR]   McpSurfaceNoSecondLogicTest.noBusinessImports:88 MCP 面出现业务侧 import 即构成第二套逻辑的入口 ==> expected: <[]> but was: <[com/zl/d62/mcp/McpResourceRegistrationConfiguration.java -> com.zl.d62.knowledge.KnowledgeChunk, com/zl/d62/mcp/McpResourceRegistrationConfiguration.java -> com.zl.d62.knowledge.KnowledgeCorpus]>
+[ERROR]   McpSurfaceNoSecondLogicTest.protocolDoesNotLeakIntoDomain:190->sourcesUnder:242 源码目录不可达：E:\AI\project\AI-Learning-two-lp\M5-Java-ds\D62\D62_MCP_NATIVE\src\main\java\com\zl\d62\ticket（surefire 工作目录应为模块根；若从 IDE 跑请改工作目录后重跑，禁跳过）
+[ERROR]   ToolErrorSemanticsTest.malformedJsonArmOnlyOnNative:148 expected: <ARGS_INVALID> but was: <DENIED>
+[ERROR]   ToolErrorSemanticsTest.missingRequiredBothFaces:136 原生={"toolName":"search_fault_manual","status":"DENIED","reasonCode":"TOOL_DENIED_CONTEXT","message":"缺少服务端可信身份，工具未执行（模型侧不可自证身份）","items":[],"totalCount":0,"attemptCount":0} MCP={"toolName":"search_fault_manual","status":"ARGS_INVALID","reasonCode":"TOOL_ARGS_INVALID","message":"args_invalid","items":[],"totalCount":0} ==> expected: <DENIED> but was: <ARGS_INVALID>
+[ERROR]   ToolErrorSemanticsTest.positiveParityPerTool:70 query_spare_part 原生正向臂应 OK：{"toolName":"query_spare_part","status":"DENIED","reasonCode":"TOOL_TIMEOUT","message":"工具未返回数据：治理面判定为 DENIED/TOOL_TIMEOUT","items":[],"totalCount":0,"elapsedMillis":0,"timeoutMillis":3000,"budgetGate":"INVOCATION_WINDOW","perTurn":17,"traceId":"53f5274bc66f4741b6fe4d7422b68948","requestId":"00221218151b44639d1621c6ff8c0024"} ==> expected: <OK> but was: <DENIED>
+[ERROR]   ToolErrorSemanticsTest.positiveParityPerTool:70 get_spare_part_stock 原生正向臂应 OK：{"toolName":"get_spare_part_stock","status":"DENIED","reasonCode":"TOOL_TIMEOUT","message":"工具未返回数据：治理面判定为 DENIED/TOOL_TIMEOUT","items":[],"totalCount":0,"elapsedMillis":0,"timeoutMillis":3000,"budgetGate":"INVOCATION_WINDOW","perTurn":21,"traceId":"780bda70033c4e4190ecf80fcf24c86f","requestId":"2627daed74b84669a45c6e1dce9ed7d0"} ==> expected: <OK> but was: <DENIED>
+[ERROR]   ToolErrorSemanticsTest.unknownFieldSameCodeBothFaces:121 expected: <ARGS_INVALID> but was: <DENIED>
+[ERROR] Errors: 
+[ERROR]   ToolErrorSemanticsTest.noLeakAcrossArms:166 » NullPointer
+[INFO] 
+[ERROR] Tests run: 83, Failures: 8, Errors: 1, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  25.445 s
+[INFO] Finished at: 2026-12-15T14:29:26+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.6:test (default-test) on project D62_MCP_NATIVE: There are test failures.
+[ERROR] 
+[ERROR] See E:\AI\project\AI-Learning-two-lp\M5-Java-ds\D62\D62_MCP_NATIVE\target\surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

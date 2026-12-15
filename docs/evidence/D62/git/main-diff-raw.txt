@@ -1,0 +1,64 @@
+warning: in the working copy of 'D62/D62_MCP_NATIVE/src/main/java/com/zl/d62/mcp/EquipmentStatusMcpTool.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'D62/D62_MCP_NATIVE/src/main/java/com/zl/d62/mcp/McpServerTransportConfiguration.java', LF will be replaced by CRLF the next time Git touches it
+diff --git a/D62/D62_MCP_NATIVE/src/main/java/com/zl/d62/mcp/EquipmentStatusMcpTool.java b/D62/D62_MCP_NATIVE/src/main/java/com/zl/d62/mcp/EquipmentStatusMcpTool.java
+index 6849f40..d5d9d30 100644
+--- a/D62/D62_MCP_NATIVE/src/main/java/com/zl/d62/mcp/EquipmentStatusMcpTool.java
++++ b/D62/D62_MCP_NATIVE/src/main/java/com/zl/d62/mcp/EquipmentStatusMcpTool.java
+@@ -49,10 +49,22 @@ public final class EquipmentStatusMcpTool {
+     public static final String SERVER_NAME = "d62-equipment-status-server";
+     public static final String SERVER_VERSION = "1.0.0";
+ 
++    /**
++     * D62 文案更正（§14 D-01 乙连带项，任务书 §4.1-1「三处"1"须同改」）。
++     *
++     * <p><b>接线实况（本代实测，禁照抄注释）</b>：本常量与 {@link #SERVER_NAME} 在主干
++     * <b>无任何消费点</b>——运行期 serverInfo 名取自 {@code spring.ai.mcp.server.name}
++     * （application.yml L48，由 autoconfig 消费），且主 yml <b>无 instructions 键</b>
++     * （现扫 {@code Select-String 'instructions'} 命中 0）。故本常量属"声明未接线"死码，
++     * 与 D61 在册 F24 式"声明与生效面脱节"同型（登记 Δ-D62-4 更正，见
++     * {@code docs\evidence\D62\verify\defects-registered.md}）。</p>
++     */
+     static final String SERVER_INSTRUCTIONS =
+-            "equipment-status MCP surface: exactly one read-only catalog tool "
+-            + "(get_device_status). Authorization is established server-side by the "
+-            + "HTTP auth filter; identity fields in tool arguments are never consumed.";
++            "equipment-status MCP surface: read-only catalog tools only (D62 exposes six "
++            + "R1/R2 tools via CatalogMcpToolSpecFactory; the write-capable "
++            + "create_ticket_draft is refused at assembly time). Authorization is "
++            + "established server-side by the HTTP auth filter; identity fields in tool "
++            + "arguments are never consumed.";
+ 
+     /** classpath 前缀，与 ToolCatalogLoader/模型侧桥接件同口径。 */
+     private static final String CLASSPATH_PREFIX = "classpath:";
+diff --git a/D62/D62_MCP_NATIVE/src/main/java/com/zl/d62/mcp/McpServerTransportConfiguration.java b/D62/D62_MCP_NATIVE/src/main/java/com/zl/d62/mcp/McpServerTransportConfiguration.java
+index 971a4cb..109d5a3 100644
+--- a/D62/D62_MCP_NATIVE/src/main/java/com/zl/d62/mcp/McpServerTransportConfiguration.java
++++ b/D62/D62_MCP_NATIVE/src/main/java/com/zl/d62/mcp/McpServerTransportConfiguration.java
+@@ -94,14 +94,23 @@ public class McpServerTransportConfiguration {
+             havingValue = "true")
+     static class McpToolRegistrationConfiguration {
+ 
++        /**
++         * D62 改造（§14 D-01 乙／D-02 甲，用户裁决「全部走推荐」）：本 bean 由「硬编码单枚
++         * {@link EquipmentStatusMcpTool}」改为「catalog 驱动工厂产集」，MCP server 面由 1 枚
++         * 扩为 {@code CatalogMcpToolSpecFactory.EXPOSED_TOOLS} 只读六枚；写面
++         * {@code create_ticket_draft}（R4_WRITE_SCOPED／DB_WRITE）由工厂风险档闸在装配期拒装，
++         * 故本代 MCP server 面恒零写工具。母版件不再参与注册，保留为形制参照（其 spec 与本件
++         * 产物的逐字段等值由 {@code McpSurfaceExpansionTest} 钉住，防两处分叉）。
++         */
+         @Bean
+         public List<McpServerFeatures.SyncToolSpecification> d62EquipmentToolSpecs(
+                 ToolCatalog catalog, ToolInvokeService service, ObjectMapper objectMapper) {
+             McpJsonMapper mapper = new JacksonMcpJsonMapper(objectMapper);
+-            EquipmentStatusMcpTool tool = new EquipmentStatusMcpTool(catalog, service, mapper);
+-            LOG.info("d62_mcp_tool_spec_registered endpoint={} tool={}", MCP_ENDPOINT,
+-                    EquipmentStatusMcpTool.TOOL_NAME);
+-            return List.of(new McpServerFeatures.SyncToolSpecification(tool.spec(), tool::handle));
++            List<McpServerFeatures.SyncToolSpecification> specs =
++                    new CatalogMcpToolSpecFactory(catalog, service, mapper).create();
++            LOG.info("d62_mcp_tool_specs_registered endpoint={} count={} writeToolExposed=false",
++                    MCP_ENDPOINT, specs.size());
++            return specs;
+         }
+     }
+ }

@@ -1,0 +1,26 @@
+PROBE|db=ai_db host=127.0.0.1:3306 user=root passwordSource=env
+PROBE|CONNECT|OK
+PROBE|SERVER_VERSION|9.7.0-commercial
+VAL|ai_db ����|55
+VAL|two-fixture- ǰ׺����|0
+VAL|������ two_auth_principal|1
+VAL|������ d60_auth_principal|0
+VAL|������ d61_auth_principal|0
+VAL|������ two_ticket|0
+VAL|������ two_equipment|0
+VAL|������ two_spare_part|0
+VAL|������ two_maintenance_record|0
+VAL|������ two_fault_code|0
+--- two_auth_principal �� | ���� | ���� ---
+COL|token_sha256|char|nullable=NO
+COL|user_id|varchar|nullable=NO
+COL|tenant_id|varchar|nullable=NO
+COL|dept_id|varchar|nullable=YES
+COL|device_scopes|json|nullable=YES
+COL|role|enum|nullable=NO
+COL|enabled|tinyint|nullable=NO
+COL|expires_at|datetime|nullable=YES
+COL|created_at|datetime|nullable=NO
+INDEX|idx_two_auth_principal_user,PRIMARY,
+VAL|two_auth_principal ������|0
+VAL|���� two-fixture- ������|0

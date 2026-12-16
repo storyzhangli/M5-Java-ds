@@ -6,7 +6,7 @@ import java.security.NoSuchAlgorithmException;
 import java.util.HexFormat;
 
 /**
- * Bearer token → SHA-256 小写 hex（与 d63_auth_principal.token_sha256 同口径）。
+ * Bearer token → SHA-256 小写 hex（与 two_auth_principal.token_sha256 同口径）。
  * JDK MessageDigest，零新增依赖（D1）。
  */
 public final class AuthTokenHasher {

@@ -1,0 +1,151 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------< org.ai.m5ds.qw:D63_MCP_PA >----------------------
+[INFO] Building D63_MCP_PA 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.3.0:enforce (enforce-build-baseline) @ D63_MCP_PA ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.version.RequireJavaVersion passed
+[INFO] Rule 1: org.apache.maven.enforcer.rules.version.RequireMavenVersion passed
+[INFO] 
+[INFO] --- dependency:3.8.1:properties (resolve-dependency-paths) @ D63_MCP_PA ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ D63_MCP_PA ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 30 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ D63_MCP_PA ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ D63_MCP_PA ---
+[INFO] Copying 6 resources from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ D63_MCP_PA ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 12 source files with javac [debug parameters release 21] to target\test-classes
+[INFO] 由于在类路径中发现了一个或多个处理程序，因此启用了
+  批注处理。未来发行版的 javac 可能会禁用批注处理，
+  除非至少按名称指定了一个处理程序 (-processor)，
+  或指定了搜索路径 (--processor-path, --processor-module-path)，
+  或显式启用了批注处理 (-proc:only, -proc:full)。
+  可使用 -Xlint:-options 隐藏此消息。
+  可使用 -proc:none 禁用批注处理。
+[INFO] /E:/AI/project/AI-Learning-two-lp/M5-Java-ds/D63/D63_MCP_PA/src/test/java/com/zl/d63/mcp/McpSurfaceExpansionTest.java: 某些输入文件使用或覆盖了已过时的 API。
+[INFO] /E:/AI/project/AI-Learning-two-lp/M5-Java-ds/D63/D63_MCP_PA/src/test/java/com/zl/d63/mcp/McpSurfaceExpansionTest.java: 有关详细信息, 请使用 -Xlint:deprecation 重新编译。
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ D63_MCP_PA ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running D63 V5-G/H 族｜代次卫生与行尾口径
+[ERROR] Tests run: 8, Failures: 3, Errors: 0, Skipped: 1, Time elapsed: 0.983 s <<< FAILURE! -- in D63 V5-G/H 族｜代次卫生与行尾口径
+[ERROR] com.zl.d63.mcp.McpGenerationHygieneTest.previousGenerationReferencesAreCommentsOnly -- Time elapsed: 0.122 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: d62 出现在非注释／非证据路径位＝跨代引用代码，禁止 ==> expected: <[]> but was: <[McpGenerationHygieneTest.java:77 @DisplayName("G2 测试树内 d62 字样只能出现在注释行（前代编号引用允许，标识符引用禁止）"), McpGenerationHygieneTest.java:89 if (!line.contains("D62") && !line.contains("d62")) {, McpGenerationHygieneTest.java:105 assertEquals(List.of(), violations, "d62 出现在非注释／非证据路径位＝跨代引用代码，禁止");, McpGenerationHygieneTest.java:223 @DisplayName("G8 前代模块零删除自证：D62 测试树 8 件仍在（本代只追加，未动前代）"), McpGenerationHygieneTest.java:225 Path d62 = Paths.get("..", "..", "D62", "D62_MCP_NATIVE", "src", "test", "java");, McpGenerationHygieneTest.java:226 assertTrue(Files.isDirectory(d62), "前代测试树目录必须存在（阶段验收代禁删前代资产）");, McpGenerationHygieneTest.java:228 try (var s = Files.walk(d62)) {, McpGenerationHygieneTest.java:231 assertEquals(8, count, "D62 交付的测试件枚数在册 8（现扫对账，非引用旧数字）");, McpSurfaceExpansionTest.java:199 "Δ-D62-A 闭合判据：两面 annotations.title 逐字等值，tools/list 不再因来源不同而变形");, McpTransportCallFlowTest.java:639 name + " 在册映射件不产 structuredContent（Δ-D62-13 冻结面），实键=" + keys(result));, McpV5FreezeGuardTest.java:231 @DisplayName("V5-G7 McpToolResultMapper 零 structuredContent／零 _meta（在册 Δ-D62-13 仍成立）"), ToolErrorSemanticsTest.java:152 "本代实测差异，登记为 DEF-D62-01（不改行为，只登记：两面对该组合的首选归因轴不同）");]>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1156)
+	at com.zl.d63.mcp.McpGenerationHygieneTest.previousGenerationReferencesAreCommentsOnly(McpGenerationHygieneTest.java:105)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] com.zl.d63.mcp.McpGenerationHygieneTest.gitAttributesIsTypeScoped -- Time elapsed: 0.004 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 禁写 * text=auto：会让 git 在下次 checkout 全量重规范化历史件（不可归因巨量 diff） ==> expected: <false> but was: <true>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertFalse.failNotFalse(AssertFalse.java:63)
+	at org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:36)
+	at org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:239)
+	at com.zl.d63.mcp.McpGenerationHygieneTest.gitAttributesIsTypeScoped(McpGenerationHygieneTest.java:158)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] com.zl.d63.mcp.McpGenerationHygieneTest.mainTreeResidueIsWhitelisted -- Time elapsed: 0.493 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: D61 残留件集合必须与在册白名单逐字相等，现扫命中数=19 ==> expected: <[application.yml, CatalogMcpToolSpecFactory.java, EquipmentStatusMcpTool.java, index.html, knowledge.html, McpErrorBodySanitizingServlet.java, permission-side-effect-matrix.json, templates.html, tool-catalog.json]> but was: <[CatalogMcpToolSpecFactory.java, EquipmentStatusMcpTool.java, McpErrorBodySanitizingServlet.java, application.yml, index.html, knowledge.html, permission-side-effect-matrix.json, templates.html, tool-catalog.json]>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1156)
+	at com.zl.d63.mcp.McpGenerationHygieneTest.mainTreeResidueIsWhitelisted(McpGenerationHygieneTest.java:65)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[INFO] Running D63 V5-H 族｜身份表名权威与凭据卫生
+[ERROR] Tests run: 7, Failures: 3, Errors: 0, Skipped: 0, Time elapsed: 1.341 s <<< FAILURE! -- in D63 V5-H 族｜身份表名权威与凭据卫生
+[ERROR] com.zl.d63.mcp.McpIdentityTableNameAuthorityTest.ddlShapeMatchesRepository -- Time elapsed: 0.006 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: DDL 不得含 INSERT：建表脚本内嵌账号即凭据落盘，DEC-03 判据直接命中 ==> expected: <0> but was: <1>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:563)
+	at com.zl.d63.mcp.McpIdentityTableNameAuthorityTest.ddlShapeMatchesRepository(McpIdentityTableNameAuthorityTest.java:76)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] com.zl.d63.mcp.McpIdentityTableNameAuthorityTest.alienTableNameIsWhitelisted -- Time elapsed: 0.447 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 异名命中处数现扫基线＝2（改后复扫值，非引用本件数字） ==> expected: <2> but was: <7>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:563)
+	at com.zl.d63.mcp.McpIdentityTableNameAuthorityTest.alienTableNameIsWhitelisted(McpIdentityTableNameAuthorityTest.java:93)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] com.zl.d63.mcp.McpIdentityTableNameAuthorityTest.authoritativeNameOccurrencesAreAllClassifiable -- Time elapsed: 0.407 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 出现无法定性的表名引用位（既非注释亦非 SQL 亦非配置） ==> expected: <[]> but was: <[permission-side-effect-matrix.json:239 "库存身份表命名迁移 d63_auth_principal→two_auth_principal（D-18 冻结：建 two_ 表代码读不到、建 d63_ 表违新规——单列 的 A8 授权项）", McpIdentityTableNameAuthorityTest.java:34 private static final String TABLE = "two_auth_principal";, McpIdentityTableNameAuthorityTest.java:50 @DisplayName("H1 唯一真实消费点 SQL 字面量必须读 two_auth_principal（注释不算，只认代码）"), McpTransportCallFlowTest.java:94 private static final String TABLE = "two_auth_principal";]>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1156)
+	at com.zl.d63.mcp.McpIdentityTableNameAuthorityTest.authoritativeNameOccurrencesAreAllClassifiable(McpIdentityTableNameAuthorityTest.java:124)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[INFO] Running D63 V5-G 族｜MCP v5 冻结基线守卫（清单复算＋常量对账）
+15:56:55.889 [main] INFO com.zl.d63.mcp.CatalogMcpToolSpecFactory -- d63_mcp_tool_specs_built endpoint=/api/v1/mcp count=6 names=[get_device_status, get_spare_part_stock, get_ticket_detail, query_spare_part, query_ticket, search_fault_manual] catalogVersion=v7
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.545 s -- in D63 V5-G 族｜MCP v5 冻结基线守卫（清单复算＋常量对账）
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   McpGenerationHygieneTest.gitAttributesIsTypeScoped:158 禁写 * text=auto：会让 git 在下次 checkout 全量重规范化历史件（不可归因巨量 diff） ==> expected: <false> but was: <true>
+[ERROR]   McpGenerationHygieneTest.mainTreeResidueIsWhitelisted:65 D61 残留件集合必须与在册白名单逐字相等，现扫命中数=19 ==> expected: <[application.yml, CatalogMcpToolSpecFactory.java, EquipmentStatusMcpTool.java, index.html, knowledge.html, McpErrorBodySanitizingServlet.java, permission-side-effect-matrix.json, templates.html, tool-catalog.json]> but was: <[CatalogMcpToolSpecFactory.java, EquipmentStatusMcpTool.java, McpErrorBodySanitizingServlet.java, application.yml, index.html, knowledge.html, permission-side-effect-matrix.json, templates.html, tool-catalog.json]>
+[ERROR]   McpGenerationHygieneTest.previousGenerationReferencesAreCommentsOnly:105 d62 出现在非注释／非证据路径位＝跨代引用代码，禁止 ==> expected: <[]> but was: <[McpGenerationHygieneTest.java:77 @DisplayName("G2 测试树内 d62 字样只能出现在注释行（前代编号引用允许，标识符引用禁止）"), McpGenerationHygieneTest.java:89 if (!line.contains("D62") && !line.contains("d62")) {, McpGenerationHygieneTest.java:105 assertEquals(List.of(), violations, "d62 出现在非注释／非证据路径位＝跨代引用代码，禁止");, McpGenerationHygieneTest.java:223 @DisplayName("G8 前代模块零删除自证：D62 测试树 8 件仍在（本代只追加，未动前代）"), McpGenerationHygieneTest.java:225 Path d62 = Paths.get("..", "..", "D62", "D62_MCP_NATIVE", "src", "test", "java");, McpGenerationHygieneTest.java:226 assertTrue(Files.isDirectory(d62), "前代测试树目录必须存在（阶段验收代禁删前代资产）");, McpGenerationHygieneTest.java:228 try (var s = Files.walk(d62)) {, McpGenerationHygieneTest.java:231 assertEquals(8, count, "D62 交付的测试件枚数在册 8（现扫对账，非引用旧数字）");, McpSurfaceExpansionTest.java:199 "Δ-D62-A 闭合判据：两面 annotations.title 逐字等值，tools/list 不再因来源不同而变形");, McpTransportCallFlowTest.java:639 name + " 在册映射件不产 structuredContent（Δ-D62-13 冻结面），实键=" + keys(result));, McpV5FreezeGuardTest.java:231 @DisplayName("V5-G7 McpToolResultMapper 零 structuredContent／零 _meta（在册 Δ-D62-13 仍成立）"), ToolErrorSemanticsTest.java:152 "本代实测差异，登记为 DEF-D62-01（不改行为，只登记：两面对该组合的首选归因轴不同）");]>
+[ERROR]   McpIdentityTableNameAuthorityTest.alienTableNameIsWhitelisted:93 异名命中处数现扫基线＝2（改后复扫值，非引用本件数字） ==> expected: <2> but was: <7>
+[ERROR]   McpIdentityTableNameAuthorityTest.authoritativeNameOccurrencesAreAllClassifiable:124 出现无法定性的表名引用位（既非注释亦非 SQL 亦非配置） ==> expected: <[]> but was: <[permission-side-effect-matrix.json:239 "库存身份表命名迁移 d63_auth_principal→two_auth_principal（D-18 冻结：建 two_ 表代码读不到、建 d63_ 表违新规——单列 的 A8 授权项）", McpIdentityTableNameAuthorityTest.java:34 private static final String TABLE = "two_auth_principal";, McpIdentityTableNameAuthorityTest.java:50 @DisplayName("H1 唯一真实消费点 SQL 字面量必须读 two_auth_principal（注释不算，只认代码）"), McpTransportCallFlowTest.java:94 private static final String TABLE = "two_auth_principal";]>
+[ERROR]   McpIdentityTableNameAuthorityTest.ddlShapeMatchesRepository:76 DDL 不得含 INSERT：建表脚本内嵌账号即凭据落盘，DEC-03 判据直接命中 ==> expected: <0> but was: <1>
+[INFO] 
+[ERROR] Tests run: 28, Failures: 6, Errors: 0, Skipped: 1
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  27.648 s
+[INFO] Finished at: 2026-12-16T15:56:56+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.6:test (default-test) on project D63_MCP_PA: There are test failures.
+[ERROR] 
+[ERROR] See E:\AI\project\AI-Learning-two-lp\M5-Java-ds\D63\D63_MCP_PA\target\surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

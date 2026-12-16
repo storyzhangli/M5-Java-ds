@@ -31,7 +31,9 @@ import org.springframework.util.StringUtils;
 import reactor.core.publisher.Flux;
 
 import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.function.Supplier;
 
 /**
@@ -415,6 +417,11 @@ public class DeepSeekAiChatService implements AiChatService {
      * <p><b>有意不覆盖的三个出口</b>：{@code chat(String)}、{@code chat(ChatInvocation)}、
      * {@code streamChat(String)} 的 {@code Prompt} 不带 options，保持零工具是<b>受意的
      * 设计边界</b>（它们服务 D44–D52 既有对话业务，注入即扩面），并由 T-L 负向断言钉死。</p>
+     *
+     * <p><b>D63 口径修订（DEC-10 乙，取代"两源原样并入"的旧承诺）</b>：双源并存时先按合并序
+     * 去重（同名保留原生件）再投模型，并出 {@code d63_model_facing_duplicate_dropped} 留痕；
+     * 单源与"两源无重名"两种情形的产出与改造前逐字一致。旧句"合并序＝catalog 在前、MCP 设备束
+     * 在后"仍然成立，仅追加"重名不再双投"一条。</p>
      */
     private DeepSeekChatOptions buildModelOptions(String effectiveModel) {
         CatalogToolCallbackProvider provider = this.modelFacingToolCallbacks;
@@ -433,6 +440,14 @@ public class DeepSeekAiChatService implements AiChatService {
         if (bundle != null) {
             merged.addAll(bundle.callbacks());
         }
+        // D63 DEC-10 乙｜同名双投去重：只投一份，丢弃后到者（合并序＝catalog 在前、MCP 在后，
+        // 故保留的是原生件）。理由：D62 实测两源并存时 merged=8 而唯一名=7（get_device_status
+        // 两份，DEF-D62-06），上游 DeepSeek 对重复 function name 的行为属未证事实——阶段验收基线
+        // 不接受"把未证事实交给上游"。零差异承诺仍成立：单源（bundle==null）时本段整体跳过，
+        // merged 与改造前逐元素同值同序。
+        if (provider != null && bundle != null) {
+            merged = dedupeByName(merged);
+        }
         if (merged.isEmpty()) {
             return DeepSeekChatOptions.builder().model(effectiveModel).build();
         }
@@ -440,6 +455,41 @@ public class DeepSeekAiChatService implements AiChatService {
                 .model(effectiveModel)
                 .toolCallbacks(merged)
                 .build();
+    }
+
+    /**
+     * 按工具名去重（保序，首次出现者胜出），并给出去留计数与被弃名（机器可读，供 boot 臂取证）。
+     *
+     * <p>{@code getToolDefinition()} 取名失败或为空的件一律保留，不参与去重——去重闸的用途是
+     * 消除"两份同名 function"，而不是顺手删掉读不出名字的件（那会把可观测的畸形变成不可见的丢失）。</p>
+     */
+    private List<ToolCallback> dedupeByName(List<ToolCallback> in) {
+        Set<String> seen = new LinkedHashSet<>();
+        List<ToolCallback> out = new ArrayList<>(in.size());
+        List<String> dropped = new ArrayList<>();
+        for (ToolCallback cb : in) {
+            String name = null;
+            try {
+                name = cb.getToolDefinition() == null ? null : cb.getToolDefinition().name();
+            } catch (RuntimeException ex) {
+                log.warn("模型面工具名读取失败，按保留处理：type={} cause={}",
+                        cb.getClass().getName(), ex.getClass().getSimpleName());
+            }
+            if (name == null || name.isEmpty()) {
+                out.add(cb);
+                continue;
+            }
+            if (seen.add(name)) {
+                out.add(cb);
+            } else {
+                dropped.add(name);
+            }
+        }
+        if (!dropped.isEmpty()) {
+            log.info("d63_model_facing_duplicate_dropped before={} after={} dropped={}",
+                    in.size(), out.size(), String.join(",", dropped));
+        }
+        return out;
     }
 
     private String effectiveModel(ThinkingSettings settings) {

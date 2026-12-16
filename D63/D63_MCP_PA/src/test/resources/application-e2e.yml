@@ -1,7 +1,7 @@
 # e2e profile（任务书 §七-6/D3 裁决）：权限矩阵与端到端场景专用，
 # 由 -Dspring.profiles.active=e2e（或 surefire 参数）显式触发；test/experiment 既有口径零改动。
 # access=true：权限体系全量装配（AuthContextFilter+AccessGuard+enforce-admin 启动断言在码），
-# principal 夹具表 d63_auth_principal 由 temp_docs/D61/ddl 脚本先建后 INSERT（P01–P10 预期先冻结）。
+# principal 夹具表 two_auth_principal 由 src/main/resources/db/schema-two-auth-principal.sql 先建后 INSERT（P01–P10 预期先冻结）。
 app:
   vectorstore:
     pgvector:

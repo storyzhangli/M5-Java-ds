@@ -1,0 +1,21 @@
+probeAt=2026-12-16T16:02:52.029716700
+product=MySQL 9.7.0-commercial
+tablesInAiDb=55
+twoAuthPrincipalExists=true
+rowsOfTwoAuthPrincipal=0
+fixtureRows=0
+alienRows[one_auth_principal]=8
+alienExists[d60_auth_principal]=false
+alienExists[d61_auth_principal]=false
+alienExists[d62_auth_principal]=false
+alienExists[d63_auth_principal]=false
+alienRows[d39_auth_principal]=5
+alienRows[d40_auth_principal]=4
+alienRows[d41_auth_principal]=4
+alienRows[d42_auth_principal]=0
+alienRows[d43_auth_principal]=5
+alienRows[d44_auth_principal]=5
+twoTicketDraftRows=0
+twoSparePartStockRows=0
+columns=token_sha256:char; user_id:varchar; tenant_id:varchar; dept_id:varchar; device_scopes:json; role:enum(enum('USER','ADMIN')); enabled:tinyint; expires_at:datetime; created_at:datetime;  columnCount=9
+probeDone=true

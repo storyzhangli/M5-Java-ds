@@ -1,0 +1,87 @@
+# D63 git 快照（2026-12-16 现测）
+
+
+
+命令：git status --porcelain / git diff --stat / git log --oneline -3 / git config core.autocrlf
+
+
+
+## porcelain（15 行）
+
+
+
+```text M D63/D63_MCP_PA/src/main/java/com/zl/d63/access/AuthPrincipal.java
+ M D63/D63_MCP_PA/src/main/java/com/zl/d63/access/AuthTokenHasher.java
+ M D63/D63_MCP_PA/src/main/java/com/zl/d63/mcp/EquipmentStatusMcpTool.java
+ M D63/D63_MCP_PA/src/main/java/com/zl/d63/mcp/McpErrorBodySanitizingServlet.java
+ M D63/D63_MCP_PA/src/main/java/com/zl/d63/mcp/McpServerTransportConfiguration.java
+ M D63/D63_MCP_PA/src/main/java/com/zl/d63/service/DeepSeekAiChatService.java
+ M D63/D63_MCP_PA/src/main/resources/application.yml
+ M D63/D63_MCP_PA/src/main/resources/logback-spring.xml
+ M D63/D63_MCP_PA/src/test/resources/application-e2e.yml
+ M D63/D63_MCP_PA/src/test/resources/application-mcpclient.yml
+ M D63/D63_MCP_PA/src/test/resources/application-tool.yml
+?? .gitattributes
+?? D63/D63_MCP_PA/src/test/java/
+?? docs/evidence/D63/
+?? logs/D63/
+
+```
+
+## diff --stat
+
+```text
+ .../main/java/com/zl/d63/access/AuthPrincipal.java |   2 +-
+ .../java/com/zl/d63/access/AuthTokenHasher.java    |   2 +-
+ .../com/zl/d63/mcp/EquipmentStatusMcpTool.java     |   8 +-
+ .../zl/d63/mcp/McpErrorBodySanitizingServlet.java  | 289 ++++++++++++++++++++-
+ .../d63/mcp/McpServerTransportConfiguration.java   |  26 +-
+ .../com/zl/d63/service/DeepSeekAiChatService.java  |  50 ++++
+ D63/D63_MCP_PA/src/main/resources/application.yml  |   4 +-
+ .../src/main/resources/logback-spring.xml          |   4 +-
+ .../src/test/resources/application-e2e.yml         |   2 +-
+ .../src/test/resources/application-mcpclient.yml   |   6 +-
+ .../src/test/resources/application-tool.yml        |   4 +-
+ 11 files changed, 377 insertions(+), 20 deletions(-)
+
+```
+
+## log --oneline -3
+
+```text
+298b14c D63 项目基础骨架
+cb1ddac D62 项目迭代 R1
+ee55359 D62 项目基础骨架
+
+```
+
+## core.autocrlf = 
+true
+
+## 计数口径：M=11（6 件 main java ＋ application.yml ＋ logback-spring.xml ＋ 3 件 test resources），??=4
+
+## 零 commit／零 push／零删除／零 stash
+
+## target/ 属未跟踪构建产物（.gitignore 在册），不计入 porcelain 行数
+
+## 前代 temp 台账 3 件 jsonl 因 .gitignore L82 通配排除，git 不可见但磁盘存在（见 verify/not-run.md B4）
+
+===== 终态复录（A22 收尾，2026-12-16 17:0x）=====
+git status --porcelain 行数=16（11 M ＋ 5 ??：新增 docs/proj_docs/D63/ 目录，首录为 15 行/4 ??）
+ M D63/D63_MCP_PA/src/main/java/com/zl/d63/access/AuthPrincipal.java
+ M D63/D63_MCP_PA/src/main/java/com/zl/d63/access/AuthTokenHasher.java
+ M D63/D63_MCP_PA/src/main/java/com/zl/d63/mcp/EquipmentStatusMcpTool.java
+ M D63/D63_MCP_PA/src/main/java/com/zl/d63/mcp/McpErrorBodySanitizingServlet.java
+ M D63/D63_MCP_PA/src/main/java/com/zl/d63/mcp/McpServerTransportConfiguration.java
+ M D63/D63_MCP_PA/src/main/java/com/zl/d63/service/DeepSeekAiChatService.java
+ M D63/D63_MCP_PA/src/main/resources/application.yml
+ M D63/D63_MCP_PA/src/main/resources/logback-spring.xml
+ M D63/D63_MCP_PA/src/test/resources/application-e2e.yml
+ M D63/D63_MCP_PA/src/test/resources/application-mcpclient.yml
+ M D63/D63_MCP_PA/src/test/resources/application-tool.yml
+?? .gitattributes
+?? D63/D63_MCP_PA/src/test/java/
+?? docs/evidence/D63/
+?? docs/proj_docs/D63/
+?? logs/D63/
+git diff --stat 末行:  11 files changed, 377 insertions(+), 20 deletions(-)

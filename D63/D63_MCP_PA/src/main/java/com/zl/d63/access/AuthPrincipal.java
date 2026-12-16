@@ -4,7 +4,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 /**
- * 凭据表行投影（d63_auth_principal，只读）。token 明文永不进入本对象——表里只有 SHA-256。
+ * 凭据表行投影（two_auth_principal，只读）。token 明文永不进入本对象——表里只有 SHA-256。
  */
 public record AuthPrincipal(String tokenSha256,
                             String userId,

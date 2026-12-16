@@ -1,0 +1,108 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------< org.ai.m5ds.qw:D63_MCP_PA >----------------------
+[INFO] Building D63_MCP_PA 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.3.0:enforce (enforce-build-baseline) @ D63_MCP_PA ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.version.RequireJavaVersion passed
+[INFO] Rule 1: org.apache.maven.enforcer.rules.version.RequireMavenVersion passed
+[INFO] 
+[INFO] --- dependency:3.8.1:properties (resolve-dependency-paths) @ D63_MCP_PA ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ D63_MCP_PA ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 30 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ D63_MCP_PA ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ D63_MCP_PA ---
+[INFO] Copying 6 resources from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ D63_MCP_PA ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 9 source files with javac [debug parameters release 21] to target\test-classes
+[INFO] 由于在类路径中发现了一个或多个处理程序，因此启用了
+  批注处理。未来发行版的 javac 可能会禁用批注处理，
+  除非至少按名称指定了一个处理程序 (-processor)，
+  或指定了搜索路径 (--processor-path, --processor-module-path)，
+  或显式启用了批注处理 (-proc:only, -proc:full)。
+  可使用 -Xlint:-options 隐藏此消息。
+  可使用 -proc:none 禁用批注处理。
+[INFO] /E:/AI/project/AI-Learning-two-lp/M5-Java-ds/D63/D63_MCP_PA/src/test/java/com/zl/d63/mcp/McpSurfaceExpansionTest.java: 某些输入文件使用或覆盖了已过时的 API。
+[INFO] /E:/AI/project/AI-Learning-two-lp/M5-Java-ds/D63/D63_MCP_PA/src/test/java/com/zl/d63/mcp/McpSurfaceExpansionTest.java: 有关详细信息, 请使用 -Xlint:deprecation 重新编译。
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ D63_MCP_PA ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running D63 V5-B/G 族｜未声明能力面确定性拒绝（DEC-07 甲行为矩阵）
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+15:48:22.574 [main] INFO com.zl.d63.mcp.McpErrorBodySanitizingServlet -- d63_mcp_undeclared_method_intercepted method="resources/list" capResource=false capPrompt=false capCompletion=false
+15:48:22.611 [main] INFO com.zl.d63.mcp.McpErrorBodySanitizingServlet -- d63_mcp_undeclared_method_intercepted method="prompts/list" capResource=false capPrompt=false capCompletion=false
+15:48:22.621 [main] INFO com.zl.d63.mcp.McpErrorBodySanitizingServlet -- d63_mcp_undeclared_method_intercepted method="completion/complete" capResource=false capPrompt=false capCompletion=false
+15:48:22.656 [main] INFO com.zl.d63.mcp.McpErrorBodySanitizingServlet -- d63_mcp_undeclared_method_intercepted method="prompts/list" capResource=true capPrompt=false capCompletion=false
+15:48:22.671 [main] INFO com.zl.d63.mcp.McpErrorBodySanitizingServlet -- d63_mcp_undeclared_method_intercepted method="resources/list" capResource=false capPrompt=true capCompletion=false
+15:48:22.686 [main] INFO com.zl.d63.mcp.McpErrorBodySanitizingServlet -- d63_mcp_undeclared_method_intercepted method="prompts/get" capResource=false capPrompt=false capCompletion=true
+15:48:22.707 [main] INFO com.zl.d63.mcp.McpErrorBodySanitizingServlet -- d63_mcp_undeclared_method_intercepted method="completion/complete" capResource=true capPrompt=true capCompletion=false
+15:48:22.987 [main] INFO com.zl.d63.mcp.McpErrorBodySanitizingServlet -- d63_mcp_undeclared_method_intercepted method="resources/list" capResource=false capPrompt=false capCompletion=false
+15:48:22.996 [main] INFO com.zl.d63.mcp.McpErrorBodySanitizingServlet -- d63_mcp_undeclared_method_intercepted method="resources/templates/list" capResource=false capPrompt=false capCompletion=false
+15:48:23.002 [main] INFO com.zl.d63.mcp.McpErrorBodySanitizingServlet -- d63_mcp_undeclared_method_intercepted method="resources/read" capResource=false capPrompt=false capCompletion=false
+15:48:23.010 [main] INFO com.zl.d63.mcp.McpErrorBodySanitizingServlet -- d63_mcp_undeclared_method_intercepted method="resources/subscribe" capResource=false capPrompt=false capCompletion=false
+15:48:23.016 [main] INFO com.zl.d63.mcp.McpErrorBodySanitizingServlet -- d63_mcp_undeclared_method_intercepted method="resources/unsubscribe" capResource=false capPrompt=false capCompletion=false
+15:48:23.024 [main] INFO com.zl.d63.mcp.McpErrorBodySanitizingServlet -- d63_mcp_undeclared_method_intercepted method="prompts/list" capResource=false capPrompt=false capCompletion=false
+15:48:23.032 [main] INFO com.zl.d63.mcp.McpErrorBodySanitizingServlet -- d63_mcp_undeclared_method_intercepted method="prompts/get" capResource=false capPrompt=false capCompletion=false
+15:48:23.038 [main] INFO com.zl.d63.mcp.McpErrorBodySanitizingServlet -- d63_mcp_undeclared_method_intercepted method="completion/complete" capResource=false capPrompt=false capCompletion=false
+15:48:23.116 [main] INFO com.zl.d63.mcp.McpErrorBodySanitizingServlet -- d63_mcp_undeclared_method_intercepted method="prompts/list" capResource=false capPrompt=false capCompletion=false
+15:48:23.120 [main] INFO com.zl.d63.mcp.McpErrorBodySanitizingServlet -- d63_mcp_undeclared_method_intercepted method="prompts/list" capResource=false capPrompt=false capCompletion=false
+[INFO] Tests run: 42, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.564 s -- in D63 V5-B/G 族｜未声明能力面确定性拒绝（DEC-07 甲行为矩阵）
+[INFO] Running D63 N 族｜原生 Tool Calling 基线（S01，7 枚挂载面；含 S34 同名双投）
+15:48:23.325 [main] INFO com.zl.d63.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_device_status, query_spare_part, get_ticket_detail, get_spare_part_stock, search_fault_manual, create_ticket_draft, query_ticket] catalogVersion=v7 chainHopCap=512
+15:48:23.358 [main] WARN com.zl.d63.tool.callback.CatalogBackedToolCallback -- tool_callback_denied_context tool=search_fault_manual chainId=null
+15:48:23.415 [main] INFO com.zl.d63.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_device_status, query_spare_part, get_ticket_detail, get_spare_part_stock, search_fault_manual, create_ticket_draft, query_ticket] catalogVersion=v7 chainHopCap=512
+15:48:23.555 [main] INFO com.zl.d63.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_device_status, query_spare_part, get_ticket_detail, get_spare_part_stock, search_fault_manual, create_ticket_draft, query_ticket] catalogVersion=v7 chainHopCap=512
+15:48:23.639 [main] INFO com.zl.d63.mcp.CatalogMcpToolSpecFactory -- d63_mcp_tool_specs_built endpoint=/api/v1/mcp count=6 names=[get_device_status, get_spare_part_stock, get_ticket_detail, query_spare_part, query_ticket, search_fault_manual] catalogVersion=v7
+15:48:23.662 [main] INFO com.zl.d63.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_device_status, query_spare_part, get_ticket_detail, get_spare_part_stock, search_fault_manual, create_ticket_draft, query_ticket] catalogVersion=v7 chainHopCap=512
+15:48:23.724 [main] INFO com.zl.d63.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_device_status, query_spare_part, get_ticket_detail, get_spare_part_stock, search_fault_manual, create_ticket_draft, query_ticket] catalogVersion=v7 chainHopCap=512
+15:48:23.727 [main] INFO com.zl.d63.service.DeepSeekAiChatService -- d63_model_facing_duplicate_dropped before=8 after=7 dropped=get_device_status
+15:48:23.751 [main] INFO com.zl.d63.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_device_status, query_spare_part, get_ticket_detail, get_spare_part_stock, search_fault_manual, create_ticket_draft, query_ticket] catalogVersion=v7 chainHopCap=512
+15:48:23.769 [main] INFO com.zl.d63.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_device_status, query_spare_part, get_ticket_detail, get_spare_part_stock, search_fault_manual, create_ticket_draft, query_ticket] catalogVersion=v7 chainHopCap=512
+15:48:23.815 [main] INFO com.zl.d63.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_device_status, query_spare_part, get_ticket_detail, get_spare_part_stock, search_fault_manual, create_ticket_draft, query_ticket] catalogVersion=v7 chainHopCap=512
+15:48:23.838 [main] INFO com.zl.d63.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_device_status, query_spare_part, get_ticket_detail, get_spare_part_stock, search_fault_manual, create_ticket_draft, query_ticket] catalogVersion=v7 chainHopCap=512
+15:48:23.855 [main] INFO com.zl.d63.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_device_status, query_spare_part, get_ticket_detail, get_spare_part_stock, search_fault_manual, create_ticket_draft, query_ticket] catalogVersion=v7 chainHopCap=512
+15:48:23.879 [main] INFO com.zl.d63.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_device_status, query_spare_part, get_ticket_detail, get_spare_part_stock, search_fault_manual, create_ticket_draft, query_ticket] catalogVersion=v7 chainHopCap=512
+15:48:23.913 [main] INFO com.zl.d63.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_device_status, query_spare_part, get_ticket_detail, get_spare_part_stock, search_fault_manual, create_ticket_draft, query_ticket] catalogVersion=v7 chainHopCap=512
+15:48:23.934 [main] INFO com.zl.d63.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_device_status, query_spare_part, get_ticket_detail, get_spare_part_stock, search_fault_manual, create_ticket_draft, query_ticket] catalogVersion=v7 chainHopCap=512
+15:48:23.942 [main] INFO com.zl.d63.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_device_status, query_spare_part, get_ticket_detail, get_spare_part_stock, search_fault_manual, create_ticket_draft, query_ticket] catalogVersion=v7 chainHopCap=512
+15:48:23.950 [main] INFO com.zl.d63.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_device_status, query_spare_part, get_ticket_detail, get_spare_part_stock, search_fault_manual, create_ticket_draft, query_ticket] catalogVersion=v7 chainHopCap=512
+15:48:23.968 [main] INFO com.zl.d63.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_device_status, query_spare_part, get_ticket_detail, get_spare_part_stock, search_fault_manual, create_ticket_draft, query_ticket] catalogVersion=v7 chainHopCap=512
+15:48:24.003 [main] INFO com.zl.d63.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_device_status, query_spare_part, get_ticket_detail, get_spare_part_stock, search_fault_manual, create_ticket_draft, query_ticket] catalogVersion=v7 chainHopCap=512
+15:48:24.027 [main] INFO com.zl.d63.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_device_status, query_spare_part, get_ticket_detail, get_spare_part_stock, search_fault_manual, create_ticket_draft, query_ticket] catalogVersion=v7 chainHopCap=512
+15:48:24.029 [main] INFO com.zl.d63.service.DeepSeekAiChatService -- d63_model_facing_duplicate_dropped before=8 after=7 dropped=get_device_status
+15:48:24.051 [main] INFO com.zl.d63.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_device_status, query_spare_part, get_ticket_detail, get_spare_part_stock, search_fault_manual, create_ticket_draft, query_ticket] catalogVersion=v7 chainHopCap=512
+15:48:24.071 [main] INFO com.zl.d63.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_device_status, query_spare_part, get_ticket_detail, get_spare_part_stock, search_fault_manual, create_ticket_draft, query_ticket] catalogVersion=v7 chainHopCap=512
+15:48:24.099 [main] INFO com.zl.d63.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_device_status, query_spare_part, get_ticket_detail, get_spare_part_stock, search_fault_manual, create_ticket_draft, query_ticket] catalogVersion=v7 chainHopCap=512
+15:48:24.124 [main] INFO com.zl.d63.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_device_status, query_spare_part, get_ticket_detail, get_spare_part_stock, search_fault_manual, create_ticket_draft, query_ticket] catalogVersion=v7 chainHopCap=512
+15:48:24.145 [main] INFO com.zl.d63.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_device_status, query_spare_part, get_ticket_detail, get_spare_part_stock, search_fault_manual, create_ticket_draft, query_ticket] catalogVersion=v7 chainHopCap=512
+15:48:24.170 [main] INFO com.zl.d63.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_device_status, query_spare_part, get_ticket_detail, get_spare_part_stock, search_fault_manual, create_ticket_draft, query_ticket] catalogVersion=v7 chainHopCap=512
+15:48:24.192 [main] INFO com.zl.d63.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_device_status, query_spare_part, get_ticket_detail, get_spare_part_stock, search_fault_manual, create_ticket_draft, query_ticket] catalogVersion=v7 chainHopCap=512
+15:48:24.193 [main] WARN com.zl.d63.tool.callback.CatalogBackedToolCallback -- tool_callback_denied_context tool=get_device_status chainId=null
+15:48:24.211 [main] INFO com.zl.d63.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_device_status, query_spare_part, get_ticket_detail, get_spare_part_stock, search_fault_manual, create_ticket_draft, query_ticket] catalogVersion=v7 chainHopCap=512
+15:48:24.239 [main] INFO com.zl.d63.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_device_status, query_spare_part, get_ticket_detail, get_spare_part_stock, search_fault_manual, create_ticket_draft, query_ticket] catalogVersion=v7 chainHopCap=512
+15:48:24.258 [main] INFO com.zl.d63.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_device_status, query_spare_part, get_ticket_detail, get_spare_part_stock, search_fault_manual, create_ticket_draft, query_ticket] catalogVersion=v7 chainHopCap=512
+[INFO] Tests run: 25, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.068 s -- in D63 N 族｜原生 Tool Calling 基线（S01，7 枚挂载面；含 S34 同名双投）
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 67, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  24.664 s
+[INFO] Finished at: 2026-12-16T15:48:24+08:00
+[INFO] ------------------------------------------------------------------------

@@ -1,0 +1,11 @@
+1	1	D63/D63_MCP_PA/src/main/java/com/zl/d63/access/AuthPrincipal.java
+1	1	D63/D63_MCP_PA/src/main/java/com/zl/d63/access/AuthTokenHasher.java
+6	2	D63/D63_MCP_PA/src/main/java/com/zl/d63/mcp/EquipmentStatusMcpTool.java
+288	1	D63/D63_MCP_PA/src/main/java/com/zl/d63/mcp/McpErrorBodySanitizingServlet.java
+19	7	D63/D63_MCP_PA/src/main/java/com/zl/d63/mcp/McpServerTransportConfiguration.java
+50	0	D63/D63_MCP_PA/src/main/java/com/zl/d63/service/DeepSeekAiChatService.java
+2	2	D63/D63_MCP_PA/src/main/resources/application.yml
+2	2	D63/D63_MCP_PA/src/main/resources/logback-spring.xml
+1	1	D63/D63_MCP_PA/src/test/resources/application-e2e.yml
+5	1	D63/D63_MCP_PA/src/test/resources/application-mcpclient.yml
+2	2	D63/D63_MCP_PA/src/test/resources/application-tool.yml

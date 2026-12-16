@@ -24,9 +24,9 @@
 
     <!-- 按天 + 10MB 切分，保留 15 天，总量上限 1GB -->
     <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
-        <file>${LOG_HOME}/D61/D61-access.log</file>
+        <file>${LOG_HOME}/D63/D63-access.log</file>
         <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
-            <fileNamePattern>${LOG_HOME}/D61/D61-access.%d{yyyy-MM-dd}.%i.log</fileNamePattern>
+            <fileNamePattern>${LOG_HOME}/D63/D63-access.%d{yyyy-MM-dd}.%i.log</fileNamePattern>
             <maxFileSize>10MB</maxFileSize>
             <maxHistory>15</maxHistory>
             <totalSizeCap>1GB</totalSizeCap>

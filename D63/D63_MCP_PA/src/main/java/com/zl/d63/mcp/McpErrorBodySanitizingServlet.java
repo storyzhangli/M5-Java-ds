@@ -12,11 +12,20 @@ import jakarta.servlet.http.HttpServletResponseWrapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import jakarta.servlet.ServletInputStream;
+import jakarta.servlet.http.HttpServletRequestWrapper;
+
+import java.io.BufferedReader;
+import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.io.InputStreamReader;
 import java.io.PrintWriter;
+import java.io.StringReader;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
+import java.util.Locale;
+import java.util.Set;
 
 /**
  * R02｜代次归属：执行轮新增主源码件（§14 D-13 甲，用户「全部走推荐」；本代第 2 枚新增件，
@@ -48,6 +57,15 @@ import java.util.List;
  * <p><b>关联不变量</b>：I2 判定权威唯一（本件不产生任何 {@code ToolStatus}/{@code reasonCode}
  * 判定，只处理传输层错误体形状）；I9 在册事实更正——整改后本代文档方可写「非法帧错误体已
  * 收敛为固定帧」，且仅指 MCP 传输面 4xx，不含其它面。</p>
+ *
+ * <p><b>D63 DEC-07 甲追加职责（第二道）</b>：除错误体收敛外，本代把「能力未声明却仍被调用」
+ * 的 method 面从 SDK 的<b>沉默</b>收口为确定性 {@code -32601}。立项依据是 D62 S35 实测的不对称：
+ * 关态 {@code resources/list} 有 {@code -32601}，而关态 {@code prompts/list} 服务端不回任何帧，
+ * 客户端只能等超时（DEF-D62-07）。截击集合＝{@link #RESOURCE_METHODS}／{@link #PROMPT_METHODS}／
+ * {@link #COMPLETION_METHODS}，三键真值由 {@code spring.ai.mcp.server.capabilities.*} 注入，
+ * 声明为 true 的面一律放行。工具面、{@code initialize}、{@code ping}、{@code notifications/*}
+ * 永不被本件截击。为读 method 而消费过一次输入流，故以 {@code CachedBodyRequest} 回放字节，
+ * 保证委托件读到的请求体与改造前逐字相同。</p>
  */
 public final class McpErrorBodySanitizingServlet extends HttpServlet {
 
@@ -71,10 +89,66 @@ public final class McpErrorBodySanitizingServlet extends HttpServlet {
     /** 缓冲上限：超过即转直通（错误体实测最者为 11 KB 量级，64 KB 足够且远小于流式响应）。 */
     private static final int BUFFER_CAP = 64 * 1024;
 
+    /**
+     * DEC-07 甲｜未声明能力的沉默面（实测锚：D62 S35 臂——关态 {@code resources/list} 由 SDK
+     * 回 {@code -32601}，而关态 {@code prompts/list} <b>服务端完全不回帧</b>，客户端只能等
+     * request-timeout 到点，见 {@code docs/evidence/D62/verify/defects-registered.md} 与
+     * {@code test/boot-flow.md}）。本集合把该不对称收口为确定性拒绝。
+     */
+    private static final Set<String> RESOURCE_METHODS = Set.of(
+            "resources/list", "resources/templates/list", "resources/read",
+            "resources/subscribe", "resources/unsubscribe");
+
+    private static final Set<String> PROMPT_METHODS =
+            Set.of("prompts/list", "prompts/get");
+
+    private static final Set<String> COMPLETION_METHODS = Set.of("completion/complete");
+
+    /** 未声明时的稳定拒绝体（-32601 Method not found，与 SDK 自带 resources 面拒绝同码同形）。 */
+    static final String UNDECLARED_METHOD_BODY_TEMPLATE =
+            "{\"jsonrpc\":\"2.0\",\"id\":%s,\"error\":{\"code\":-32601,"
+                    + "\"message\":\"method not found: capability not declared\"}}";
+
     private final HttpServletStreamableServerTransportProvider delegate;
 
+    /** 服务端是否声明 resources 能力（源＝{@code spring.ai.mcp.server.capabilities.resource}）。 */
+    private final boolean resourceCapabilityDeclared;
+
+    /** 服务端是否声明 prompts 能力（源＝{@code spring.ai.mcp.server.capabilities.prompt}）。 */
+    private final boolean promptCapabilityDeclared;
+
+    /** 服务端是否声明 completion 能力（源＝{@code spring.ai.mcp.server.capabilities.completion}）。 */
+    private final boolean completionCapabilityDeclared;
+
+    /**
+     * 兼容形制：三能力全视为已声明 → 本件退化为"纯错误体收敛"，行为与 D62 终版逐字一致。
+     * 生产装配不走此口（见 {@code McpServerTransportConfiguration} 显式传三键）。
+     */
     public McpErrorBodySanitizingServlet(HttpServletStreamableServerTransportProvider delegate) {
+        this(delegate, true, true, true);
+    }
+
+    public McpErrorBodySanitizingServlet(HttpServletStreamableServerTransportProvider delegate,
+                                         boolean resourceCapabilityDeclared,
+                                         boolean promptCapabilityDeclared,
+                                         boolean completionCapabilityDeclared) {
         this.delegate = delegate;
+        this.resourceCapabilityDeclared = resourceCapabilityDeclared;
+        this.promptCapabilityDeclared = promptCapabilityDeclared;
+        this.completionCapabilityDeclared = completionCapabilityDeclared;
+    }
+
+    /** 只读探针（供装配自证测试断言三键真值，不暴露可变状态）。 */
+    public boolean isResourceCapabilityDeclared() {
+        return resourceCapabilityDeclared;
+    }
+
+    public boolean isPromptCapabilityDeclared() {
+        return promptCapabilityDeclared;
+    }
+
+    public boolean isCompletionCapabilityDeclared() {
+        return completionCapabilityDeclared;
     }
 
     @Override
@@ -97,9 +171,26 @@ public final class McpErrorBodySanitizingServlet extends HttpServlet {
     @Override
     protected void service(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
+        // DEC-07 甲｜第一道：未声明能力的 method 面在此显式拒绝，不再交给委托件沉默。
+        HttpServletRequest target = req;
+        String frameBody = null;
+        long len = req.getContentLengthLong();
+        if (len >= 0 && len <= BUFFER_CAP && isJsonPost(req)) {
+            frameBody = new String(req.getInputStream().readNBytes((int) len), StandardCharsets.UTF_8);
+            String method = topLevelValue(frameBody, "method");
+            if (method != null && !method.startsWith("[") && isUndeclared(method)) {
+                LOG.info("d63_mcp_undeclared_method_intercepted method={} capResource={} capPrompt={} capCompletion={}",
+                        method, resourceCapabilityDeclared, promptCapabilityDeclared,
+                        completionCapabilityDeclared);
+                writeUndeclared(resp, frameBody);
+                return;
+            }
+            target = new CachedBodyRequest(req, frameBody);
+        }
+
         SanitizingResponse wrapped = new SanitizingResponse(resp);
         try {
-            delegate.service(req, wrapped);
+            delegate.service(target, wrapped);
         } catch (RuntimeException | ServletException | IOException ex) {
             // 委托件把异常抛出（未自行写响应）：堆栈只进服务端日志，对外给固定帧。
             LOG.warn("d63_mcp_transport_exception type={} message={} passthrough={}",
@@ -147,6 +238,202 @@ public final class McpErrorBodySanitizingServlet extends HttpServlet {
 
     private static String brief(String s) {
         return s == null || s.length() <= 160 ? s : s.substring(0, 160) + "...";
+    }
+
+    /** 仅处理「POST ＋ application/json」帧；GET（SSE 订阅流）与 DELETE（会话终止）零介入。 */
+    private static boolean isJsonPost(HttpServletRequest req) {
+        if (!"POST".equalsIgnoreCase(req.getMethod())) {
+            return false;
+        }
+        String ct = req.getContentType();
+        return ct != null && ct.toLowerCase(Locale.ROOT).contains("application/json");
+    }
+
+    /**
+     * 判定 method 是否落在"能力未声明"的面上。
+     *
+     * <p>只在对应能力键为 false 时截击；{@code notifications/*} 永不截击（通知无响应体，
+     * 自造 -32601 反而破坏 JSON-RPC 语义）。工具面与 initialize／ping 等基础面永不截击——
+     * 本件无权判定工具可达性（I2 判定权威唯一），越权与未知工具仍由 {@code ToolInvokeService}
+     * 与 SDK 自己给码。</p>
+     */
+    private boolean isUndeclared(String rawMethod) {
+        String method = unquote(rawMethod);
+        if (method.isEmpty() || method.startsWith("notifications/")) {
+            return false;
+        }
+        if (RESOURCE_METHODS.contains(method)) {
+            return !resourceCapabilityDeclared;
+        }
+        if (PROMPT_METHODS.contains(method)) {
+            return !promptCapabilityDeclared;
+        }
+        return COMPLETION_METHODS.contains(method) && !completionCapabilityDeclared;
+    }
+
+    private static String unquote(String token) {
+        if (token == null) {
+            return "";
+        }
+        String t = token.trim();
+        if (t.length() >= 2 && t.charAt(0) == '"' && t.charAt(t.length() - 1) == '"') {
+            return t.substring(1, t.length() - 1);
+        }
+        return t;
+    }
+
+    /**
+     * 顶层 JSON-RPC 取值器（零新增依赖，非通用解析器）：只在最外层对象（depth==1）找键，
+     * 返回原始 token（字符串含引号，数字/布尔/null 为字面量），找不到返回 null。
+     *
+     * <p>刻意不引入 Jackson 绑定：本件位于传输层最外侧，解析失败必须退化为"不截击、原样转发"，
+     * 不能因为一个自写解析器抛异常而把正常请求带崩（S33 那一类"判据本身有洞"的教训）。</p>
+     */
+    static String topLevelValue(String json, String key) {
+        if (json == null || json.isEmpty()) {
+            return null;
+        }
+        String needle = "\"" + key + "\"";
+        int depth = 0;
+        boolean inString = false;
+        for (int i = 0; i < json.length(); i++) {
+            char c = json.charAt(i);
+            if (inString) {
+                if (c == '\\') {
+                    i++;
+                } else if (c == '"') {
+                    inString = false;
+                }
+                continue;
+            }
+            if (c == '{' || c == '[') {
+                depth++;
+            } else if (c == '}' || c == ']') {
+                depth--;
+            } else if (c == '"') {
+                if (depth == 1 && json.regionMatches(i, needle, 0, needle.length())) {
+                    int j = i + needle.length();
+                    while (j < json.length() && Character.isWhitespace(json.charAt(j))) {
+                        j++;
+                    }
+                    if (j >= json.length() || json.charAt(j) != ':') {
+                        return null;
+                    }
+                    j++;
+                    while (j < json.length() && Character.isWhitespace(json.charAt(j))) {
+                        j++;
+                    }
+                    if (j >= json.length()) {
+                        return null;
+                    }
+                    int start = j;
+                    if (json.charAt(j) == '"') {
+                        j++;
+                        while (j < json.length()) {
+                            char d = json.charAt(j);
+                            if (d == '\\') {
+                                j += 2;
+                                continue;
+                            }
+                            if (d == '"') {
+                                j++;
+                                break;
+                            }
+                            j++;
+                        }
+                        return json.substring(start, j);
+                    }
+                    while (j < json.length() && ",}]\r\n\t ".indexOf(json.charAt(j)) < 0) {
+                        j++;
+                    }
+                    return json.substring(start, j);
+                }
+                inString = true;
+            }
+        }
+        return null;
+    }
+
+    /** 关态能力面的确定性拒绝：HTTP 200 ＋ JSON-RPC -32601（对齐 SDK 对 resources 面的实测形态）。 */
+    private void writeUndeclared(HttpServletResponse resp, String body) throws IOException {
+        String id = unquoteId(topLevelValue(body, "id"));
+        String frame = String.format(Locale.ROOT, UNDECLARED_METHOD_BODY_TEMPLATE, id);
+        resp.setStatus(HttpServletResponse.SC_OK);
+        resp.setContentType("application/json;charset=UTF-8");
+        byte[] out = frame.getBytes(StandardCharsets.UTF_8);
+        resp.setContentLength(out.length);
+        resp.getOutputStream().write(out);
+        resp.getOutputStream().flush();
+    }
+
+    private static String unquoteId(String raw) {
+        return (raw == null || raw.isEmpty()) ? "null" : raw;
+    }
+
+    /**
+     * 请求体回放包装：本件为判定 method 读过一次输入流，必须让委托件仍能读到同一份字节，
+     * 否则 SDK 解析为空帧——这是"截击"改造唯一的真实风险点，故 getInputStream/getReader
+     * 一并覆盖，且仅在完整读取（readNBytes 按 Content-Length 取足）后才启用。
+     */
+    private static final class CachedBodyRequest extends HttpServletRequestWrapper {
+
+        private final byte[] body;
+
+        CachedBodyRequest(HttpServletRequest request, String body) {
+            super(request);
+            this.body = body.getBytes(StandardCharsets.UTF_8);
+        }
+
+        @Override
+        public ServletInputStream getInputStream() {
+            ByteArrayInputStream src = new ByteArrayInputStream(body);
+            return new ServletInputStream() {
+                @Override
+                public int read() {
+                    return src.read();
+                }
+
+                @Override
+                public boolean isFinished() {
+                    return src.available() == 0;
+                }
+
+                @Override
+                public boolean isReady() {
+                    return true;
+                }
+
+                @Override
+                public void setReadListener(jakarta.servlet.ReadListener listener) {
+                    // 同步读模式：本面不驱动异步读。契约方法名实测为 onAllDataRead()
+                    // （不是 onAllDataReadCompleted()，mvn-03 编译失败已证），且声明
+                    // throws IOException（mvn-04 二次失败已证）→ 必须捕获，不外抛。
+                    if (listener != null && isFinished()) {
+                        try {
+                            listener.onAllDataRead();
+                        } catch (IOException ex) {
+                            listener.onError(ex);
+                        }
+                    }
+                }
+            };
+        }
+
+        @Override
+        public BufferedReader getReader() {
+            return new BufferedReader(new InputStreamReader(
+                    new ByteArrayInputStream(body), StandardCharsets.UTF_8));
+        }
+
+        @Override
+        public int getContentLength() {
+            return body.length;
+        }
+
+        @Override
+        public long getContentLengthLong() {
+            return body.length;
+        }
     }
 
     /**

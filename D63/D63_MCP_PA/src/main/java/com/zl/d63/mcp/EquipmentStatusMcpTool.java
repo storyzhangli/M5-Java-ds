@@ -96,7 +96,10 @@ public final class EquipmentStatusMcpTool {
         String schemaJson = readSchemaOriginal(s);
         return McpSchema.Tool.builder()
                 .name(TOOL_NAME)
-                .title(s.title() == null ? "设备状态查询" : s.title())
+                // D63 DEC-13 乙（Δ-D62-A 收口）：回落值与 annotations.title 一律取契约值
+                // "设备状态检索"（tool-catalog.json L44 的 title），不再保留前代硬编码
+                // "设备状态查询"——原生 HTTP 面直接读契约 title，母件硬编码另一值即两面异形。
+                .title(s.title() == null ? "设备状态检索" : s.title())
                 .description(s.description())
                 .inputSchema(mapper, schemaJson)
                 // 6 组件（title, readOnlyHint, destructiveHint, idempotentHint,
@@ -105,7 +108,8 @@ public final class EquipmentStatusMcpTool {
                 // returnDirect=false——MCP server 侧该位仅为协议文本，无框架消费点（实测
                 // 登记于契约件；模型直答语义属 model-facing 面，本代禁动 I6）。
                 .annotations(new McpSchema.ToolAnnotations(
-                        "设备状态查询", Boolean.TRUE, Boolean.FALSE, Boolean.TRUE,
+                        s.title() == null ? "设备状态检索" : s.title(),
+                        Boolean.TRUE, Boolean.FALSE, Boolean.TRUE,
                         Boolean.FALSE, Boolean.FALSE))
                 .build();
     }

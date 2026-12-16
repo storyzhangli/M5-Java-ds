@@ -16,6 +16,7 @@ import com.zl.d63.tool.ToolCatalog;
 import com.zl.d63.tool.ToolInvokeService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.web.servlet.ServletRegistrationBean;
 import org.springframework.context.annotation.Bean;
@@ -76,17 +77,28 @@ public class McpServerTransportConfiguration {
     /**
      * Servlet 注册（路径与 provider {@code mcpEndpoint} 逐字符同值，单源 {@link #MCP_ENDPOINT}）。
      *
-     * <p><b> 改造（§14 D-13 甲，用户「全部走推荐」）</b>：注册对象由「transport provider 本体」
-     * 改为「委托本 provider 的 {@link McpErrorBodySanitizingServlet}」。理由：S33 实测非法帧的
-     * 400 响应体是 SDK 直接写出的整棵 Throwable JSON（DEF-D61-02 在 复现），只有位于 SDK 写出
-     * 点上游且掌控响应对象的层才能改写错误体；transport bean 本身保持不变，autoconfig 仍按该
-     * bean 装配唯一 {@code McpSyncServer}（run6 双 server 结论不受影响）。</p>
+     * <p><b>D62 既有改造（§14 D-13 甲）</b>：注册对象由「transport provider 本体」改为
+     * 「委托本 provider 的 {@link McpErrorBodySanitizingServlet}」。理由：非法帧的 400 响应体是
+     * SDK 直接写出的整棵 Throwable JSON，只有位于 SDK 写出点上游且掌控响应对象的层才能改写错误体；
+     * transport bean 本身保持不变，autoconfig 仍按该 bean 装配唯一 {@code McpSyncServer}。</p>
+     *
+     * <p><b>D63 DEC-07 甲追加</b>：注册时把三枚能力声明键（{@code spring.ai.mcp.server
+     * .capabilities.resource/prompt/completion}，主 yml L58-62 在册）注入收敛 servlet，
+     * 使其能把"未声明能力却被调用"的 method 面由沉默改为确定性 {@code -32601}。
+     * 键源与 autoconfig 声明 capabilities 的键源同一，杜绝"文档说关了、拦截器以为开着"的分叉；
+     * 缺省值一律取 false（与主 yml 基线同值），因此显式不配也按关态处置。</p>
      */
     @Bean
     public ServletRegistrationBean<McpErrorBodySanitizingServlet>
-            d63McpServletRegistration(HttpServletStreamableServerTransportProvider transport) {
+            d63McpServletRegistration(HttpServletStreamableServerTransportProvider transport,
+                    @Value("${spring.ai.mcp.server.capabilities.resource:false}") boolean capResource,
+                    @Value("${spring.ai.mcp.server.capabilities.prompt:false}") boolean capPrompt,
+                    @Value("${spring.ai.mcp.server.capabilities.completion:false}") boolean capCompletion) {
         // urlMapping 与 mcpEndpoint 同值（MCP_ENDPOINT 单源）。
-        return new ServletRegistrationBean<>(new McpErrorBodySanitizingServlet(transport), MCP_ENDPOINT);
+        LOG.info("d63_mcp_error_body_sanitizer_registered endpoint={} capResource={} capPrompt={} capCompletion={}",
+                MCP_ENDPOINT, capResource, capPrompt, capCompletion);
+        return new ServletRegistrationBean<>(new McpErrorBodySanitizingServlet(
+                transport, capResource, capPrompt, capCompletion), MCP_ENDPOINT);
     }
 
     /**

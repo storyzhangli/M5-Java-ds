@@ -5,7 +5,11 @@
 # （servlet 端口 refresh 末端才监听）；client 由本仓桥接件手搓+惰性握手，在册键位读取不变。
 spring:
   autoconfigure:
-    exclude: org.springframework.ai.mcp.client.common.autoconfigure.McpClientAutoConfiguration
+    # D63 DEC-02 甲：标量形制改为列表追加——标量会整体替换主 yml L13-15 的 exclude 列表，
+    # 使 DeepSeekChat 自动配置在双开态回流（DEF-D62-02 根因）。两枚排除必须同列。
+    exclude:
+      - org.springframework.ai.mcp.client.common.autoconfigure.McpClientAutoConfiguration
+      - org.springframework.ai.model.deepseek.autoconfigure.DeepSeekChatAutoConfiguration
   ai:
     mcp:
       client:
